@@ -248,6 +248,11 @@ body { font-family: sans-serif; }
 }
 #textarea {
     position: relative;
+    margin-top: 6px;
+}
+#gradegood {
+    margin: 0;
+    line-height: 1.3;
 }
 #ace-host {
     position: absolute;
@@ -635,18 +640,50 @@ function outf(text) {
         if ( window.MOBILE === false ) load_ace();
     }
 
+    // This autograder records a 0.0-1.0 score. Show that score, and the
+    // matching percent, so a correct run is not just "updated on server".
+    function formatGradeNumber(grade) {
+        var n = Number(grade);
+        if ( !isFinite(n) ) return "";
+        var text = (Math.round(n * 1000) / 1000).toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
+        if ( text.indexOf(".") < 0 ) text = text + ".0";
+        return text;
+    }
+
+    function formatGradeLabel(grade) {
+        var n = Number(grade);
+        if ( !isFinite(n) ) return "";
+        return formatGradeNumber(n) + " (" + Math.round(n * 100) + "%)";
+    }
+
+    // The server applies the due-date penalty and returns the score it stored.
+    function gradeSavedMessage(data) {
+        var stored = (data.grade !== undefined && data.grade !== null) ? data.grade : 1.0;
+        var label = formatGradeLabel(stored);
+        var penalty = Number(data.penalty);
+        var hasPenalty = isFinite(penalty) && penalty > 0;
+        var penaltyPct = hasPenalty ? Math.round(penalty * 100) : 0;
+        var msg;
+        if ( data.kept && hasPenalty ) {
+            msg = "Previous grade kept: " + label + " sent to server. This run " +
+                formatGradeNumber(data.earned) + ", " + penaltyPct + "% late penalty.";
+        } else if ( data.kept ) {
+            msg = "Previous grade kept: " + label + " sent to server.";
+        } else if ( hasPenalty ) {
+            msg = "Grade: " + label + " sent to server, " + penaltyPct + "% late penalty.";
+        } else {
+            msg = "Grade: " + label + " sent to server.";
+        }
+        return { stored: stored, label: label, msg: msg };
+    }
+
     function gradeit() {
         $("#check").hide();
         $("#spinner").show();
 
-        var oldgrade = <?php echo($row && isset($row['grade']) ? $row['grade'] : '0.0'); ?>;
-        var grade = 1.0 - <?php echo( $dueDate->penalty); ?>;
-        if ( oldgrade > grade ) grade = oldgrade;  // Never go down
-        window.console && console.log("Sending grade="+grade);
-
         if ( window.ACE_EDITOR !== false ) ace_save();
         var code = document.getElementById("code").value;
-        var toSend = { grade : grade, code : code };
+        var toSend = { code : code };
 
         $.ajax({
             type: "POST",
@@ -662,9 +699,10 @@ function outf(text) {
             window.console && console.log(data);
             $("#spinner").hide();
             if ( data.status == "success") {
-                $("#gradegood").show();
-                $('#curgrade').text('1');
-                announceStatus("Grade updated on server. " + getOutputSummary());
+                var saved = gradeSavedMessage(data);
+                $("#gradegood").text(saved.msg).css("display", "block");
+                if ( saved.label ) $('#curgrade').text(formatGradeNumber(saved.stored));
+                announceStatus(saved.msg + " " + getOutputSummary());
             } else {
                 $("#gradebad").show();
                 announceStatus("Error storing grade on server.");
@@ -895,9 +933,9 @@ if ( isset($LINK->title) ) {
         can also help struggling students with clues as to what might be missing.
         </p>
         <p>
-        This autograder keeps your highest score, not your last score.  You either get full credit (1.0) or
-        no credit (0.0) when you run your code - but if you have a 1.0 score and you do a failed run,
-        your score will not be changed.
+        This autograder keeps your highest score, not your last score. A correct run records
+        full credit (1.0). If the due date has passed, that score is reduced by the late penalty.
+        A failed run does not change a score you already have.
         </p>
 <?php } ?>
 <?php
@@ -975,8 +1013,6 @@ if ( $dueDate->message ) {
 <span id="gradegood" style="color:green;display:none" aria-hidden="true"> Grade updated on server. </span>
 <span id="gradelow" style="color:green;display:none" aria-hidden="true"> Grade updated on server. </span>
 <span id="gradebad" style="color:red;display:none" aria-hidden="true"> Error storing grade on server. </span>
-<br/>
-&nbsp;<br/>
 <div id="textarea" class="inputarea">
 <textarea id="code" aria-label="Python code editor" style="width:100%; height: 100%; font-family:Courier,fixed;font-size:16px;">
 <?php
