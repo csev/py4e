@@ -106,7 +106,7 @@ $ nano ~/.bash_profile
 ```
 
 If nano is not installed (e.g., the command fails) install it using the following Homebrew nano [formula]
-(http://brewformulas.org/Nano):
+(https://formulae.brew.sh/formula/nano):
 
 ```commandline
 $ brew install nano
