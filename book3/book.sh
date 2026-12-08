@@ -11,11 +11,14 @@ MY_PYTHON=python3
 fi
 echo Using python command: $MY_PYTHON
 
+# Keep UTF-8. ascii//TRANSLIT rewrote Kraków as Krak'ow. Pandoc's
+# EPUB and Word output, and the PDF's T1 fonts, can typeset the real characters.
+
 # For yucks make the epub
-cat epub-metadata.txt *.mkd | grep -v '^%' | $MY_PYTHON pre-html.py | $MY_PYTHON verbatim.py | iconv -f utf8 -t ascii//TRANSLIT | tr -d '\001' | pandoc --default-image-extension=svg --css=epub.css -o x.epub
+cat epub-metadata.txt *.mkd | grep -v '^%' | $MY_PYTHON pre-html.py | $MY_PYTHON verbatim.py | tr -d '\001' | pandoc --default-image-extension=svg --css=epub.css -o x.epub
 
 # For yucks make the word
-cat epub-metadata.txt *.mkd | grep -v '^%' | $MY_PYTHON pre-html.py | $MY_PYTHON verbatim.py | iconv -f utf8 -t ascii//TRANSLIT | tr -d '\001' | pandoc --default-image-extension=svg -t docx -o x.docx
+cat epub-metadata.txt *.mkd | grep -v '^%' | $MY_PYTHON pre-html.py | $MY_PYTHON verbatim.py | tr -d '\001' | pandoc --default-image-extension=svg -t docx -o x.docx
 
 rm tmp.* *.tmp *.aux
 pandoc A0-preface.mkd -o tmp.prefacex.tex
@@ -26,28 +29,28 @@ if [ -f .chinese ] ; then
     cat [0-9]*.mkd | $MY_PYTHON verbatim.py | iconv -f utf8 -t ascii//TRANSLIT | tr -d '\001' | tee tmp.verbatim | pandoc -s -N -f markdown+definition_lists -t latex --toc --default-image-extension=eps -V fontsize:10pt -V documentclass:book -V mainfont='Noto Serif CJK SC' --template=template.latex -o tmp.tex
     pandoc -V mainfont='Noto Serif CJK SC' [A-Z][A-Z]*.mkd -o tmp.app.tex
 else
-    cat [0-9]*.mkd | $MY_PYTHON verbatim.py | iconv -f utf8 -t ascii//TRANSLIT | tr -d '\001' > tmp.verbatim 
+    cat [0-9]*.mkd | $MY_PYTHON verbatim.py | tr -d '\001' > tmp.verbatim 
     pandoc -s -N -f markdown+definition_lists -t latex --toc --default-image-extension=jpg -V fontsize:10pt -V documentclass:book --template=template.latex -o tmp.tex < tmp.verbatim 
     pandoc [A-Z][A-Z]*.mkd -o tmp.app.tex
 fi
 
 sed < tmp.app.tex -e 's/subsubsection{/xyzzy{/' -e 's/subsection{/plugh{/' -e 's/section{/chapter{/' -e 's/xyzzy{/subsection{/' -e 's/plugh{/section{/'  > tmp.appendix.tex
 
-sed < tmp.tex '/includegraphics/s/jpg/eps/' | sed 's"includegraphics{../photos"includegraphics[height=3.0in]{../photos"' | iconv -f utf8 -t ascii//TRANSLIT | tr -d '\001' > tmp.sed
+sed < tmp.tex '/includegraphics/s/jpg/eps/' | sed 's"includegraphics{../photos"includegraphics[height=3.0in]{../photos"' | tr -d '\001' > tmp.sed
 diff tmp.sed tmp.tex
-$MY_PYTHON texpatch.py < tmp.sed | iconv -f utf8 -t ascii//TRANSLIT | tr -d '\001' > tmp.patch
+$MY_PYTHON texpatch.py < tmp.sed | tr -d '\001' > tmp.patch
 
 mv tmp.patch tmp.tex
 if [ -f .chinese ] ; then
     xelatex tmp
     makeindex tmp
     xelatex tmp
-    mv tmp.pdf x.pdf
+    mv tmp.pdf book.pdf
 else
     latex tmp
     makeindex tmp
     latex tmp
-    dvipdf tmp.dvi x.pdf
+    dvipdf tmp.dvi book.pdf
     # dvips tmp.dvi
     # ps2pdf13 -dProcessColorModel=/DeviceGray -sColorConversionStrategy=Gray -dPDFSETTINGS=/prepress -dEmbedAllFonts=true tmp.ps x13.pdf
     # ps2pdf14 -dProcessColorModel=/DeviceGray -sColorConversionStrategy=Gray -dPDFSETTINGS=/prepress -dEmbedAllFonts=true tmp.ps x14.pdf
