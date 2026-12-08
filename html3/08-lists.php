@@ -289,8 +289,8 @@ of times:</p>
 [0, 0, 0, 0]
 &gt;&gt;&gt; [1, 2, 3] * 3
 [1, 2, 3, 1, 2, 3, 1, 2, 3]</code></pre>
-<p>The first example repeats four times. The second example repeats the
-list three times.</p>
+<p>The first example repeats <code>[0]</code> four times. The second
+example repeats the list <code>[1, 2, 3]</code> three times.</p>
 <h2 id="list-slices">List slices</h2>
 <p> </p>
 <p>The slice operator also works on lists:</p>
@@ -721,7 +721,7 @@ for line in fhand:
     if words[0] != &#39;From&#39; : continue
     print(words[2])</code></pre>
 <p>This looks much simpler and we don’t even need to do the
-<code>rstrip</code> to remove the newline at the end of the file. But is
+<code>rstrip</code> to remove the newline at the end of the line. But is
 it better?</p>
 <pre><code>python search8.py
 Sat
@@ -771,7 +771,7 @@ Details: http://source.sakaiproject.org/viewsvn/?view=rev&amp;rev=39772</code></
 <p>The error occurs when our program encounters a blank line! Of course
 there are “zero words” on a blank line. Why didn’t we think of that when
 we were writing the code? When the code looks for the first word
-(<code>word[0]</code>) to check to see if it matches “From”, we get an
+(<code>words[0]</code>) to check to see if it matches “From”, we get an
 “index out of range” error.</p>
 <p>This of course is the perfect place to add some <em>guardian</em>
 code to avoid checking the first word if the first word is not there.

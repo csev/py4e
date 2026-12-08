@@ -267,10 +267,19 @@ writing library code for others to use.</p>
 <p></p>
 <p>If you give a variable an illegal name, you get a syntax error:</p>
 <pre class="python" height="450"><code>&gt;&gt;&gt; 76trombones = &#39;big parade&#39;
-SyntaxError: invalid syntax
+  File &quot;&lt;stdin&gt;&quot;, line 1
+    76trombones = &#39;big parade&#39;
+     ^
+SyntaxError: invalid decimal literal
 &gt;&gt;&gt; more@ = 1000000
+  File &quot;&lt;stdin&gt;&quot;, line 1
+    more@ = 1000000
+          ^
 SyntaxError: invalid syntax
 &gt;&gt;&gt; class = &#39;Advanced Theoretical Zymurgy&#39;
+  File &quot;&lt;stdin&gt;&quot;, line 1
+    class = &#39;Advanced Theoretical Zymurgy&#39;
+          ^
 SyntaxError: invalid syntax</code></pre>
 <p><code>76trombones</code> is illegal because it begins with a number.
 <code>more@</code> is illegal because it contains an illegal character,
@@ -481,6 +490,10 @@ get an error:</p>
 What...is the airspeed velocity of an unladen swallow?
 What do you mean, an African or a European swallow?
 &gt;&gt;&gt; int(speed)
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    int(speed)
+    ~~~^^^^^^^
 ValueError: invalid literal for int() with
 base 10: &#39;What do you mean, an African or a European swallow?&#39;</code></pre>
 <p>We will see how to handle this kind of error later.</p>
@@ -598,6 +611,9 @@ contain illegal characters.</p>
 <p>If you put a space in a variable name, Python thinks it is two
 operands without an operator:</p>
 <pre class="python"><code>&gt;&gt;&gt; bad name = 5
+  File &quot;&lt;stdin&gt;&quot;, line 1
+    bad name = 5
+        ^^^^
 SyntaxError: invalid syntax</code></pre>
 <p>For syntax errors, the error messages don’t help much. The most
 common messages are <code>SyntaxError: invalid syntax</code> which is
@@ -608,7 +624,11 @@ that is, trying to use a variable before you have assigned a value. This
 can happen if you spell a variable name wrong:</p>
 <pre class="python"><code>&gt;&gt;&gt; principal = 327.68
 &gt;&gt;&gt; interest = principle * rate
-NameError: name &#39;principle&#39; is not defined</code></pre>
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    interest = principle * rate
+               ^^^^^^^^^
+NameError: name &#39;principle&#39; is not defined. Did you mean: &#39;principal&#39;?</code></pre>
 <p>Variables names are case sensitive, so <code>LaTeX</code> is not the
 same as <code>latex</code>.</p>
 <p> </p>
