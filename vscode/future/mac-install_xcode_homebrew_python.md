@@ -85,7 +85,7 @@ number of these software packages.
 Open the terminal (I use [iTerm2](https://www.iterm2.com/)) and run the following script to install Homebrew:  
 
 ```commandline
-$ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+$ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
 Once installed, confirm that Homebrew is healthy and ready to `brew`:
@@ -106,7 +106,7 @@ $ nano ~/.bash_profile
 ```
 
 If nano is not installed (e.g., the command fails) install it using the following Homebrew nano [formula]
-(http://brewformulas.org/Nano):
+(https://formulae.brew.sh/formula/nano):
 
 ```commandline
 $ brew install nano

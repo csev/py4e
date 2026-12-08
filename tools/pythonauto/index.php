@@ -37,7 +37,7 @@ if ( isset($_GET['editor']) && ( $_GET['editor'] == '1' || $_GET['editor'] == '0
         $editor = $neweditor;
     }
 }
-$codemirror = $editor == 1;
+$ace_editor = $editor == 1;
 
 require_once "exercises3.php";
 
@@ -72,6 +72,9 @@ print(count,"Lines")';
 
 $CHECKS = false;
 $EX = false;
+$XCODE = false;
+$EXERCISE_KEY = false;
+$PARSONS_SEED = false;
 
 // Check which exercise we are supposed to do - settings, then custom, then 
 // inherit, then GET
@@ -108,6 +111,10 @@ if ( $ex !== false && $ex != "code" ) {
         $DESIRED2 = rtrim($DESIRED2);
         if ( isset($EX["code"]) ) $CODE = $EX["code"];
         if ( isset($EX["checks"]) ) $CHECKS = json_encode($EX["checks"]);
+        if ( isset($EX["xcode"]) ) $XCODE = $EX["xcode"];
+        $EXERCISE_KEY = $ex;
+        $uid = (isset($USER->id) && $USER->id) ? $USER->id : session_id();
+        $PARSONS_SEED = crc32($ex.':'.$uid);
     }
     if ( $EX === false ) {
         echo("</head><body><h1>Error, exercise ".htmlentities($ex).
@@ -125,12 +132,155 @@ if ( (! isset($oldsettings['exercise'])) || $oldsettings['exercise'] != $ex ) {
 <style>
 body { font-family: sans-serif; }
 .inputarea { width: 100%; height: 250px; }
+#parsons-blocks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.parsons-block {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #f8f8f8;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    cursor: move;
+}
+.parsons-block.ui-sortable-helper {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    background: #fff;
+}
+.parsons-block-placeholder {
+    visibility: visible !important;
+    border: 2px dashed #9b8ec4;
+    background: #f3f0fa;
+    min-height: 40px;
+}
+.parsons-block-num {
+    flex: 0 0 28px;
+    text-align: center;
+    font-weight: bold;
+    padding: 8px 4px;
+    background: #e8e8e8;
+    border-right: 1px solid #ccc;
+    color: #666;
+}
+.parsons-drag-grip {
+    flex: 0 0 22px;
+    text-align: center;
+    padding: 8px 2px;
+    color: #999;
+    border-right: 1px solid #ddd;
+    font-size: 14px;
+    line-height: 1;
+}
+.parsons-block-code {
+    flex: 1;
+    font-family: Courier, monospace;
+    font-size: 14px;
+    padding: 8px 10px;
+    color: #333;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    pointer-events: none;
+}
+#parsons-hint .modal-body {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+}
+#parsons-hint .modal-body * {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+}
+#parsons-hint .modal-header {
+    cursor: move;
+}
+#parsons-hint .modal-header .close {
+    cursor: pointer;
+}
+/* Square icon button — ~1 step above Bootstrap .btn height (info button) */
+#forminput .btn.btn-sparkle {
+    box-sizing: border-box;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0;
+    line-height: 1;
+    vertical-align: middle;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #2e1065;
+    border: 1px solid #4c1d95;
+}
+#forminput .btn.btn-sparkle:hover,
+#forminput .btn.btn-sparkle:focus {
+    background: #4c1d95;
+    border-color: #5b21b6;
+    outline: none;
+}
+#forminput .btn.btn-sparkle img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    display: block;
+    margin: 0;
+}
+#forminput .btn.btn-sparkle:hover img {
+    filter: brightness(1.08);
+}
+/* Fallback if Bootstrap .sr-only is unavailable */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+#textarea {
+    position: relative;
+    margin-top: 6px;
+}
+#gradegood {
+    margin: 0;
+    line-height: 1.3;
+}
+#ace-host {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+/* Hide the sync textarea from visual/contrast checks while Ace is active.
+   display:none keeps .value readable for Check Code / grading. */
+textarea.ace-backed {
+    display: none !important;
+}
+#code {
+    color: #000;
+    background-color: #fff;
+}
+.ace_editor {
+    font-size: 16px;
+}
 </style>
 <link href="static/splitter/jquery.splitter.css" rel="stylesheet"/>
-<?php if ( $codemirror ) { ?>
-<link href="static/codemirror/codemirror.css" rel="stylesheet"/>
-<script type="text/javascript" src="static/codemirror/codemirror.js"></script>
-<script type="text/javascript" src="static/codemirror/python.js"></script>
+<?php if ( $ace_editor ) { ?>
+<script type="text/javascript" src="static/ace/ace.js"></script>
+<script type="text/javascript" src="static/ace/mode-python.js"></script>
+<script type="text/javascript" src="static/ace/theme-chrome.js"></script>
 <?php } ?>
 <!--
 <script src="static/skulpt-004/skulpt.min.js?v=1" type="text/javascript"></script>
@@ -183,16 +333,74 @@ function load_files() {
     } else {
         echo("   window.CHECKS = $CHECKS;\n");
     }
+    if ( $XCODE === false ) {
+        echo("   window.PARSONS_XCODE = false;\n");
+        echo("   window.PARSONS_EXERCISE = false;\n");
+        echo("   window.PARSONS_SEED = false;\n");
+    } else {
+        echo("   window.PARSONS_XCODE = ".json_encode($XCODE).";\n");
+        echo("   window.PARSONS_EXERCISE = ".json_encode($EXERCISE_KEY).";\n");
+        echo("   window.PARSONS_SEED = ".$PARSONS_SEED.";\n");
+    }
 ?>
+</script>
+<script type="text/javascript" src="static/parsons-blocks.js"></script>
+<script type="text/javascript" src="static/parsons-hint.js"></script>
+<script type="text/javascript">
+
     window.GLOBAL_ERROR = true;
     window.GLOBAL_TIMER = false;
-    window.CM_EDITOR = false;
+    window.ACE_EDITOR = false;
     window.SPLIT_1 = false;
     window.SPLIT_2 = false;
     window.MOBILE = false;
+    window.INFO_FOCUS_RETURN = null;
 
     if (typeof console == "undefined") {
         console = {log: function() {}};
+    }
+
+    // Screen-reader announcements: display:none toggles are not reliably spoken,
+    // so we mirror status into a dedicated aria-live region.
+    function announceStatus(msg) {
+        var el = document.getElementById("a11y-status");
+        if ( !el ) return;
+        el.textContent = "";
+        // Clear-then-set so repeated identical messages are still announced.
+        setTimeout(function() {
+            el.textContent = msg || "";
+        }, 50);
+    }
+
+    function getOutputPlainText() {
+        var output = document.getElementById("output");
+        if ( !output ) return "";
+        var text = output.innerText || output.textContent || "";
+        return text.replace(/\s+/g, " ").trim();
+    }
+
+    function getOutputSummary(maxLen) {
+        var text = getOutputPlainText();
+        if ( !text ) return "Your output is empty.";
+        maxLen = maxLen || 280;
+        if ( text.length > maxLen ) {
+            text = text.substring(0, maxLen) + "…";
+        }
+        return "Your output updated. " + text;
+    }
+
+    function announceOutputUpdated() {
+        announceStatus(getOutputSummary());
+    }
+
+    function setOutputBusy(busy) {
+        var output = document.getElementById("output");
+        if ( !output ) return;
+        if ( busy ) {
+            output.setAttribute("aria-busy", "true");
+        } else {
+            output.removeAttribute("aria-busy");
+        }
     }
 
     function hideall() {
@@ -218,6 +426,7 @@ function load_files() {
         if ( window.GLOBAL_TIMER != false ) window.clearInterval(window.GLOBAL_TIMER);
         window.GLOBAL_TIMER = false;
         hideall();
+        setOutputBusy(false);
         var output = document.getElementById("output");
         oldtext = output.innerHTML;
         if ( oldtext.trim().length < 1 ) {
@@ -257,8 +466,10 @@ function load_files() {
         if ( window.GLOBAL_ERROR ) {
 <?php if ( $EX !== false ) { ?>
             $("#redo").show();
+            announceStatus("Please correct your code and re-run. " + getOutputSummary());
 <?php } else { ?>
             $("#complete").show();
+            announceStatus("Execution complete. " + getOutputSummary());
 <?php } ?>
         } else {
             $("#check").show();
@@ -351,15 +562,18 @@ function outf(text) {
     function runit()
     {
         hideall();
-        if ( window.CM_EDITOR !== false ) window.CM_EDITOR.save();
+        if ( window.ACE_EDITOR !== false ) ace_save();
         var prog = document.getElementById("code").value;
         window.console && console.log('code');
         window.console && console.log(prog);
         if ( prog.length < 1 ) {
             alert("You do not have any Python code");
+            announceStatus("You do not have any Python code.");
             return false;
         }
         $("#spinner").show();
+        setOutputBusy(true);
+        announceStatus("Checking code.");
 
 <?php if ( $RESULT->id ) { ?>
         if ( ! sendCodeFail ) {
@@ -405,6 +619,7 @@ function outf(text) {
             var module = Sk.importMainWithBody("<stdin>", false, prog);
         } catch (e) {
             $("#spinner").hide();
+            setOutputBusy(false);
             var f = e + ''; // Convert to a string.
             if ( f.startsWith('SystemExit') ) return true;
             if ( window.GLOBAL_TIMER != false ) window.clearInterval(window.GLOBAL_TIMER);
@@ -412,6 +627,7 @@ function outf(text) {
             window.GLOBAL_ERROR = true;
             hideall();
             $("#redo").show();
+            announceStatus("Error running code. " + f);
             alert(e);
         }
         return false;
@@ -419,24 +635,55 @@ function outf(text) {
 
     function resetcode() {
         if ( ! confirm("Are you sure you want to reset the code area to the original sample code?") ) return;
-        if ( window.CM_EDITOR !== false ) window.CM_EDITOR.toTextArea();
-        window.CM_EDITOR = false;
+        if ( window.ACE_EDITOR !== false ) ace_destroy();
         document.getElementById("code").value = document.getElementById("resetcode").value;
-        if ( window.MOBILE === false ) load_cm();
+        if ( window.MOBILE === false ) load_ace();
+    }
+
+    // This autograder records a 0.0-1.0 score. Show that score, and the
+    // matching percent, so a correct run is not just "updated on server".
+    function formatGradeNumber(grade) {
+        var n = Number(grade);
+        if ( !isFinite(n) ) return "";
+        var text = (Math.round(n * 1000) / 1000).toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
+        if ( text.indexOf(".") < 0 ) text = text + ".0";
+        return text;
+    }
+
+    function formatGradeLabel(grade) {
+        var n = Number(grade);
+        if ( !isFinite(n) ) return "";
+        return formatGradeNumber(n) + " (" + Math.round(n * 100) + "%)";
+    }
+
+    // The server applies the due-date penalty and returns the score it stored.
+    function gradeSavedMessage(data) {
+        var stored = (data.grade !== undefined && data.grade !== null) ? data.grade : 1.0;
+        var label = formatGradeLabel(stored);
+        var penalty = Number(data.penalty);
+        var hasPenalty = isFinite(penalty) && penalty > 0;
+        var penaltyPct = hasPenalty ? Math.round(penalty * 100) : 0;
+        var msg;
+        if ( data.kept && hasPenalty ) {
+            msg = "Previous grade kept: " + label + " sent to server. This run " +
+                formatGradeNumber(data.earned) + ", " + penaltyPct + "% late penalty.";
+        } else if ( data.kept ) {
+            msg = "Previous grade kept: " + label + " sent to server.";
+        } else if ( hasPenalty ) {
+            msg = "Grade: " + label + " sent to server, " + penaltyPct + "% late penalty.";
+        } else {
+            msg = "Grade: " + label + " sent to server.";
+        }
+        return { stored: stored, label: label, msg: msg };
     }
 
     function gradeit() {
         $("#check").hide();
         $("#spinner").show();
 
-        var oldgrade = <?php echo($row && isset($row['grade']) ? $row['grade'] : '0.0'); ?>;
-        var grade = 1.0 - <?php echo( $dueDate->penalty); ?>;
-        if ( oldgrade > grade ) grade = oldgrade;  // Never go down
-        window.console && console.log("Sending grade="+grade);
-
-        if ( window.CM_EDITOR !== false ) window.CM_EDITOR.save();
+        if ( window.ACE_EDITOR !== false ) ace_save();
         var code = document.getElementById("code").value;
-        var toSend = { grade : grade, code : code };
+        var toSend = { code : code };
 
         $.ajax({
             type: "POST",
@@ -452,16 +699,20 @@ function outf(text) {
             window.console && console.log(data);
             $("#spinner").hide();
             if ( data.status == "success") {
-                $("#gradegood").show();
-                $('#curgrade').text('1');
+                var saved = gradeSavedMessage(data);
+                $("#gradegood").text(saved.msg).css("display", "block");
+                if ( saved.label ) $('#curgrade').text(formatGradeNumber(saved.stored));
+                announceStatus(saved.msg + " " + getOutputSummary());
             } else {
                 $("#gradebad").show();
+                announceStatus("Error storing grade on server.");
             }
         }).error( function(data) {;
             window.console && console.log("Grade response received...");
             window.console && console.log(data);
             $("#spinner").hide();
             $("#gradebad").show();
+            announceStatus("Error storing grade on server.");
         });
         return false;
     }
@@ -482,6 +733,118 @@ if(typeof String.prototype.trimRight !== 'function') {
     }
 }
 
+<?php if ( $USER->instructor && $XCODE !== false ) { ?>
+    window.INSTRUCTOR_XCODE = <?php echo json_encode($XCODE); ?>;
+
+    function copyInstructorSolution() {
+        var text = window.INSTRUCTOR_XCODE;
+        if (!text) {
+            return false;
+        }
+        function copied() {
+            alert('Solution copied to clipboard.');
+        }
+        function fallbackCopy() {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                if ( document.execCommand('copy') ) {
+                    copied();
+                } else {
+                    alert('Could not copy automatically.');
+                }
+            } catch (e) {
+                alert('Could not copy automatically.');
+            }
+            document.body.removeChild(ta);
+        }
+        if ( navigator.clipboard && navigator.clipboard.writeText ) {
+            navigator.clipboard.writeText(text).then(copied).catch(fallbackCopy);
+        } else {
+            fallbackCopy();
+        }
+        return false;
+    }
+<?php } ?>
+
+    function getFocusableIn(container) {
+        if ( !container ) return [];
+        var nodes = container.querySelectorAll(
+            'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        var list = [];
+        for ( var i = 0; i < nodes.length; i++ ) {
+            if ( nodes[i].getClientRects().length > 0 ) {
+                list.push(nodes[i]);
+            }
+        }
+        return list;
+    }
+
+    function trapModalFocus(e, modal) {
+        if ( e.keyCode !== 9 ) return; // Tab
+        var focusable = getFocusableIn(modal);
+        if ( !focusable.length ) {
+            e.preventDefault();
+            return;
+        }
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if ( e.shiftKey ) {
+            if ( document.activeElement === first || !modal.contains(document.activeElement) ) {
+                e.preventDefault();
+                last.focus();
+            }
+        } else if ( document.activeElement === last ) {
+            e.preventDefault();
+            first.focus();
+        }
+    }
+
+    function openInfoDialog() {
+        window.INFO_FOCUS_RETURN = document.getElementById('info-button') || document.activeElement;
+        $('#info').modal('show');
+        return false;
+    }
+
+    function initAccessibleModals() {
+        var $info = $('#info');
+        if ( $info.length ) {
+            $info.on('shown.bs.modal', function () {
+                var closeBtn = this.querySelector('.close');
+                if ( closeBtn ) closeBtn.focus();
+            });
+            $info.on('hidden.bs.modal', function () {
+                var ret = window.INFO_FOCUS_RETURN || document.getElementById('info-button');
+                if ( ret && typeof ret.focus === 'function' ) ret.focus();
+                window.INFO_FOCUS_RETURN = null;
+            });
+            $info.on('keydown', function (e) {
+                trapModalFocus(e, this);
+            });
+        }
+
+        var $parsons = $('#parsons-hint');
+        if ( $parsons.length ) {
+            $parsons.on('shown.bs.modal', function () {
+                var closeBtn = this.querySelector('.close');
+                if ( closeBtn ) closeBtn.focus();
+            });
+            $parsons.on('hidden.bs.modal', function () {
+                var ret = document.getElementById('parsons-hint-button');
+                if ( ret && typeof ret.focus === 'function' ) ret.focus();
+            });
+            $parsons.on('keydown', function (e) {
+                trapModalFocus(e, this);
+            });
+        }
+    }
+
 </script>
 <style>
 pre {
@@ -496,6 +859,7 @@ font-size: 14px;
 <?php
 $OUTPUT->bodyStart();
 $OUTPUT->topNav($menu);
+$OUTPUT->flashMessages();
 
 if ( $USER->instructor ) {
     SettingsForm::start();
@@ -505,14 +869,22 @@ if ( $USER->instructor ) {
     SettingsForm::end();
 
 } // end isInstructor() 
-?>
 
-<div class="modal fade" id="info">
-  <div class="modal-dialog">
+$page_heading = 'Python Autograder';
+if ( isset($LINK->title) && strlen($LINK->title) > 0 ) {
+    $page_heading = $LINK->title;
+} else if ( $EX === false ) {
+    $page_heading = 'Python Playground';
+}
+?>
+<h1 class="sr-only"><?php echo(htmlentities($page_heading)); ?></h1>
+
+<div class="modal fade" id="info" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="info-title">
+  <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-        <h4 class="modal-title">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h2 class="modal-title" id="info-title">
 <?php
 if ( isset($LINK->title) ) {
     echo(htmlentities($LINK->title));
@@ -521,7 +893,7 @@ if ( isset($LINK->title) ) {
 }
 ?></h4>
       </div>
-      <div class="modal-body">
+      <div class="modal-body" id="info-body">
 <?php if ( $EX === false ) { ?>
         <p>This is an open-ended space for you to write and execute Python programs.
         This page does not check our output and it does not send a grade back.  It is
@@ -561,9 +933,9 @@ if ( isset($LINK->title) ) {
         can also help struggling students with clues as to what might be missing.
         </p>
         <p>
-        This autograder keeps your highest score, not your last score.  You either get full credit (1.0) or
-        no credit (0.0) when you run your code - but if you have a 1.0 score and you do a failed run,
-        your score will not be changed.
+        This autograder keeps your highest score, not your last score. A correct run records
+        full credit (1.0). If the due date has passed, that score is reduced by the late penalty.
+        A failed run does not change a score you already have.
         </p>
 <?php } ?>
 <?php
@@ -581,6 +953,31 @@ if ( isset($LINK->title) ) {
   </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
 
+<?php if ( $XCODE !== false ) { ?>
+<div class="modal fade" id="parsons-hint" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="parsons-hint-title">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h2 class="modal-title" id="parsons-hint-title">Code Fragments</h2>
+      </div>
+      <div class="modal-body">
+        <p>These code fragments are <b>out of order</b>.
+        <b>Drag and drop</b> them into the correct sequence, then write your own solution in the editor.</p>
+        <div id="parsons-blocks"></div>
+        <p class="text-muted" style="margin-top: 12px; font-size: 12px;">
+        Drag to rearrange. Copying from this window is disabled.</p>
+      </div>
+<?php if ( $USER->instructor ) { ?>
+      <div class="modal-footer">
+        <button onclick="return copyInstructorSolution();" class="btn btn-default" type="button">Copy Solution</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+      </div>
+<?php } ?>
+    </div>
+  </div>
+</div>
+<?php } ?>
 
 <div id="overall" style="border: 3px solid black;">
 <div id="inputs">
@@ -602,18 +999,22 @@ if ( $dueDate->message ) {
     if ( strlen($CODE) > 0 ) {
         echo('<button onclick="resetcode()" class="btn btn-default" type="button">Reset Code</button> ');
     }
-    echo('<button onclick="$(\'#info\').modal();return false;" class="btn btn-default" type="button"><span class="glyphicon glyphicon-info-sign"></span></button>'."\n");
+    echo('<button id="info-button" onclick="return openInfoDialog();" class="btn btn-default" type="button" aria-label="About this autograder" title="About this autograder"><span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span></button> '."\n");
+    if ( $XCODE !== false ) {
+        echo('<button id="parsons-hint-button" onclick="return showParsonsHint();" class="btn btn-sparkle" type="button" title="Study code fragments" aria-label="Study code fragments">'."\n");
+        echo('<img src="static/sparkle.png" alt="" aria-hidden="true">'."\n");
+        echo('</button> '."\n");
+    }
 ?>
-<img id="spinner" src="static/spinner.gif" alt="" style="vertical-align: middle;display: none">
-<span id="redo" style="color:red;display:none"> Please correct your code and re-run. </span>
-<span id="complete" style="color:green;display:none"> Execution complete. </span>
-<span id="gradegood" style="color:green;display:none"> Grade updated on server. </span>
-<span id="gradelow" style="color:green;display:none"> Grade updated on server. </span>
-<span id="gradebad" style="color:red;display:none"> Error storing grade on server. </span>
-<br/>
-&nbsp;<br/>
+<img id="spinner" src="static/spinner.gif" alt="" aria-hidden="true" style="vertical-align: middle;display: none">
+<div id="a11y-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<span id="redo" style="color:red;display:none" aria-hidden="true"> Please correct your code and re-run. </span>
+<span id="complete" style="color:green;display:none" aria-hidden="true"> Execution complete. </span>
+<span id="gradegood" style="color:green;display:none" aria-hidden="true"> Grade updated on server. </span>
+<span id="gradelow" style="color:green;display:none" aria-hidden="true"> Grade updated on server. </span>
+<span id="gradebad" style="color:red;display:none" aria-hidden="true"> Error storing grade on server. </span>
 <div id="textarea" class="inputarea">
-<textarea id="code" style="width:100%; height: 100%; font-family:Courier,fixed;font-size:16px;color:blue;">
+<textarea id="code" aria-label="Python code editor" style="width:100%; height: 100%; font-family:Courier,fixed;font-size:16px;">
 <?php
 if ( $OLDCODE !== false ) {
     echo(htmlentities($OLDCODE));
@@ -626,14 +1027,13 @@ if ( $OLDCODE !== false ) {
 </div>
 <div id="outputs">
 <div id="left">
-<b>Your Output</b>
-<pre id="output" class="inputarea"></pre>
-</pre>
+<b id="your-output-label">Your Output</b>
+<pre id="output" class="inputarea" role="region" aria-labelledby="your-output-label" tabindex="0"></pre>
 </div>
 <?php if ( $EX !== false ) { ?>
 <div id="right">
-<b>Desired Output</b>
-<pre id="desired" class="inputarea"><?php echo($DESIRED); echo("\n"); ?></pre>
+<b id="desired-output-label">Desired Output</b>
+<pre id="desired" class="inputarea" role="region" aria-labelledby="desired-output-label" tabindex="0"><?php echo($DESIRED); echo("\n"); ?></pre>
 <span id="desired2" style="display:none"><?php echo($DESIRED2); echo("\n"); ?></span>
 </div>
 <?php } ?>
@@ -644,7 +1044,7 @@ if ( $OLDCODE !== false ) {
 <div id="footer" style="text-align: center">
 Setting:
 <?php
-    if ( $codemirror ) {
+    if ( $ace_editor ) {
         $editurl = reconstruct_query('index.php',array("editor" => 0));
         $textval = "Hide editor";
     } else {
@@ -654,10 +1054,10 @@ Setting:
     echo('<a href="'.$editurl.'">'.$textval.'</a>');
 ?>
 This software is based on <a href="http://skulpt.org/" target="_blank">Skulpt</a>
-and <a href="http://codemirror.net/" target="_blank">CodeMirror</a>.
+and <a href="https://ace.c9.io/" target="_blank">Ace</a>.
 The source code for this auto-grader is available on
 <a href="https://github.com/csev/tsugi" target="_blank">on GitHub</a>.
-<textarea id="resetcode" cols="80" style="display:none">
+<textarea id="resetcode" cols="80" style="display:none" aria-hidden="true" tabindex="-1" readonly aria-label="Original sample code used by Reset Code">
 <?php   echo(htmlentities($CODE)); ?>
 </textarea>
 <?php
@@ -687,10 +1087,22 @@ function compute_divs() {
 <?php } ?>
 
     if ( window.SPLIT_1 == false ) {
-        window.SPLIT_1 = $('#overall').split({orientation:'vertical', limit:100});
+        window.SPLIT_1 = $('#overall').split({
+            orientation:'vertical',
+            limit:100,
+            onDrag: function () {
+                if ( window.ACE_EDITOR !== false ) window.ACE_EDITOR.resize();
+            }
+        });
         window.console && console.log(window.SPLIT_1);
 <?php if ( $EX !== false ) { ?>
-        window.SPLIT_2 = $('#outputs').split({orientation:'horizontal', limit:100});
+        window.SPLIT_2 = $('#outputs').split({
+            orientation:'horizontal',
+            limit:100,
+            onDrag: function () {
+                if ( window.ACE_EDITOR !== false ) window.ACE_EDITOR.resize();
+            }
+        });
 <?php } ?>
     } else {
         window.SPLIT_1.position('50%');
@@ -699,25 +1111,98 @@ function compute_divs() {
 <?php } ?>
     }
     window.console && console.log('avail='+$avail+' favail='+$favail);
+    if ( window.ACE_EDITOR !== false ) {
+        window.ACE_EDITOR.resize();
+    }
 }
 
-<?php if ( $codemirror ) { ?>
-// Setup Codemirror
-function load_cm() {
-    window.CM_EDITOR = CodeMirror.fromTextArea(document.getElementById("code"),
-    {
-        mode: {name: "python",
-        version: 2,
-        singleLineStringErrors: false},
-        lineNumbers: true,
-        indentUnit: 4,
-        matchBrackets: true
-    });
-    window.CM_EDITOR.setSize('100%', '100%');
+<?php if ( $ace_editor ) { ?>
+function ace_save() {
+    if ( window.ACE_EDITOR === false ) return;
+    document.getElementById("code").value = window.ACE_EDITOR.getValue();
 }
+
+function ace_destroy() {
+    if ( window.ACE_EDITOR === false ) return;
+    ace_save();
+    window.ACE_EDITOR.destroy();
+    var host = document.getElementById("ace-host");
+    if ( host && host.parentNode ) {
+        host.parentNode.removeChild(host);
+    }
+    window.ACE_EDITOR = false;
+    var ta = document.getElementById("code");
+    if ( ta ) {
+        ta.classList.remove("ace-backed");
+        ta.removeAttribute("aria-hidden");
+        ta.removeAttribute("tabindex");
+    }
+}
+
+function load_ace() {
+    if ( typeof ace === "undefined" ) return;
+    if ( window.ACE_EDITOR !== false ) return;
+    var ta = document.getElementById("code");
+    if ( !ta ) return;
+    var parent = document.getElementById("textarea");
+    if ( !parent ) return;
+
+    var host = document.getElementById("ace-host");
+    if ( !host ) {
+        host = document.createElement("div");
+        host.id = "ace-host";
+        host.setAttribute("role", "presentation");
+        parent.insertBefore(host, ta);
+    }
+
+    ta.classList.add("ace-backed");
+    ta.setAttribute("aria-hidden", "true");
+    ta.setAttribute("tabindex", "-1");
+
+    ace.config.set("basePath", "static/ace");
+    var editor = ace.edit(host);
+    editor.setTheme("ace/theme/chrome");
+    editor.session.setMode("ace/mode/python");
+    editor.setShowPrintMargin(false);
+    editor.session.setTabSize(4);
+    editor.session.setUseSoftTabs(true);
+    editor.session.setUseWorker(false);
+    editor.setOptions({
+        fontSize: "16px",
+        fontFamily: "Courier,monospace",
+        showLineNumbers: true,
+        highlightActiveLine: true,
+        behavioursEnabled: true,
+        wrap: false
+    });
+    editor.setValue(ta.value || "", -1);
+    editor.clearSelection();
+    editor.gotoLine(1, 0, false);
+
+    // Ace's input textarea — better SR target than the backed-off source textarea
+    try {
+        var aceInput = editor.textInput && editor.textInput.getElement
+            ? editor.textInput.getElement()
+            : null;
+        if ( aceInput ) {
+            aceInput.setAttribute("aria-label", "Python code editor");
+        }
+    } catch (e) {}
+
+    window.ACE_EDITOR = editor;
+    editor.resize();
+}
+<?php } else { ?>
+function ace_save() {}
+function ace_destroy() {}
+function load_ace() {}
 <?php } ?>
 
  $().ready(function(){
+    if ( typeof initParsonsHintGuards === 'function' ) {
+        initParsonsHintGuards();
+    }
+    initAccessibleModals();
     // I cannot make this reliable :(
     $(window).resize(function () { compute_divs(); });
     window.MOBILE = $(window).width() <= 480;
@@ -730,12 +1215,13 @@ function load_cm() {
             setTimeout('compute_divs();', 1200);
         }
     })
+    window.INFO_FOCUS_RETURN = document.getElementById('info-button');
     $('#info').modal();
 <?php } ?>
     load_files();
     if ( MOBILE === false ) {
-<?php if ( $codemirror ) { ?>
-        load_cm();
+<?php if ( $ace_editor ) { ?>
+        load_ace();
 <?php } ?>
         compute_divs();
         setTimeout('compute_divs();', 1200);

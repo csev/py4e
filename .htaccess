@@ -1,3 +1,14 @@
+# Chrome Private Prefetch Proxy: allow prefetch of public course pages
+# (must be application/trafficadvice+json, not application/json).
+<Files "traffic-advice">
+    <IfModule mod_mime.c>
+        ForceType application/trafficadvice+json
+    </IfModule>
+    <IfModule mod_headers.c>
+        Header set Cache-Control "public, max-age=86400"
+    </IfModule>
+</Files>
+
 #
 # Depending on your Apache web server, you may some tweaks
 #
@@ -16,6 +27,14 @@
 
 <IfModule mod_rewrite.c>
     RewriteEngine on
+    # Old interactive-book URLs go to the book page.
+    RewriteRule ^trinket3?(/.*)?$ /book.php [R=301,L,NC]
+    # config.php stubs / secrets; FileRouter also maps /config and /config-dist
+    RewriteRule ^config(-dist)?(\.php)?(/.*)?$ - [R=404,L,NS]
+    # Include-only fragments (need Tsugi $OUTPUT / $CFG; not standalone pages)
+    RewriteRule ^(nav|top|footer|buildmenu|sanity|tsugi_settings)\.php$ - [R=404,L,NS]
+    # Route /labs to Tsugi (must precede the !-d rule)
+    RewriteRule ^labs/?$ tsugi.php [L,QSA]
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} !=/favicon.ico

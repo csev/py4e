@@ -1,9 +1,16 @@
 <?php
+
+if ( ! defined('COOKIE_SESSION') ) {
+    define('COOKIE_SESSION', true);
+}
+
 use \Tsugi\Core\LTIX;
 use \Tsugi\UI\Output;
 use \Tsugi\UI\Pages;
 
+require_once "sanity.php";
 require_once "top.php";
+
 require_once "nav.php";
 ?>
 <main id="container">
@@ -53,14 +60,11 @@ You can also take this course at:
 <ul>
 <li><a href="https://www.coursera.org/specializations/python" target="_blank" rel="noopener noreferrer">Coursera: Python for Everybody Specialization</a> </li>
 <li><a href="https://www.edx.org/bio/charles-severance" target="_blank" rel="noopener noreferrer">edX: Python for Everybody</a></li>
-<!--
-<li><a href="https://www.futurelearn.com/courses/programming-for-everybody-python" target="_blank">FutureLearn: Programming for Everybody (Getting Started with Python)</a></li>
--->
 <li><a href="https://www.youtube.com/watch?v=8DvywoWv6fI" target="_blank" rel="noopener noreferrer">FreeCodeCamp</a></li>
 <li><a href="https://online.umich.edu/series/python-for-everybody/" target="_blank" rel="noopener noreferrer">Free certificates for University of Michigan students and staff</a></li>
 </ul>
 <p>
-If you <a href="tsugi/login.php">log in</a> to this site
+If you <a href="login">log in</a> to this site
 you have joined a free, global
 open and online course.  You have a grade book, autograded assignments, discussion forums, and can earn
 badges for your efforts.</p>

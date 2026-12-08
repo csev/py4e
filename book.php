@@ -11,7 +11,7 @@
 <p>
         The sample code and data files for the book are here: <a href="http://www.py4e.com/code3/" target="_blank" rel="noopener noreferrer">Code Samples</a>.
 </p>
-<p><b><a href="courses">Other courses / web sites using this book</a></b>
+<p><b><a href="others">Other courses / web sites using this book</a></b>
 </p>
 <p>
 Book translations:
@@ -29,16 +29,12 @@ Book translations:
 </li>
        <li class="menu-text"><a href="http://amzn.to/29LrtC0" target="_blank" rel="noopener noreferrer">Kindle edition</a> of the book</li>
        <li class="menu-text">Free: <a href="http://do1.dr-chuck.com/pythonlearn/EN_us/pythonlearn.pdf" target="_blank" rel="noopener noreferrer">PDF</a>,
-       <a href="html3">HTML</a>,
+       <a href="../html3">HTML</a>,
        <a href="http://do1.dr-chuck.com/pythonlearn/EN_us/pythonlearn.epub" target="_blank" rel="noopener noreferrer">EPUB</a></li>
        <li class="menu-text"><a href="https://eng.libretexts.org/Textbook_Maps/Computer_Science/Map%3A_Python_for_Everybody_(Severance)" target="_blank" rel="noopener noreferrer">HTML with examples in Jupyter Notebooks from LibreTexts.org</a></li>
 <!--
        <li class="menu-text"><a href="https://github.com/csev/py4e/raw/master/book3/zips/pfe.zip" target="_blank" rel="noopener noreferrer">Download HTML in a ZIP (~6MB)</a></li>
 -->
-<!--
-       <li class="menu-text"><a href="trinket3" target="_blank" rel="noopener noreferrer">Interactive HTML from Trinket.io</a></li>
--->
-       <li class="menu-text"><a href="https://books.trinket.io/pfe/index.html" target="_blank" rel="noopener noreferrer">Interactive HTML from Trinket.io</a></li>
      </ul>
   </li>
 <li> Spanish -
@@ -211,10 +207,17 @@ https://www.bilibili.com/video/av46649799</a>
   </li>
      </ul>
   </li>
-<li>Persian  - In progress thanks to Diana Mazhari
+<li>Persian - Thanks to <a href="https://www.linkedin.com/in/nooshin-zekavat" target="_blank">Nooshin Zekavat</a>
 <ul>
 <li>Free: 
-<a href="translations/FA/PY4E_chapters_1_2.pdf" target="_blank" rel="noopener noreferrer">Chapter 1 and 2</a>
+<a href="translations/FA/2026-11-17-Persian-Translation-Zekavat.pdf" target="_blank" rel="noopener noreferrer">پایتون برای همه</a>
+</li>
+</ul>
+</li>
+<li>Turkish in progress - Thanks to <a href="https://www.linkedin.com/in/altay-arbak-ph-d-33622087/" target="_blank">Dr. Altay Arbak</a>
+<ul>
+<li>Chapter 1: 
+<a href="translations/TR/2026-10-20-HerkesIcinPython-Bolum1.pdf" target="_blank" rel="noopener noreferrer">Herkes İçin Python</a>
 </li>
 </ul>
 </li>
