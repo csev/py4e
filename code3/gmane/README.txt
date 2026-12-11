@@ -68,7 +68,7 @@ that does not appear to be a properly formatted message.
 
 Sometimes gmane.org is missing a message.  Perhaps administrators can delete messages
 or perhaps they get lost - I don't know.   If your spider stops, and it seems it has hit
-a missing message, go into the Database Browser for SQLite and add a row with the missing id - leave
+a missing message, go into the DB Browser for SQLite and add a row with the missing id - leave
 all the other fields blank - and then restart gmane.py.   This will unstick the 
 spidering process and allow it to continue.  These empty messages will be ignored in the next
 phase of the process.
