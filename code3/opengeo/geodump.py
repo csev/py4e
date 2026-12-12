@@ -1,12 +1,11 @@
 import sqlite3
 import json
-import codecs
 
 conn = sqlite3.connect('opengeo.sqlite')
 cur = conn.cursor()
 
 cur.execute('SELECT * FROM Locations')
-fhand = codecs.open('where.js', 'w', "utf-8")
+fhand = open('where.js', 'w', encoding='utf-8')
 fhand.write("myData = [\n")
 count = 0
 for row in cur :
