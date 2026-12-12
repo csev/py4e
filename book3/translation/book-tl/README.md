@@ -15,7 +15,7 @@ cd book3/translation/book-tl
 bash book.sh
 ```
 
-This will generate `x.pdf` in the `book-tl` directory.
+This will generate `book.pdf` in the `book-tl` directory.
 
 ## Files
 

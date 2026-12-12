@@ -15,10 +15,10 @@ echo Using python command: $MY_PYTHON
 # EPUB and Word output, and the PDF's T1 fonts, can typeset the real characters.
 
 # For yucks make the epub
-cat epub-metadata.txt *.mkd | grep -v '^%' | $MY_PYTHON pre-html.py | $MY_PYTHON verbatim.py | tr -d '\001' | pandoc --default-image-extension=svg --css=epub.css -o x.epub
+cat epub-metadata.txt *.mkd | grep -v '^%' | $MY_PYTHON pre-html.py | $MY_PYTHON verbatim.py | tr -d '\001' | pandoc --default-image-extension=svg --css=epub.css -o book.epub
 
 # For yucks make the word
-cat epub-metadata.txt *.mkd | grep -v '^%' | $MY_PYTHON pre-html.py | $MY_PYTHON verbatim.py | tr -d '\001' | pandoc --default-image-extension=svg -t docx -o x.docx
+cat epub-metadata.txt *.mkd | grep -v '^%' | $MY_PYTHON pre-html.py | $MY_PYTHON verbatim.py | tr -d '\001' | pandoc --default-image-extension=svg -t docx -o book.docx
 
 rm tmp.* *.tmp *.aux
 pandoc A0-preface.mkd -o tmp.prefacex.tex
@@ -56,14 +56,16 @@ else
     # ps2pdf14 -dProcessColorModel=/DeviceGray -sColorConversionStrategy=Gray -dPDFSETTINGS=/prepress -dEmbedAllFonts=true tmp.ps x14.pdf
 fi
 
-cp tmp.tex x.tex
+cp tmp.tex book.tex
 
-if [[ "$OSTYPE" == "darwin"* ]]; then
-  open x.pdf
+if [ -n "${ALLBOOKS:-}" ]; then
+  echo "PDF is book.pdf"
+elif [[ "$OSTYPE" == "darwin"* ]]; then
+  open book.pdf
 elif [[ "$OSTYPE" == "linux-gnu" && -n "$DISPLAY" ]]; then
-  xdg-open x.pdf
+  xdg-open book.pdf
 else
-  echo "Output on x.pdf"
+  echo "Output on book.pdf"
 fi
 
 rm tmp.*

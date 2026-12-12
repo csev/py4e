@@ -214,7 +214,7 @@ from <a
 href="http://www.py4e.com/code3/mbox.txt">www.py4e.com/code3/mbox.txt</a></p>
 <pre class="python"><code>&gt;&gt;&gt; fhand = open(&#39;mbox.txt&#39;)
 &gt;&gt;&gt; print(fhand)
-&lt;_io.TextIOWrapper name=&#39;mbox.txt&#39; mode=&#39;r&#39; encoding=&#39;cp1252&#39;&gt;</code></pre>
+&lt;_io.TextIOWrapper name=&#39;mbox.txt&#39; mode=&#39;r&#39; encoding=&#39;utf-8&#39;&gt;</code></pre>
 <p></p>
 <p>If the <code>open</code> is successful, the operating system returns
 us a <em>file handle</em>. The file handle is not the actual data
@@ -564,7 +564,7 @@ our peers.</p>
 parameter:</p>
 <pre class="python"><code>&gt;&gt;&gt; fout = open(&#39;output.txt&#39;, &#39;w&#39;)
 &gt;&gt;&gt; print(fout)
-&lt;_io.TextIOWrapper name=&#39;output.txt&#39; mode=&#39;w&#39; encoding=&#39;cp1252&#39;&gt;</code></pre>
+&lt;_io.TextIOWrapper name=&#39;output.txt&#39; mode=&#39;w&#39; encoding=&#39;utf-8&#39;&gt;</code></pre>
 <p>If the file already exists, opening it in write mode clears out the
 old data and starts fresh, so be careful! If the file doesn’t exist, a
 new one is created.</p>

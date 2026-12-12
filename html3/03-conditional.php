@@ -416,7 +416,7 @@ does not execute the following statement.</p>
 <p>Here is a sample program to convert a Fahrenheit temperature to a
 Celsius temperature:</p>
 <p> </p>
-<pre class="python"><code>inp = input(&#39;Enter Fahrenheit Temperature: &#39;)
+<pre class="python"><code>inp = input(&#39;Enter Fahrenheit Temperature:&#39;)
 fahr = float(inp)
 cel = (fahr - 32.0) * 5.0 / 9.0
 print(cel)

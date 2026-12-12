@@ -725,10 +725,10 @@ Tracks, Albums, and Artists
 </figure>
 <h2 id="sample-multi-table-application">Sample multi-table
 application</h2>
-<p>A sample application called <code>tracks_csv.py</code> shows how
-these ideas can be combined to parse textual data and load it into
-several tables using a proper data model with relational connections
-between the tables.</p>
+<p>A sample application called <code>tracks.py</code> shows how these
+ideas can be combined to parse textual data and load it into several
+tables using a proper data model with relational connections between the
+tables.</p>
 <p>This application reads and parses a comma-separated file
 <code>tracks.csv</code> based on an export from Dr. Chuck’s iTunes
 library.</p>
@@ -768,7 +768,7 @@ use in <code>INSERT IGNORE</code> statements. This is more succinct than
 separate <code>CREATE INDEX</code> statements but has the same
 effect.</p>
 <p>With these tables in place, we write the following code
-<code>tracks_csv.py</code> to parse the data and insert it into the
+<code>tracks.py</code> to parse the data and insert it into the
 tables:</p>
 <pre class="python"><code>import sqlite3
 
