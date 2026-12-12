@@ -78,7 +78,7 @@ equivalent of a blank line.
 
 Once we send that blank line, we write a loop that receives data in
 512-character chunks from the socket and prints the data out until there
-is no more data to read (i.e., `recv()` returns an empty string).
+is no more data to read (i.e., `recv()` returns zero bytes).
 
 The program produces the following output:
 
@@ -199,7 +199,7 @@ data.
 Your results may be different depending on your network speed. Also note
 that on the last call to `recv()` we get 3167 bytes, which is
 the end of the stream, and in the next call to `recv()` we
-get a zero-length string that tells us that the server has called
+get zero bytes, which tells us that the server has called
 `close()` on its end of the socket and there is no more data
 forthcoming.
 
