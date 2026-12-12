@@ -19,7 +19,7 @@ To produce the book run
 
     bash book.sh
 
-The output `bash book.sh` is in the file `x.pdf` and `x.epub`.
+The output of `bash book.sh` is `book.pdf`, `book.epub`, `book.docx`, and `book.tex`.
 
 ## Build Server
 
@@ -53,7 +53,7 @@ script if you intend on contributing a new script.
 
 ## KindleGen
 
-The `book.sh` script will generate the `x.mobi` file if KindleGen is in the path:
+`mobi.sh` writes `book.mobi` from `book.epub` if KindleGen is in the path:
 
     https://www.amazon.com/gp/feature.html?docId=1000765211
 
@@ -70,7 +70,7 @@ For MacOS you need to download from here:
 
 ## Createspace
 
-Just take the `x.pdf` and `x.mobi` files and copy them into the `createspace`
+Just take `amazon.pdf` and `book.mobi` and copy them into the `createspace`
 folder, adding a date in the filename as version and then upload them to 
 createspace ins kindle publishing.
 

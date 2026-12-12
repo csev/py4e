@@ -445,10 +445,10 @@ developer list. You can spider another repository by changing that base
 url. Make sure to delete the <em>content.sqlite</em> file if you switch
 the base url.</p>
 <p>The <em>gmane.py</em> file operates as a responsible caching spider
-in that it runs slowly and retrieves one mail message per second so as
-to avoid getting throttled. It stores all of its data in a database and
-can be interrupted and restarted as often as needed. It may take many
-hours to pull all the data down. So you may need to restart several
+in that it runs slowly and pauses for one second every 100 messages so
+as to avoid getting throttled. It stores all of its data in a database
+and can be interrupted and restarted as often as needed. It may take
+many hours to pull all the data down. So you may need to restart several
 times.</p>
 <p>Here is a run of <em>gmane.py</em> retrieving the last five messages
 of the Sakai developer list:</p>
@@ -473,8 +473,8 @@ of messages or it reaches a page that does not appear to be a properly
 formatted message.</p>
 <p>Sometimes the repository is missing a message. Perhaps administrators
 can delete messages or perhaps they get lost. If your spider stops, and
-it seems it has hit a missing message, go into the SQLite Manager and
-add a row with the missing id leaving all the other fields blank and
+it seems it has hit a missing message, go into the DB Browser for SQLite
+and add a row with the missing id leaving all the other fields blank and
 restart <em>gmane.py</em>. This will unstick the spidering process and
 allow it to continue. These empty messages will be ignored in the next
 phase of the process.</p>
@@ -483,9 +483,9 @@ have them in <em>content.sqlite</em>, you can run <em>gmane.py</em>
 again to get new messages as they are sent to the list.</p>
 <p>The <em>content.sqlite</em> data is pretty raw, with an inefficient
 data model, and not compressed. This is intentional as it allows you to
-look at <em>content.sqlite</em> in the SQLite Manager to debug problems
-with the spidering process. It would be a bad idea to run any queries
-against this database, as they would be quite slow.</p>
+look at <em>content.sqlite</em> in the DB Browser for SQLite to debug
+problems with the spidering process. It would be a bad idea to run any
+queries against this database, as they would be quite slow.</p>
 <p>The second process is to run the program <em>gmodel.py</em>. This
 program reads the raw data from <em>content.sqlite</em> and produces a
 cleaned-up and well-modeled version of the data in the file

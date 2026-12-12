@@ -701,9 +701,7 @@ method within the <code>stuff</code>. This is equivalent to calling the
 and passing the <code>stuff</code> object as the first parameter and the
 position we are looking for as the second parameter.</p>
 <p>At the end of the program, the <code>stuff</code> object is discarded
-but not before calling the <em>destructor</em> (named
-<code>__del__</code>) so that the object can clean up any loose ends as
-necessary.</p>
+and Python frees its memory.</p>
 <p>Those are the basics of object-oriented programming. There are many
 additional details as to how to best use object-oriented approaches when
 developing large applications and libraries that are beyond the scope of

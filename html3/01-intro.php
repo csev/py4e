@@ -412,8 +412,8 @@ terminal or command window and you will type <em>python</em> and the
 Python interpreter will start executing in interactive mode and appear
 somewhat as follows:</p>
 <p></p>
-<pre class="python"><code>Python 3.11.6 (main, Nov  2 2023, 04:39:43)
-   [Clang 14.0.3 (clang-1403.0.22.14.1)] on darwin
+<pre class="python"><code>Python 3.15.2 (main, Oct 25 2026, 16:57:51)
+   [Clang 21.0.0 (clang-2100.3.34.2)] on darwin
 Type &quot;help&quot;, &quot;copyright&quot;, &quot;credits&quot; or &quot;license&quot; for more
 information.
 &gt;&gt;&gt;</code></pre>

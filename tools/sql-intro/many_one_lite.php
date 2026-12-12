@@ -199,7 +199,7 @@ The ZIP file contains the <b>tracks.csv</b> file to be used for this assignment.
 You can export your own tracks from iTunes and create a database, but
 for the database that you turn in for this assignment, only use the 
 <b>tracks.csv</b> data that is provided.
-You can adapt the <b>tracks_csv.py</b> application in the zip file
+You can adapt the <b>tracks.py</b> application in the zip file
 to complete the assignment.
 </p>
 <p>

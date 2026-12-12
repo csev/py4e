@@ -12,10 +12,10 @@ fi
 echo Using python command: $MY_PYTHON
 
 # For yucks make the epub
-cat epub-metadata.txt *.mkd | grep -v '^%' | $MY_PYTHON pre-html.py | $MY_PYTHON verbatim.py | iconv -f utf8 -t ascii//TRANSLIT | tr -d '\001' | pandoc --default-image-extension=svg --css=epub.css -o x.epub
+cat epub-metadata.txt *.mkd | grep -v '^%' | $MY_PYTHON pre-html.py | $MY_PYTHON verbatim.py | iconv -f utf8 -t ascii//TRANSLIT | tr -d '\001' | pandoc --default-image-extension=svg --css=epub.css -o book.epub
 
 # For yucks make the word
-cat epub-metadata.txt *.mkd | grep -v '^%' | $MY_PYTHON pre-html.py | $MY_PYTHON verbatim.py | iconv -f utf8 -t ascii//TRANSLIT | tr -d '\001' | pandoc --default-image-extension=svg -t docx -o x.docx
+cat epub-metadata.txt *.mkd | grep -v '^%' | $MY_PYTHON pre-html.py | $MY_PYTHON verbatim.py | iconv -f utf8 -t ascii//TRANSLIT | tr -d '\001' | pandoc --default-image-extension=svg -t docx -o book.docx
 
 rm tmp.* *.tmp *.aux
 pandoc A0-preface.mkd -o tmp.prefacex.tex
@@ -42,25 +42,25 @@ if [ -f .chinese ] ; then
     xelatex tmp
     makeindex tmp
     xelatex tmp
-    mv tmp.pdf x.pdf
+    mv tmp.pdf book.pdf
 else
     latex tmp
     makeindex tmp
     latex tmp
-    dvipdf tmp.dvi x.pdf
+    dvipdf tmp.dvi book.pdf
     # dvips tmp.dvi
     # ps2pdf13 -dProcessColorModel=/DeviceGray -sColorConversionStrategy=Gray -dPDFSETTINGS=/prepress -dEmbedAllFonts=true tmp.ps x13.pdf
     # ps2pdf14 -dProcessColorModel=/DeviceGray -sColorConversionStrategy=Gray -dPDFSETTINGS=/prepress -dEmbedAllFonts=true tmp.ps x14.pdf
 fi
 
-cp tmp.tex x.tex
+cp tmp.tex book.tex
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
-  open x.pdf
+  open book.pdf
 elif [[ "$OSTYPE" == "linux-gnu" && -n "$DISPLAY" ]]; then
-  xdg-open x.pdf
+  xdg-open book.pdf
 else
-  echo "Output on x.pdf"
+  echo "Output on book.pdf"
 fi
 
 rm tmp.*
