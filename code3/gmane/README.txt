@@ -18,7 +18,7 @@ The first step is to spider the repository.  The base URL
 is hard-coded in the gmane.py and is hard-coded to the Sakai
 developer list.  Make sure to delete the content.sqlite file if you 
 switch the base url.  The gmane.py file operates as a spider in 
-that it runs slowly and retrieves one mail message per second so 
+that it runs slowly and pauses for one second every 100 messages so 
 as to avoid getting throttled by gmane.org.   It stores all of
 its data in a database and can be interrupted and re-started 
 as often as needed.   It may take many hours to pull all the data
@@ -68,7 +68,7 @@ that does not appear to be a properly formatted message.
 
 Sometimes gmane.org is missing a message.  Perhaps administrators can delete messages
 or perhaps they get lost - I don't know.   If your spider stops, and it seems it has hit
-a missing message, go into the SQLite Manager and add a row with the missing id - leave
+a missing message, go into the DB Browser for SQLite and add a row with the missing id - leave
 all the other fields blank - and then restart gmane.py.   This will unstick the 
 spidering process and allow it to continue.  These empty messages will be ignored in the next
 phase of the process.
