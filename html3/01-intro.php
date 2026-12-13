@@ -283,8 +283,8 @@ turned off.</p></li>
 but it is much slower than the main memory. The advantage of the
 secondary memory is that it can store information even when there is no
 power to the computer. Examples of secondary memory are disk drives or
-flash memory (typically found in USB sticks and portable music
-players).</p></li>
+flash memory (typically found in USB sticks and solid-state
+drives).</p></li>
 <li><p>The <em>Input and Output Devices</em> are simply our screen,
 keyboard, mouse, microphone, speaker, touchpad, etc. They are all of the
 ways we interact with the computer.</p></li>
@@ -470,6 +470,8 @@ interacting with the inhabitants of Planet Python:</p>
 <pre class="python"><code>&gt;&gt;&gt; good-bye
 Traceback (most recent call last):
   File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    good-bye
+    ^^^^
 NameError: name &#39;good&#39; is not defined
 &gt;&gt;&gt; if you don&#39;t mind, I need to leave
   File &quot;&lt;stdin&gt;&quot;, line 1
@@ -616,7 +618,7 @@ Python program.</p>
 <p>It might be easiest to understand what a program is by thinking about
 a problem that a program might be built to solve, and then looking at a
 program that would solve that problem.</p>
-<p>Lets say you are doing Social Computing research on Facebook posts
+<p>Let’s say you are doing Social Computing research on Facebook posts
 and you are interested in the most frequently used word in a series of
 posts. You could print out the stream of Facebook posts and pore over
 the text looking for the most common word, but that would take a long
@@ -741,6 +743,8 @@ SyntaxError: invalid syntax
 &gt;&gt;&gt; primt (&#39;Hello world&#39;)
 Traceback (most recent call last):
   File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    primt (&#39;Hello world&#39;)
+    ^^^^^
 NameError: name &#39;primt&#39; is not defined. Did you mean: &#39;print&#39;?
 
 &gt;&gt;&gt; I hate you Python!

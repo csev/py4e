@@ -232,7 +232,8 @@ traceback and you will not get a handle to access the contents of the
 file:</p>
 <pre class="python"><code>&gt;&gt;&gt; fhand = open(&#39;stuff.txt&#39;)
 Traceback (most recent call last):
-File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    fhand = open(&#39;stuff.txt&#39;)
 FileNotFoundError: [Errno 2] No such file or directory: &#39;stuff.txt&#39;</code></pre>
 <p>Later we will use <code>try</code> and <code>except</code> to deal
 more gracefully with the situation where we attempt to open a file that
@@ -307,9 +308,10 @@ print(&#39;Line Count:&#39;, count)
 # Code: https://www.py4e.com/code3/open.py</code></pre>
 <p>We can use the file handle as the sequence in our <code>for</code>
 loop. Our <code>for</code> loop simply counts the number of lines in the
-file and prints them out. The rough translation of the <code>for</code>
-loop into English is, “for each line in the file represented by the file
-handle, add one to the <code>count</code> variable.”</p>
+file and prints out the count. The rough translation of the
+<code>for</code> loop into English is, “for each line in the file
+represented by the file handle, add one to the <code>count</code>
+variable.”</p>
 <p>The reason that the <code>open</code> function does not read the
 entire file is that the file might be quite large with many gigabytes of
 data. The <code>open</code> statement takes the same amount of time
@@ -348,11 +350,11 @@ exhausts the resource:</p>
 94626
 &gt;&gt;&gt; print(len(fhand.read()))
 0</code></pre>
-<p>Remember that this form of the <code>open</code> function should only
-be used if the file data will fit comfortably in the main memory of your
-computer. If the file is too large to fit in main memory, you should
-write your program to read the file in chunks using a <code>for</code>
-or <code>while</code> loop.</p>
+<p>Remember that the <code>read</code> method should only be used if the
+file data will fit comfortably in the main memory of your computer. If
+the file is too large to fit in main memory, you should write your
+program to read the file in chunks using a <code>for</code> or
+<code>while</code> loop.</p>
 <h2 id="searching-through-a-file">Searching through a file</h2>
 <p>When you are searching through data in a file, it is a very common
 pattern to read through a file, ignoring most of the lines and only
@@ -485,7 +487,7 @@ python search6.py
 Enter the file name: mbox-short.txt
 There were 27 subject lines in mbox-short.txt</code></pre>
 <p>Before peeking at the next section, take a look at the above program
-and ask yourself, “What could go possibly wrong here?” or “What might
+and ask yourself, “What could possibly go wrong here?” or “What might
 our friendly user do that would cause our nice little program to
 ungracefully exit with a traceback, making us look not-so-cool in the
 eyes of our users?”</p>
@@ -676,8 +678,8 @@ Average spam confidence: 0.894128046745
 
 Enter the file name: mbox-short.txt
 Average spam confidence: 0.750718518519</code></pre>
-<p>Test your file on the <em>mbox.txt</em> and <em>mbox-short.txt</em>
-files.</p>
+<p>Test your program on the <em>mbox.txt</em> and
+<em>mbox-short.txt</em> files.</p>
 <p><strong>Exercise 3:</strong></p>
 <p>Sometimes when programmers get bored or want to have a bit of fun,
 they add a harmless <em>Easter Egg</em> to their program. Modify the

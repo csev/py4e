@@ -258,7 +258,7 @@ common way to do that is to combine the functions <code>range</code> and
     numbers[i] = numbers[i] * 2</code></pre>
 <p>This loop traverses the list and updates each element.
 <code>len</code> returns the number of elements in the list.
-<code>range</code> returns a list of indices from 0 to <span
+<code>range</code> returns a sequence of indices from 0 to <span
 class="math inline"><em>n</em> − 1</span>, where <span
 class="math inline"><em>n</em></span> is the length of the list. Each
 time through the loop, <code>i</code> gets the index of the next
@@ -398,7 +398,7 @@ loops:</p>
 &gt;&gt;&gt; print(sum(nums))
 154
 &gt;&gt;&gt; print(sum(nums)/len(nums))
-25</code></pre>
+25.666666666666668</code></pre>
 <p>The <code>sum()</code> function only works when the list elements are
 numbers. The other functions (<code>max()</code>, <code>len()</code>,
 etc.) work with lists of strings and other types that can be
@@ -619,7 +619,7 @@ None
 
 &gt;&gt;&gt; t3 = t1 + [3]
 &gt;&gt;&gt; print(t3)
-[1, 2, 3]
+[1, 2, 3, 3]
 &gt;&gt;&gt; t1 is t3
 False</code></pre>
 <p>This difference is important when you write functions that are
@@ -726,13 +726,17 @@ it better?</p>
 <pre><code>python search8.py
 Sat
 Traceback (most recent call last):
-  File &quot;search8.py&quot;, line 5, in &lt;module&gt;
+  File &quot;search8.py&quot;, line 4, in &lt;module&gt;
     if words[0] != &#39;From&#39; : continue
+       ~~~~~^^^
 IndexError: list index out of range</code></pre>
 <p>It kind of works and we see the day from the first line (Sat), but
 then the program fails with a traceback error. What went wrong? What
 messed-up data caused our elegant, clever, and very Pythonic program to
 fail?</p>
+<p>(If you run the <code>search8.py</code> and <code>search9.py</code>
+files that come with the book, you will not see this error, because they
+already include the check that we add below.)</p>
 <p>You could stare at it for a long time and puzzle through it or ask
 someone for help, but the quicker and smarter approach is to add a
 <code>print</code> statement. The best place to add the print statement
@@ -740,7 +744,7 @@ is right before the line where the program failed and print out the data
 that seems to be causing the failure.</p>
 <p>Now this approach may generate a lot of lines of output, but at least
 you will immediately have some clue as to the problem at hand. So we add
-a print of the variable <code>words</code> right before line five. We
+a print of the variable <code>words</code> right before line four. We
 even add a prefix “Debug:” to the line so we can keep our regular output
 separate from our debug output.</p>
 <pre class="python"><code>for line in fhand:
@@ -755,8 +759,9 @@ happened just before the traceback.</p>
 Debug: [&#39;X-DSPAM-Probability:&#39;, &#39;0.0000&#39;]
 Debug: []
 Traceback (most recent call last):
-  File &quot;search9.py&quot;, line 6, in &lt;module&gt;
+  File &quot;search9.py&quot;, line 5, in &lt;module&gt;
     if words[0] != &#39;From&#39; : continue
+       ~~~~~^^^
 IndexError: list index out of range</code></pre>
 <p>Each debug line is printing the list of words which we get when we
 <code>split</code> the line into words. When the program fails, the list
@@ -778,7 +783,6 @@ code to avoid checking the first word if the first word is not there.
 There are many ways to protect this code; we will choose to check the
 number of words we have before we look at the first word:</p>
 <pre class="python"><code>fhand = open(&#39;mbox-short.txt&#39;)
-count = 0
 for line in fhand:
     words = line.split()
     # print(&#39;Debug:&#39;, words)
@@ -871,7 +875,7 @@ href="http://www.py4e.com/code3/romeo.txt">www.py4e.com/code3/romeo.txt</a>.
 Create a list of unique words, which will contain the final result.
 Write a program to open the file <code>romeo.txt</code> and read it line
 by line. For each line, split the line into a list of words using the
-<code>split</code> function. For each word, check to see if the word is
+<code>split</code> method. For each word, check to see if the word is
 already in the list of unique words. If the word is not in the list of
 unique words, add it to the list. When the program completes, sort and
 print the list of unique words in alphabetical order.</p>
@@ -887,13 +891,13 @@ collection of emails. This was used by early email servers and desktop
 apps. Without getting into too many details, MBOX is a text file, which
 stores emails consecutively. Emails are separated by a special line
 which starts with <code>From</code> (notice the space). Importantly,
-lines starting with <code>From:</code> (notice the colon) describes the
-email itself and does not act as a separator. Imagine you wrote a
-minimalist email app, that lists the email of the senders in the user’s
-Inbox and counts the number of emails.</p>
+lines starting with <code>From:</code> (notice the colon) describe the
+email itself and do not act as a separator. Imagine you wrote a
+minimalist email app, that lists the email addresses of the senders in
+the user’s Inbox and counts the number of emails.</p>
 <p>Write a program to read through the mail box data and when you find a
 line that starts with “From”, you will split the line into words using
-the <code>split</code> function. We are interested in who sent the
+the <code>split</code> method. We are interested in who sent the
 message, which is the second word on the From line.</p>
 <pre><code>From stephen.marquard@uct.ac.za Sat Jan 5 09:14:16 2008</code></pre>
 <p>You will parse the From line and print out the second word for each

@@ -240,7 +240,7 @@ span multiple lines.</p>
 <p>Calling <code>fromstring</code> converts the string representation of
 the XML into a “tree” of XML elements. When the XML is in a tree, we
 have a series of methods we can call to extract portions of data from
-the XML string. The <code>find</code> function searches through the XML
+the XML string. The <code>find</code> method searches through the XML
 tree and retrieves the element that matches the specified tag.</p>
 <pre><code>Name: Chuck
 Attr: yes</code></pre>
@@ -282,10 +282,10 @@ for item in lst:
 # Code: https://www.py4e.com/code3/xml2.py</code></pre>
 <p>The <code>findall</code> method retrieves a Python list of subtrees
 that represent the <code>user</code> structures in the XML tree. Then we
-can write a <code>for</code> loop that looks at each of the user nodes,
-and prints the <code>name</code> and <code>id</code> text elements as
-well as the <code>x</code> attribute from the <code>user</code>
-node.</p>
+can write a <code>for</code> loop that looks at each of the
+<code>user</code> nodes, and prints the <code>name</code> and
+<code>id</code> text elements as well as the <code>x</code> attribute
+from the <code>user</code> node.</p>
 <pre><code>User count: 2
 Name Chuck
 Id 001
@@ -294,7 +294,7 @@ Name Brent
 Id 009
 Attribute 7</code></pre>
 <p>It is important to include all parent level elements in the
-<code>findall</code> statement except for the top level element (e.g.,
+<code>findall</code> call except for the top level element (e.g.,
 <code>users/user</code>). Otherwise, Python will not find any desired
 nodes.</p>
 <pre class="python"><code>import xml.etree.ElementTree as ET
@@ -322,8 +322,8 @@ lst2 = stuff.findall(&#39;user&#39;)
 print(&#39;User count:&#39;, len(lst2))</code></pre>
 <p><code>lst</code> stores all <code>user</code> elements that are
 nested within their <code>users</code> parent. <code>lst2</code> looks
-for <code>user</code> elements that are not nested within the top level
-<code>stuff</code> element where there are none.</p>
+for <code>user</code> elements that are direct children of the top level
+<code>stuff</code> element, and there are none.</p>
 <pre><code>User count: 2
 User count: 0</code></pre>
 <h2 id="javascript-object-notation---json">JavaScript Object Notation -
@@ -347,9 +347,9 @@ from above:</p>
    }
 }</code></pre>
 <p>You will notice some differences. First, in XML, we can add
-attributes like “intl” to the “phone” tag. In JSON, we simply have
-key-value pairs. Also the XML “person” tag is gone, replaced by a set of
-outer curly braces.</p>
+attributes like <code>type="intl"</code> to the “phone” tag. In JSON, we
+simply have key-value pairs. Also the XML “person” tag is gone, replaced
+by a set of outer curly braces.</p>
 <p>In general, JSON structures are simpler than XML because JSON has
 fewer capabilities than XML. But JSON has the advantage that it maps
 <em>directly</em> to some combination of dictionaries and lists. And
@@ -421,13 +421,13 @@ processors store documents internally using XML rather than JSON.</p>
 <h2 id="application-programming-interfaces">Application Programming
 Interfaces</h2>
 <p>We now have the ability to exchange data between applications using
-Hypertext Transport Protocol (HTTP) and a way to represent complex data
+Hypertext Transfer Protocol (HTTP) and a way to represent complex data
 that we are sending back and forth between these applications using
 eXtensible Markup Language (XML) or JavaScript Object Notation
 (JSON).</p>
 <p>The next step is to begin to define and document “contracts” between
 applications using these techniques. The general name for these
-application-to-application contracts is <em>Application Program
+application-to-application contracts is <em>Application Programming
 Interfaces</em> (APIs). When we use an API, generally one program makes
 a set of <em>services</em> available for use by other applications and
 publishes the APIs (i.e., the “rules”) that must be followed to access
@@ -479,7 +479,7 @@ the requests and so they expect you to send cryptographically signed
 messages using shared keys and secrets. A very common technology that is
 used to sign requests over the Internet is called <em>OAuth</em>. You
 can read more about the OAuth protocol at <a
-href="http://www.oauth.net">www.oauth.net</a>.</p>
+href="https://oauth.net">oauth.net</a>.</p>
 <p>Thankfully there are a number of convenient and free OAuth libraries
 so you can avoid writing an OAuth implementation from scratch by reading
 the specification. These libraries are of varying complexity and have
@@ -489,7 +489,7 @@ various OAuth libraries.</p>
 <dl>
 <dt>API</dt>
 <dd>
-Application Program Interface - A contract between applications that
+Application Programming Interface - A contract between applications that
 defines the patterns of interaction between two application components.
 </dd>
 <dt>ElementTree</dt>

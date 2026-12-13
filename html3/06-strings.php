@@ -180,7 +180,7 @@
 characters one at a time with the bracket operator:</p>
 <pre class="python"><code>&gt;&gt;&gt; fruit = &#39;banana&#39;
 &gt;&gt;&gt; letter = fruit[1]</code></pre>
-<p> </p>
+<p></p>
 <p>The second statement extracts the character at index position 1 from
 the <code>fruit</code> variable and assigns it to the
 <code>letter</code> variable.</p>
@@ -209,7 +209,11 @@ index, but the value of the index has to be an integer. Otherwise you
 get:</p>
 <p> </p>
 <pre class="python"><code>&gt;&gt;&gt; letter = fruit[1.5]
-TypeError: string indices must be integers</code></pre>
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    letter = fruit[1.5]
+             ~~~~~^^^^^
+TypeError: string indices must be integers, not &#39;float&#39;</code></pre>
 <h2 id="getting-the-length-of-a-string-using-len">Getting the length of
 a string using <code>len</code></h2>
 <p> </p>
@@ -567,8 +571,9 @@ hello there
 print this!
 &gt;
 Traceback (most recent call last):
-  File &quot;copytildone.py&quot;, line 3, in &lt;module&gt;
+  File &quot;copytildone2.py&quot;, line 3, in &lt;module&gt;
     if line[0] == &#39;#&#39;:
+       ~~~~^^^
 IndexError: string index out of range</code></pre>
 <p>The code works fine until it is presented an empty line. Then there
 is no zero-th character, so we get a traceback. There are two solutions

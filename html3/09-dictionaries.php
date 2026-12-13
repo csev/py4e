@@ -174,7 +174,7 @@
 </head>
 <body>
 <h1 id="dictionaries">Dictionaries</h1>
-<p> </p>
+<p></p>
 <p> </p>
 <p>A <em>dictionary</em> is like a list, but more general. In a list,
 the index positions have to be integers; in a dictionary, the indices
@@ -206,18 +206,22 @@ create a new dictionary with three items.</p>
 <pre class="python"><code>&gt;&gt;&gt; eng2sp = {&#39;one&#39;: &#39;uno&#39;, &#39;two&#39;: &#39;dos&#39;, &#39;three&#39;: &#39;tres&#39;}
 &gt;&gt;&gt; print(eng2sp)
 {&#39;one&#39;: &#39;uno&#39;, &#39;two&#39;: &#39;dos&#39;, &#39;three&#39;: &#39;tres&#39;}</code></pre>
-<p>Since Python 3.7x the order of key-value pairs is the same as their
+<p>Since Python 3.7 the order of key-value pairs is the same as their
 input order, i.e. dictionaries are now ordered structures.</p>
 <p>But that doesn’t really matter because the elements of a dictionary
 are never indexed with integer indices. Instead, you use the keys to
 look up the corresponding values:</p>
 <pre class="python"><code>&gt;&gt;&gt; print(eng2sp[&#39;two&#39;])
-&#39;dos&#39;</code></pre>
+dos</code></pre>
 <p>The key <code>'two'</code> always maps to the value “dos” so the
 order of the items doesn’t matter.</p>
 <p>If the key isn’t in the dictionary, you get an exception:</p>
 <p> </p>
 <pre class="python"><code>&gt;&gt;&gt; print(eng2sp[&#39;four&#39;])
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    print(eng2sp[&#39;four&#39;])
+          ~~~~~~^^^^^^^^
 KeyError: &#39;four&#39;</code></pre>
 <p>The <code>len</code> function works on dictionaries; it returns the
 number of key-value pairs:</p>
@@ -386,9 +390,10 @@ is equivalent to <code>counts[word] = counts[word] + 1</code>. Either
 method can be used to change the value of a variable by any desired
 amount. Similar alternatives exist for <code>-=</code>, <code>*=</code>,
 and <code>/=</code>.</p>
-<p>When we run the program, we see a raw dump of all of the counts in
-unsorted hash order. (the <em>romeo.txt</em> file is available at <a
-href="http://www.py4e.com/code3/romeo.txt">www.py4e.com/code3/romeo.txt</a>)</p>
+<p>When we run the program, we see a raw dump of all of the counts, not
+in alphabetical order but in the order the words were added to the
+dictionary. (The <em>romeo.txt</em> file is available at <a
+href="http://www.py4e.com/code3/romeo.txt">www.py4e.com/code3/romeo.txt</a>.)</p>
 <pre><code>python count1.py
 Enter the file name: romeo.txt
 {&#39;But&#39;: 1, &#39;soft&#39;: 1, &#39;what&#39;: 1, &#39;light&#39;: 1, &#39;through&#39;: 1, &#39;yonder&#39;: 1,
@@ -459,16 +464,17 @@ actual text has lots of punctuation, as shown below.</p>
 It is the east, and Juliet is the sun.
 Arise, fair sun, and kill the envious moon,
 Who is already sick and pale with grief,</code></pre>
-<p>Since the Python <code>split</code> function looks for spaces and
+<p>Since the Python <code>split</code> method looks for spaces and
 treats words as tokens separated by spaces, we would treat the words
 “soft!” and “soft” as <em>different</em> words and create a separate
 dictionary entry for each word.</p>
 <p>Also since the file has capitalization, we would treat “who” and
 “Who” as different words with different counts.</p>
 <p>We can solve both these problems by using the string methods
-<code>lower</code>, <code>punctuation</code>, and
-<code>translate</code>. The <code>translate</code> is the most subtle of
-the methods. Here is the documentation for <code>translate</code>:</p>
+<code>lower</code> and <code>translate</code> and the
+<code>punctuation</code> string from the <code>string</code> module. The
+<code>translate</code> is the most subtle of the methods. Here is the
+documentation for <code>translate</code>:</p>
 <p><code>line.translate(str.maketrans(fromstr, tostr, deletestr))</code></p>
 <p><em>Replace the characters in <code>fromstr</code> with the character
 in the same position in <code>tostr</code> and delete all characters
@@ -577,13 +583,13 @@ spend debugging. </p>
 <dd>
 A mapping from a set of keys to their corresponding values.
 </dd>
-<dt>hashtable</dt>
-<dd>
-The algorithm used to implement Python dictionaries.
-</dd>
 <dt>hash function</dt>
 <dd>
-A function used by a hashtable to compute the location for a key.
+A function used by a hash table to compute the location for a key.
+</dd>
+<dt>hash table</dt>
+<dd>
+The algorithm used to implement Python dictionaries.
 </dd>
 <dt>histogram</dt>
 <dd>

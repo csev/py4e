@@ -294,7 +294,7 @@ end of a block, otherwise Python will return an error:</p>
 ... print(&#39;Done&#39;)
   File &quot;&lt;stdin&gt;&quot;, line 3
     print(&#39;Done&#39;)
-        ^
+    ^^^^^
 SyntaxError: invalid syntax</code></pre>
 <p>A blank line at the end of a block of statements is not necessary
 when writing and executing a script, but it may improve readability of
@@ -502,6 +502,8 @@ False
 &gt;&gt;&gt; x &gt;= 2 and (x/y) &gt; 2
 Traceback (most recent call last):
   File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    x &gt;= 2 and (x/y) &gt; 2
+                ~^~
 ZeroDivisionError: division by zero
 &gt;&gt;&gt;</code></pre>
 <p>The third calculation failed because Python was evaluating
@@ -526,6 +528,8 @@ False
 &gt;&gt;&gt; x &gt;= 2 and (x/y) &gt; 2 and y != 0
 Traceback (most recent call last):
   File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    x &gt;= 2 and (x/y) &gt; 2 and y != 0
+                ~^~
 ZeroDivisionError: division by zero
 &gt;&gt;&gt;</code></pre>
 <p>In the first logical expression, <code>x &gt;= 2</code> is
@@ -556,11 +560,9 @@ and we are used to ignoring them.</p>
 &gt;&gt;&gt;  y = 6
   File &quot;&lt;stdin&gt;&quot;, line 1
     y = 6
-    ^
 IndentationError: unexpected indent</code></pre>
 <p>In this example, the problem is that the second line is indented by
-one space. But the error message points to <code>y</code>, which is
-misleading. In general, error messages indicate where the problem was
+one space. In general, error messages indicate where the problem was
 discovered, but the actual error might be earlier in the code, sometimes
 on a previous line.</p>
 <p>In general, error messages tell you where the problem was discovered,
