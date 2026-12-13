@@ -174,18 +174,38 @@
 </head>
 <body>
 <h1 id="using-web-services">Using Web Services</h1>
-<p>Once it became easy to retrieve documents and parse documents over
-HTTP using programs, it did not take long to develop an approach where
-we started producing documents that were specifically designed to be
-consumed by other programs (i.e., not HTML to be displayed in a
-browser).</p>
-<p>There are two common formats that we use when exchanging data across
-the web. eXtensible Markup Language (XML) has been in use for a very
-long time and is best suited for exchanging document-style data. When
-programs just want to exchange dictionaries, lists, or other internal
-information with each other, they use JavaScript Object Notation (JSON)
-(see <a href="http://www.json.org">www.json.org</a>). We will look at
-both formats.</p>
+<p>Once it became easy to retrieve and parse documents over HTTP using
+programs, developers began producing documents specifically designed to
+be consumed by other programs—in other words, not HTML to be displayed
+in a browser, but standardized data served through public- facing
+services called APIs.</p>
+<p>In order to do this data interchange effectively, however, we needed
+to agree on how structured data should be represented for transmission
+from one program and consumption by another. Different programming
+languages have all sorts of ways to represent data; we needed
+standardized, in-between formats.</p>
+<p>There are two common formats used when exchanging data across the
+web: eXtensible Markup Language (XML) and JavaScript Object Notation
+(JSON). We commonly call these “wire formats,” because we prepare our
+program’s internal structured data into these formats to be sent “over
+the wire.” In networking, “the wire” is shorthand for a network
+connection, originally a physical wire, across which data is sent.</p>
+<p>When we take structured data from its internal, language-specific
+representation, like a Python list or dictionary, and we get it ready to
+be sent over the wire by putting it into JSON or XML formats, we call
+that action <em>serialization.</em> When we intake data from external
+sources like the web and convert it from XML or JSON into Python data
+structures, we call that <em>deserialization.</em></p>
+<p>The low-level rules for how data is sent over the network (like using
+HTTP or TCP) are often called <em>wire protocols</em>. Formats like XML
+and JSON are used on top of these protocols to structure the data
+content being exchanged.</p>
+<p>XML has been in use for a very long time and is best suited for
+exchanging document-style data. When programs just want to exchange
+dictionaries, lists, or other internal information with each other, they
+use JavaScript Object Notation (JSON) (see <a
+href="http://www.json.org">www.json.org</a>). We will look at both
+formats.</p>
 <h2 id="extensible-markup-language---xml">eXtensible Markup Language -
 XML</h2>
 <p>XML looks very similar to HTML, but XML is more structured than HTML.
@@ -329,11 +349,10 @@ User count: 0</code></pre>
 <h2 id="javascript-object-notation---json">JavaScript Object Notation -
 JSON</h2>
 <p> </p>
-<p>The JSON format was inspired by the object and array format used in
-the JavaScript language. But since Python was invented before
-JavaScript, Python’s syntax for dictionaries and lists influenced the
-syntax of JSON. So the format of JSON is nearly identical to a
-combination of Python lists and dictionaries.</p>
+<p>JSON was inspired by the object and array format used in the
+JavaScript language, but Python predates JavaScript and had similar
+structures. So JSON’s format closely resembles Python dictionaries and
+lists, too.</p>
 <p>Here is a JSON encoding that is roughly equivalent to the simple XML
 from above:</p>
 <pre class="json"><code>{
@@ -397,11 +416,14 @@ for item in info:
 <p>If you compare the code to extract data from the parsed JSON and XML
 you will see that what we get from <code>json.loads()</code> is a Python
 list which we traverse with a <code>for</code> loop, and each item
-within that list is a Python dictionary. Once the JSON has been parsed,
-we can use the Python index operator to extract the various bits of data
-for each user. We don’t have to use the JSON library to dig through the
-parsed JSON, since the returned data is simply native Python
-structures.</p>
+within that list is a Python dictionary. Note that in the original JSON,
+the list is enclosed by square brackets <code>[]</code>, just as it
+would be in native Python. Similarly, each dictionary within the list is
+enclosed with familiar curly braces <code>{}</code>.</p>
+<p>Once the JSON has been parsed, we can use the Python index operator
+to extract the various bits of data for each user. We don’t have to use
+the JSON library to dig through the parsed JSON, since the returned data
+is simply native Python structures.</p>
 <p>The output of this program is exactly the same as the XML version
 above.</p>
 <pre><code>User count: 2
@@ -418,20 +440,57 @@ parsing and data extraction code is usually simpler and more direct when
 using JSON. But XML is more self-descriptive than JSON and so there are
 some applications where XML retains an advantage. For example, most word
 processors store documents internally using XML rather than JSON.</p>
+<h2 id="wire-format-schemas">Wire Format Schemas</h2>
+<p>Standard wire formats like XML and JSON define how structured data
+should be represented when sent between programs. XML uses tags and
+nested elements to express hierarchy, while JSON uses curly braces,
+brackets, and key–value pairs to describe objects and lists.</p>
+<p>But just using XML or JSON isn’t always enough. When two specific
+programs need to exchange data, they often require more precise
+expectations: which fields are required, what types of values are
+allowed, and how nested structures should be shaped. In these cases, we
+define a <em>schema</em>—a template or contract that describes the
+expected shape of the data.</p>
+<p>Think of it like an academic essay: your teacher might require a
+title, a body, and a bibliography for your work to be considered
+complete. If you leave out the bibliography, the essay might still be
+written in the right language, but it wouldn’t meet the assignment
+requirements, or the “schema” set by your teacher.</p>
+<p>There are formal schema languages that define and validate the
+structure of wire format data, including for both XML and JSON.</p>
+<p>XML Schema Definition (XSD) allows us to define what elements must
+appear (and how many times), what attributes are allowed and what data
+types they must hold, and the nested relationships between elements.
+This makes it possible to automatically check whether an XML document is
+valid according to an expected structure using an XML Schema Validator
+when sending or receiving serialized XML data.</p>
+<p>JSON Schema plays a similar role for JSON data. It lets us define
+required vs. optional fields, expected data types (e.g., string, number,
+array), and constraints like minimum values, string patterns, or allowed
+enums.</p>
+<p>Schemas make data validation automatic and enforceable. They allow us
+to programmatically validate serialized data <em>before</em> we ingest
+it into our program and attempt to parse it into native Python data
+structures.</p>
 <h2 id="application-programming-interfaces">Application Programming
 Interfaces</h2>
-<p>We now have the ability to exchange data between applications using
-Hypertext Transfer Protocol (HTTP) and a way to represent complex data
-that we are sending back and forth between these applications using
-eXtensible Markup Language (XML) or JavaScript Object Notation
-(JSON).</p>
-<p>The next step is to begin to define and document “contracts” between
-applications using these techniques. The general name for these
-application-to-application contracts is <em>Application Programming
-Interfaces</em> (APIs). When we use an API, generally one program makes
-a set of <em>services</em> available for use by other applications and
-publishes the APIs (i.e., the “rules”) that must be followed to access
-the services provided by the program.</p>
+<p>We now have the “wire” to exchange data between applications using
+Hypertext Transfer Protocol (HTTP), standardized formats like eXtensible
+Markup Language (XML) and JavaScript Object Notation (JSON) to represent
+structured data, and schemas to define the expected structure of that
+data for specific use cases.</p>
+<p>The final piece we need to establish reliable cooperation between
+programs is a way to describe what services are available, what requests
+can be made, and what kind of responses we can expect.</p>
+<p>An <em>Application Programming Interface</em> (API) defines a
+higher-level contract between programs. It describes not just the
+structure of the data, but the available <em>operations</em> on that
+data: what endpoints a service offers, what parameters are required, and
+what kind of responses will be returned.</p>
+<p>When we use an API, generally one program makes a set of
+<em>services</em> available for use by other applications and publishes
+the API (i.e., the “rules”) that must be followed to access those
+services.</p>
 <p>When we begin to build our programs where the functionality of our
 program includes access to services provided by other programs, we call
 the approach a <em>Service-oriented architecture</em> (SOA). An SOA
@@ -463,6 +522,16 @@ data. With these advantages, an SOA system must be carefully designed to
 have good performance and meet the user’s needs.</p>
 <p>When an application makes a set of services in its API available over
 the web, we call these <em>web services</em>.</p>
+<p>While we’ve focused on the structure of data exchanged over web
+services (XML and JSON), there are also different architectural styles
+for how services themselves are designed. Two major styles are SOAP and
+REST.</p>
+<p>SOAP (Simple Object Access Protocol) is an older, XML-heavy protocol
+with strict formatting and message envelopes. REST (Representational
+State Transfer), which is more common today, uses simple URLs and HTTP
+methods like GET and POST, and typically returns JSON.</p>
+<p>REST is now the dominant approach for modern APIs, but some
+enterprise or legacy systems still use SOAP.</p>
 <h2 id="security-and-api-usage">Security and API usage</h2>
 <p> </p>
 <p>It is quite common that you need an API key to make use of a vendor’s
@@ -470,16 +539,18 @@ API. The general idea is that they want to know who is using their
 services and how much each user is using. Perhaps they have free and pay
 tiers of their services or have a policy that limits the number of
 requests that a single individual can make during a particular time
-period.</p>
+period. For example, if you exceed Google’s geocoding API rate limit,
+you get an error message, and if you keep exceeding it, your access to
+the API may be temporarily blocked.</p>
 <p>Sometimes once you get your API key, you simply include the key as
 part of POST data or perhaps as a parameter on the URL when calling the
 API.</p>
 <p>Other times, the vendor wants increased assurance of the source of
 the requests and so they expect you to send cryptographically signed
 messages using shared keys and secrets. A very common technology that is
-used to sign requests over the Internet is called <em>OAuth</em>. You
-can read more about the OAuth protocol at <a
-href="https://oauth.net">oauth.net</a>.</p>
+used to sign requests over the Internet is called <em>OAuth</em>. For
+example, that is what X, formerly Twitter, uses. You can read more about
+the OAuth protocol at <a href="https://oauth.net">oauth.net</a>.</p>
 <p>Thankfully there are a number of convenient and free OAuth libraries
 so you can avoid writing an OAuth implementation from scratch by reading
 the specification. These libraries are of varying complexity and have
@@ -489,8 +560,14 @@ various OAuth libraries.</p>
 <dl>
 <dt>API</dt>
 <dd>
-Application Programming Interface - A contract between applications that
-defines the patterns of interaction between two application components.
+Application Programming Interface - A defined contract that describes
+the services one program offers to another, including what requests can
+be made and what data will be returned.
+</dd>
+<dt>Deserialization</dt>
+<dd>
+The reverse of serialization; converting received data in a wire format
+like XML or JSON back into internal data structures within a program.
 </dd>
 <dt>ElementTree</dt>
 <dd>
@@ -501,10 +578,30 @@ A built-in Python library used to parse XML data.
 JavaScript Object Notation - A format that allows for the markup of
 structured data based on the syntax of JavaScript Objects.
 </dd>
+<dt>Serialization</dt>
+<dd>
+The process of converting structured data from a program’s internal
+format (e.g., Python lists or dictionaries) into a standardized wire
+format like XML or JSON, so it can be transmitted over a network.
+</dd>
 <dt>SOA</dt>
 <dd>
-Service-Oriented Architecture - When an application is made of
-components connected across a network.
+Service-Oriented Architecture - A design approach where an application
+is built by combining services provided by other programs over a
+network, rather than having all functionality in one standalone
+codebase.
+</dd>
+<dt>Wire Format</dt>
+<dd>
+A standardized format (such as XML or JSON) used to represent structured
+data when transmitting it between programs over a network.
+</dd>
+<dt>Wire Format Schema</dt>
+<dd>
+A formal specification that defines the expected structure, data types,
+and required fields of data encoded in a wire format such as XML or
+JSON. Wire format schemas are written using schema languages like XSD
+(for XML) or JSON Schema (for JSON).
 </dd>
 <dt>XML</dt>
 <dd>

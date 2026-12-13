@@ -315,20 +315,20 @@ removing the <em>spider.sqlite</em> file and rerunning
 <pre><code>Enter web url or enter: http://www.dr-chuck.com/
 [&#39;http://www.dr-chuck.com&#39;]
 How many pages:2
-1 http://www.dr-chuck.com/ 12
-2 http://www.dr-chuck.com/csev-blog/ 57
+1 http://www.dr-chuck.com (9473) 4
+3 http://www.dr-chuck.com/office/index.htm (7473) 0
 How many pages:</code></pre>
 <p>In this sample run, we told it to crawl a website and retrieve two
 pages. If you restart the program and tell it to crawl more pages, it
 will not re-crawl any pages already in the database. Upon restart it
 goes to a random non-crawled page and starts there. So each successive
 run of <em>spider.py</em> is additive.</p>
-<pre><code>Enter web url or enter: http://www.dr-chuck.com/
+<pre><code>Restarting existing crawl.  Remove spider.sqlite to start a fresh crawl.
 [&#39;http://www.dr-chuck.com&#39;]
 How many pages:3
-3 http://www.dr-chuck.com/csev-blog 57
-4 http://www.dr-chuck.com/dr-chuck/resume/speaking.htm 1
-5 http://www.dr-chuck.com/dr-chuck/resume/index.htm 13
+4 http://www.dr-chuck.com/sakai-book (5843) 4
+2 http://www.dr-chuck.com/dr-chuck/resume/index.htm (1889) 11
+8 http://www.dr-chuck.com/errata.txt Unable to retrieve or parse page
 How many pages:</code></pre>
 <p>You can have multiple starting points in the same database—within the
 program, these are called “webs”. The spider chooses randomly amongst
@@ -336,10 +336,10 @@ all non-visited links across all the webs as the next page to
 spider.</p>
 <p>If you want to dump the contents of the <em>spider.sqlite</em> file,
 you can run <em>spdump.py</em> as follows:</p>
-<pre><code>(5, None, 1.0, 3, &#39;http://www.dr-chuck.com/csev-blog&#39;)
-(3, None, 1.0, 4, &#39;http://www.dr-chuck.com/dr-chuck/resume/speaking.htm&#39;)
-(1, None, 1.0, 2, &#39;http://www.dr-chuck.com/csev-blog/&#39;)
-(1, None, 1.0, 5, &#39;http://www.dr-chuck.com/dr-chuck/resume/index.htm&#39;)
+<pre><code>(2, None, 1.0, 1, &#39;http://www.dr-chuck.com&#39;)
+(1, None, 1.0, 4, &#39;http://www.dr-chuck.com/sakai-book&#39;)
+(1, None, 1.0, 3, &#39;http://www.dr-chuck.com/office/index.htm&#39;)
+(1, None, 1.0, 2, &#39;http://www.dr-chuck.com/dr-chuck/resume/index.htm&#39;)
 4 rows.</code></pre>
 <p>This shows the number of incoming links, the old page rank, the new
 page rank, the id of the page, and the url of the page. The
@@ -349,15 +349,15 @@ incoming link to them.</p>
 the pages using the <em>sprank.py</em> program. You simply tell it how
 many page rank iterations to run.</p>
 <pre><code>How many iterations:2
-1 0.546848992536
-2 0.226714939664
-[(1, 0.559), (2, 0.659), (3, 0.985), (4, 2.135), (5, 0.659)]</code></pre>
+1 0.22222222222222224
+2 0.14814814814814814
+[(1, 1.1111111111111112), (2, 0.9444444444444444), (4, 0.9444444444444444)]</code></pre>
 <p>You can dump the database again to see that page rank has been
 updated:</p>
-<pre><code>(5, 1.0, 0.985, 3, &#39;http://www.dr-chuck.com/csev-blog&#39;)
-(3, 1.0, 2.135, 4, &#39;http://www.dr-chuck.com/dr-chuck/resume/speaking.htm&#39;)
-(1, 1.0, 0.659, 2, &#39;http://www.dr-chuck.com/csev-blog/&#39;)
-(1, 1.0, 0.659, 5, &#39;http://www.dr-chuck.com/dr-chuck/resume/index.htm&#39;)
+<pre><code>(2, 1.0, 1.1111111111111112, 1, &#39;http://www.dr-chuck.com&#39;)
+(1, 1.0, 0.9444444444444444, 4, &#39;http://www.dr-chuck.com/sakai-book&#39;)
+(1, 1.0, 1.0, 3, &#39;http://www.dr-chuck.com/office/index.htm&#39;)
+(1, 1.0, 0.9444444444444444, 2, &#39;http://www.dr-chuck.com/dr-chuck/resume/index.htm&#39;)
 4 rows.</code></pre>
 <p>You can run <em>sprank.py</em> as many times as you like and it will
 simply refine the page rank each time you run it. You can even run
@@ -367,25 +367,26 @@ page rank values. A search engine usually runs both the crawling and
 ranking programs all the time.</p>
 <p>If you want to restart the page rank calculations without respidering
 the web pages, you can use <em>spreset.py</em> and then restart
-<em>sprank.py</em>.</p>
+<em>sprank.py</em>. Here is a run after spidering some more pages:</p>
 <pre><code>How many iterations:50
-1 0.546848992536
-2 0.226714939664
-3 0.0659516187242
-4 0.0244199333
-5 0.0102096489546
-6 0.00610244329379
+1 0.5673469387755103
+2 0.3067055393586006
+3 0.1314035818408996
+4 0.05022014636758506
+5 0.0159988610187933
+6 0.0030741108843131654
 ...
-42 0.000109076928206
-43 9.91987599002e-05
-44 9.02151706798e-05
-45 8.20451504471e-05
-46 7.46150183837e-05
-47 6.7857770908e-05
-48 6.17124694224e-05
-49 5.61236959327e-05
-50 5.10410499467e-05
-[(512, 0.0296), (1, 12.79), (2, 28.93), (3, 6.808), (4, 13.46)]</code></pre>
+42 2.5376526277146434e-16
+43 2.854859206178974e-16
+44 6.344131569286608e-17
+45 0.0
+46 0.0
+47 0.0
+48 0.0
+49 0.0
+50 0.0
+[(1, 1.050000000000001), (2, 2.1875000000000018), (4, 0.6125000000000006),
+ (9, 1.050000000000001), (14, 0.5250000000000005)]</code></pre>
 <p>For each iteration of the page rank algorithm it prints the average
 change in page rank per page. The network initially is quite unbalanced
 and so the individual page rank values change wildly between iterations.
