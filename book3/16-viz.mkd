@@ -12,8 +12,8 @@ solving a real-world problem.
 Each of the applications is a ZIP file that you can download and extract
 onto your computer and execute.
 
-Building a OpenStreetMap from geocoded data
--------------------------------------------
+Building an OpenStreetMap from geocoded data
+--------------------------------------------
 
 \index{map!OpenStreetMap}
 \index{OpenStreetMap}
@@ -30,7 +30,7 @@ To get started, download the application from:
 [www.py4e.com/code3/opengeo.zip](http://www.py4e.com/code3/opengeo.zip)
 
 The first problem to solve is that these geocoding APIs are
-rate-limited to a certain number of requests per day. If you have a lot
+rate-limited to a certain number of requests in a given period of time. If you have a lot
 of data, you might need to stop and restart the lookup process several
 times. So we break the problem into two phases.
 
@@ -38,15 +38,15 @@ times. So we break the problem into two phases.
 
 In the first phase we take our input "survey" data in the file
 *where.data* and read it one line at a time, and retrieve
-the geocoded information from Google and store it in a database
-*geodata.sqlite*. Before we use the geocoding API for
+the geocoded information from OpenStreetMap and store it in a database
+*opengeo.sqlite*. Before we use the geocoding API for
 each user-entered location, we simply check to see if we already have
 the data for that particular line of input. The database is functioning
 as a local "cache" of our geocoding data to make sure we never ask
-Google for the same data twice.
+OpenStreetMap for the same data twice.
 
 You can restart the process at any time by removing the file
-*geodata.sqlite*.
+*opengeo.sqlite*.
 
 Run the *geoload.py* program. This program will read the
 input lines in *where.data* and for each line check to
@@ -87,13 +87,13 @@ starts retrieving them.
 
 The *geoload.py* program can be stopped at any time, and
 there is a counter that you can use to limit the number of calls to the
-geocoding API for each run. Given that the *where.data*
-only has a few hundred data items, you should not run into the daily
-rate limit, but if you had more data it might take several runs over
-several days to get your database to have all of the geocoded data for
+geocoding API for each run. Given that *where.data*
+only has a few hundred data items, you should not run into the
+rate limit, but if you had more data it might take several runs
+to get your database to have all of the geocoded data for
 your input.
 
-Once you have some data loaded into *geodata.sqlite*, you
+Once you have some data loaded into *opengeo.sqlite*, you
 can visualize the data using the *geodump.py* program.
 This program reads the database and writes the file
 *where.js* with the location, latitude, and longitude in
@@ -115,7 +115,7 @@ Open the where.html file in a web browser to view the data.
 ~~~~
 
 The file *where.html* consists of HTML and JavaScript to
-visualize a Google map. It reads the most recent data in
+visualize an OpenStreetMap map. It reads the most recent data in
 *where.js* to get the data to be visualized. Here is the
 format of the *where.js* file:
 
@@ -126,7 +126,7 @@ myData = [
 Czarna Wieś, Krowodrza, Kraków, Lesser Poland
 Voivodeship, 31-126, Poland '],
 [52.239,21.0155,
-'Academy of Fine Arts, Krakowskie Przedmieściee,
+'Academy of Fine Arts, Krakowskie Przedmieście,
 Śródmieście Północne, Śródmieście, Warsaw,
 Masovian Voivodeship, 00-046, Poland'],
    ...
@@ -138,7 +138,7 @@ for JavaScript list constants is very similar to Python, so the syntax
 should be familiar to you.
 
 Simply open *where.html* in a browser to see the
-locations. You can hover over each map pin to find the location that the
+locations. You can click on each map pin to find the location that the
 geocoding API returned for the user-entered input. If you cannot see any
 data when you open the *where.html* file, you might want
 to check the JavaScript or developer console for your browser.
@@ -164,7 +164,7 @@ You can download and extract this application from:
 
 ![A Page Ranking](height=3.5in@../images/pagerank)
 
-The first program (*spider.py*) crawls a web site
+The first program (*spider.py*) crawls a website
 and pulls a series of pages into the database
 (*spider.sqlite*), recording the links between pages. You
 can restart the process at any time by removing the
@@ -282,7 +282,7 @@ for the most highly linked pages in JSON format to be viewed in a web
 browser.
 
 ~~~~
-Creating JSON output on spider.json...
+Creating JSON output on spider.js...
 How many nodes? 30
 Open force.html in a browser to view the visualization
 ~~~~
@@ -294,7 +294,7 @@ a node to find the URL that is represented by the node.
 
 If you rerun the other utilities, rerun *spjson.py* and
 press refresh in the browser to get the new data from
-*spider.json*.
+*spider.js*.
 
 Visualizing mail data
 ---------------------
@@ -317,7 +317,7 @@ You can download this application from:
 [https://www.py4e.com/code3/gmane.zip](https://www.py4e.com/code3/gmane.zip)
 
 We will be using data from a free email list archiving service that was called
-*gmane* - the service has since been shut down and for the purposes of this
+*gmane*—the service has since been shut down and for the purposes of this
 course, a partial archive has been kept
 at [http://mbox.dr-chuck.net](http://mbox.dr-chuck.net).
 The gmane service was very popular with open
@@ -327,7 +327,7 @@ email activity.
 [http://mbox.dr-chuck.net/export.php](http://mbox.dr-chuck.net/export.php)
 
 When the Sakai email data was spidered using this software, it produced
-nearly a Gigabyte of data and took a number of runs on several days. The
+nearly a gigabyte of data and took a number of runs on several days. The
 file *README.txt* in the above ZIP may have instructions
 as to how you can download a pre-spidered copy of the
 *content.sqlite* file for a majority of the Sakai email
@@ -336,10 +336,10 @@ programs. If you download the pre-spidered content, you should still run
 the spidering process to catch up with more recent messages.
 
 The first step is to spider the repository. The base URL is
-hard-coded in the *gmane.py* and is hard-coded to the
+hard-coded in *gmane.py* and is hard-coded to the
 Sakai developer list. You can spider another repository by changing that
-base url. Make sure to delete the *content.sqlite* file
-if you switch the base url.
+base URL. Make sure to delete the *content.sqlite* file
+if you switch the base URL.
 
 The *gmane.py* file operates as a responsible caching
 spider in that it runs slowly and pauses for one second every 100 messages
@@ -403,11 +403,11 @@ the header and body text.
 
 Each time *gmodel.py* runs it deletes and rebuilds
 *index.sqlite*, allowing you to adjust its parameters and
-edit the mapping tables in *content.sqlite* to tweak the
+edit the mapping tables in *mapping.sqlite* to tweak the
 data cleaning process. This is a sample run of
 *gmodel.py*. It prints a line out each time 250 mail
 messages are processed so you can see some progress happening, as this
-program may run for a while processing nearly a Gigabyte of mail data.
+program may run for a while processing nearly a gigabyte of mail data.
 
 ~~~~
 Loaded allsenders 1588 and mapping 28 dns mapping 1
@@ -424,7 +424,7 @@ tasks.
 Domain names are truncated to two levels for .com, .org, .edu, and .net.
 Other domain names are truncated to three levels. So si.umich.edu
 becomes umich.edu and caret.cam.ac.uk becomes cam.ac.uk. Email addresses
-are also forced to lower case, and some of the @gmane.org address like
+are also forced to lower case, and some of the @gmane.org addresses like
 the following
 
 ~~~~
@@ -465,14 +465,14 @@ iupui.edu -> indiana.edu
 so all the accounts from the various Indiana University campuses are
 tracked together.
 
-You can rerun the *gmodel.py* over and over as you look
+You can rerun *gmodel.py* over and over as you look
 at the data, and add mappings to make the data cleaner and cleaner. When
 you are done, you will have a nicely indexed version of the email in
 *index.sqlite*. This is the file to use to do data
 analysis. With this file, data analysis will be really quick.
 
 The first, simplest data analysis is to determine "who sent the most
-mail?" and "which organization sent the most mail"? This is done using
+mail?" and "which organization sent the most mail?" This is done using
 *gbasic.py*:
 
 ~~~~
@@ -519,7 +519,7 @@ computes email participation by organizations over time.
 
 ~~~~
 Loaded messages= 51330 senders= 1584
-Top 10 Oranizations
+Top 10 Organizations
 ['gmail.com', 'umich.edu', 'uct.ac.za', 'indiana.edu',
 'unicon.net', 'tfd.co.uk', 'berkeley.edu', 'longsight.com',
 'stanford.edu', 'ox.ac.uk']

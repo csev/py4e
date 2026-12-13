@@ -63,8 +63,8 @@ lines where "From:" was at the beginning of the line as follows:
 
 Now we will only match lines that *start with* the string
 "From:". This is still a very simple example that we could have done
-equivalently with the `startswith()` method from the string
-module. But it serves to introduce the notion that regular expressions
+equivalently with the `startswith()` string
+method. But it serves to introduce the notion that regular expressions
 contain special action characters that give us more control as to what
 will match the regular expression.
 
@@ -133,7 +133,7 @@ Extracting data using regular expressions
 -----------------------------------------
 
 If we want to extract data from a string in Python we can use the
-`findall()` method to extract all of the substrings which
+`findall()` function to extract all of the substrings which
 match a regular expression. Let's use the example of wanting to extract
 anything that looks like an email address from any line regardless of
 format. For example, we want to pull the email addresses from each of
@@ -148,7 +148,7 @@ Author: stephen.marquard@uct.ac.za
 ~~~~
 
 We don't want to write code for each of the types of lines, splitting
-and slicing differently for each line. This following program uses
+and slicing differently for each line. The following program uses
 `findall()` to find the lines with email addresses in them
 and extract one or more addresses from each of those lines.
 
@@ -157,7 +157,7 @@ and extract one or more addresses from each of those lines.
 
 \VerbatimInput{../code3/re05.py} 
 
-The `findall()` method searches the string in the second
+The `findall()` function searches the string in the second
 argument and returns a list of all of the strings that look like email
 addresses. We are using a two-character sequence that matches a
 non-whitespace character (`\S`). You will notice we've also appended 
@@ -236,7 +236,7 @@ zero or more non-blank characters since `[a-zA-Z0-9]` is already one
 non-blank character. Remember that the `*` or `+` applies to the single
 character immediately to the left of the plus or asterisk.
 
-\index{regex!character sets(brackets)}
+\index{regex!character sets (brackets)}
 
 If we use this expression in our program, our data is much cleaner:
 
@@ -255,7 +255,7 @@ If we use this expression in our program, our data is much cleaner:
 ~~~~
 
 Notice that on the `source@collab.sakaiproject.org` lines, our regular
-expression eliminated two letters at the end of the string (">;").
+expression eliminated two characters at the end of the string (">;").
 This is because when we append `[a-zA-Z]` to the end of our regular
 expression, we are demanding that whatever string the regular expression
 parser finds must end with a letter. So when it sees the ">" at the end of
@@ -396,7 +396,7 @@ From stephen.marquard@uct.ac.za Sat Jan  5 09:14:16 2008
 
 and wanted to extract the hour of the day for each line. Previously we
 did this with two calls to `split`. First the line was split
-into words and then we pulled out the fifth word and split it again on
+into words and then we pulled out the sixth word and split it again on
 the colon character to pull out the two characters we were interested
 in.
 
@@ -541,7 +541,8 @@ programming languages in one form or another.
 \index{grep}
 
 As a matter of fact, there is a command-line program built into Unix
-called *grep* (Generalized Regular Expression Parser)
+called *grep* (from the `g/re/p` command of the `ed` editor: Global
+Regular Expression Print)
 that does pretty much the same as the `search()` examples in
 this chapter. So if you have a Macintosh or Linux system, you can try
 the following commands in your command-line window.
@@ -560,8 +561,8 @@ experiment with the `grep` command a bit and read the
 documentation for `grep`, you will find some subtle
 differences between the regular expression support in Python and the
 regular expression support in `grep`. As an example,
-`grep` does not support the non-blank character
-`\S` so you will need to use the slightly more complex set
+some versions of `grep` do not support the non-blank character
+`\S`, so with those you will need to use the slightly more complex set
 notation `[^ ]`, which simply means match a character that is anything
 other than a space.
 
@@ -582,18 +583,18 @@ help> modules
 ~~~~
 
 If you know what module you want to use, you can use the
-`dir()` command to find the methods in the module as follows:
+`dir()` function to find the functions in the module as follows:
 
 ~~~~ {.python}
 >>> import re
 >>> dir(re)
-[.. 'compile', 'copy_reg', 'error', 'escape', 'findall',
-'finditer', 'match', 'purge', 'search', 'split', 'sre_compile',
-'sre_parse', 'sub', 'subn', 'sys', 'template']
+[.. 'compile', 'copyreg', 'enum', 'error', 'escape', 'findall',
+'finditer', 'fullmatch', 'functools', 'match', 'prefixmatch',
+'purge', 'search', 'split', 'sub', 'subn']
 ~~~~
 
-You can also get a small amount of documentation on a particular method
-using the help command combined with the desired method.
+You can also get a small amount of documentation on a particular function
+using the `help()` function combined with the desired function.
 
 ~~~~ {.python}
 >>> help (re.search)
@@ -601,7 +602,7 @@ Help on function search in module re:
 
 search(pattern, string, flags=0)
     Scan through string looking for a match to the pattern, returning
-    a match object, or None if no match was found.
+    a Match object, or None if no match was found.
 >>>
 ~~~~
 
@@ -626,7 +627,8 @@ greedy matching
 grep
 :   A command available in most Unix systems that searches through text
     files looking for lines that match regular expressions. The command
-    name stands for "Generalized Regular Expression Parser".
+    name comes from `g/re/p`, a command of the `ed` editor that stands
+    for "Global Regular Expression Print".
 \index{grep}
 
 regular expression
@@ -659,7 +661,7 @@ mbox.txt had 14368 lines that matched ^X-
 
 $ python grep.py
 Enter a regular expression: java$
-mbox.txt had 4175 lines that matched java$
+mbox.txt had 4218 lines that matched java$
 ~~~~
 
 **Exercise 2:** Write a program to look for lines of the form:
@@ -669,7 +671,7 @@ New Revision: 39772
 ~~~~
 
 **Extract the number from each of the lines using a regular expression
-and the `findall()` method. Compute the average of the
+and the `findall()` function. Compute the average of the
 numbers and print out the average as an integer.**
 
 ~~~~

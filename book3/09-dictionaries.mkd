@@ -2,13 +2,11 @@ Dictionaries
 ============
 
 \index{dictionary}
-\index{dictionary}
 
 \index{type!dict}
 \index{key}
 \index{key-value pair}
 \index{index}
-\index{}
 
 A *dictionary* is like a list, but more general. In a
 list, the index positions have to be integers; in a dictionary, the
@@ -63,7 +61,7 @@ a new dictionary with three items.
 {'one': 'uno', 'two': 'dos', 'three': 'tres'}
 ~~~~
 
-Since Python 3.7x the order of key-value pairs is the same as their input 
+Since Python 3.7 the order of key-value pairs is the same as their input 
 order, i.e. dictionaries are now ordered structures.
 
 But that doesn't really matter because the elements of a dictionary are never
@@ -72,7 +70,7 @@ corresponding values:
 
 ~~~~ {.python}
 >>> print(eng2sp['two'])
-'dos'
+dos
 ~~~~
 
 The key `'two'` always maps to the value "dos" so the order
@@ -85,6 +83,10 @@ If the key isn't in the dictionary, you get an exception:
 
 ~~~~ {.python}
 >>> print(eng2sp['four'])
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+    print(eng2sp['four'])
+          ~~~~~~^^^^^^^^
 KeyError: 'four'
 ~~~~
 
@@ -304,9 +306,10 @@ word on every line of the input file.
 
 In our `else` statement, we use the more compact alternative for incrementing a variable. `counts[word] += 1` is equivalent to `counts[word] = counts[word] + 1`. Either method can be used to change the value of a variable by any desired amount. Similar alternatives exist for `-=`, `*=`, and `/=`.
 
-When we run the program, we see a raw dump of all of the counts in
-unsorted hash order. (the *romeo.txt* file is available at
-[www.py4e.com/code3/romeo.txt](http://www.py4e.com/code3/romeo.txt))
+When we run the program, we see a raw dump of all of the counts,
+not in alphabetical order but in the order the words were added to the
+dictionary. (The *romeo.txt* file is available at
+[www.py4e.com/code3/romeo.txt](http://www.py4e.com/code3/romeo.txt).)
 
 ~~~~
 python count1.py
@@ -424,7 +427,7 @@ Arise, fair sun, and kill the envious moon,
 Who is already sick and pale with grief,
 ~~~~
 
-Since the Python `split` function looks for spaces and treats
+Since the Python `split` method looks for spaces and treats
 words as tokens separated by spaces, we would treat the words "soft!"
 and "soft" as *different* words and create a separate dictionary entry
 for each word.
@@ -433,8 +436,8 @@ Also since the file has capitalization, we would treat "who" and "Who"
 as different words with different counts.
 
 We can solve both these problems by using the string methods
-`lower`, `punctuation`, and
-`translate`. The `translate` is the most subtle of
+`lower` and `translate` and the `punctuation` string from the
+`string` module. The `translate` is the most subtle of
 the methods. Here is the documentation for `translate`:
 
 `line.translate(str.maketrans(fromstr, tostr, deletestr))`
@@ -540,13 +543,13 @@ dictionary
 :   A mapping from a set of keys to their corresponding values.
 \index{dictionary}
 
-hashtable
-:   The algorithm used to implement Python dictionaries.
-\index{hashtable}
-
 hash function
-:   A function used by a hashtable to compute the location for a key.
+:   A function used by a hash table to compute the location for a key.
 \index{hash function}
+
+hash table
+:   The algorithm used to implement Python dictionaries.
+\index{hash table}
 
 histogram
 :   A set of counters.

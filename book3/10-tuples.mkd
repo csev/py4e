@@ -48,7 +48,7 @@ comma:
 ~~~~ {.python}
 >>> t1 = ('a',)
 >>> type(t1)
-<type 'tuple'>
+<class 'tuple'>
 ~~~~
 
 Without the comma Python treats `('a')` as an expression with a string
@@ -57,7 +57,7 @@ in parentheses that evaluates to a string:
 ~~~~ {.python}
 >>> t2 = ('a')
 >>> type(t2)
-<type 'str'>
+<class 'str'>
 ~~~~
 
 Another way to construct a tuple is the built-in function
@@ -94,7 +94,7 @@ element:
 ~~~~ {.python}
 >>> t = ('a', 'b', 'c', 'd', 'e')
 >>> print(t[0])
-'a'
+a
 ~~~~
 
 And the slice operator selects a range of elements.
@@ -119,7 +119,11 @@ error:
 
 ~~~~ {.python}
 >>> t[0] = 'A'
-TypeError: object doesn't support item assignment
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+    t[0] = 'A'
+    ~^^^
+TypeError: 'tuple' object does not support item assignment
 ~~~~
 
 You can't modify the elements of a tuple, but you can replace one tuple
@@ -152,7 +156,7 @@ True
 True
 ~~~~
 
-The `sort` function works the same way. It sorts primarily by
+The `sort` method works the same way. It sorts primarily by
 first element, but in the case of a tie, it sorts by second element, and
 so on.
 
@@ -163,7 +167,7 @@ Decorate
     preceding the elements from the sequence,
 
 Sort
-:   the list of tuples using the Python built-in `sort`, and
+:   the list of tuples using the list `sort` method, and
 
 Undecorate
 :   by extracting the sorted elements of the sequence.
@@ -295,7 +299,11 @@ right must be the same:
 
 ~~~~ {.python}
 >>> a, b = 1, 2, 3
-ValueError: too many values to unpack
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+    a, b = 1, 2, 3
+    ^^^^
+ValueError: too many values to unpack (expected 2, got 3)
 ~~~~
 
 More generally, the right side can be any kind of sequence (string,
@@ -330,8 +338,8 @@ Dictionaries and tuples
 \index{method!items}
 \index{key-value pair}
 
-Dictionaries have a method called `items` that returns a list
-of tuples, where each tuple is a key-value pair:
+Dictionaries have a method called `items` that returns the key-value
+pairs of the dictionary, each one as a tuple:
 
 ~~~~ {.python}
 >>> d = {'b':1, 'a':10, 'c':22}
@@ -340,8 +348,8 @@ of tuples, where each tuple is a key-value pair:
 [('b', 1), ('a', 10), ('c', 22)]
 ~~~~
 
-As you should expect from a dictionary, the items are in non-alphabetical
-order.
+As you should expect from a dictionary, the items are in insertion
+order, which here is not alphabetical.
 
 However, since the list of tuples is a list, and tuples are comparable,
 we can now sort the list of tuples. Converting a dictionary to a list of
@@ -377,13 +385,13 @@ for key, val in d.items():
 ~~~~
 
 This loop has two *iteration variables* because
-`items` returns a list of tuples and `key, val` is
+`items` gives a tuple for each pair and `key, val` is
 a tuple assignment that successively iterates through each of the
 key-value pairs in the dictionary.
 
 For each iteration through the loop, both `key` and
 `val` are advanced to the next key-value pair in the
-dictionary (still in hash order).
+dictionary (still in insertion order).
 
 The output of this loop is:
 
@@ -393,14 +401,14 @@ The output of this loop is:
 22 c
 ~~~~
 
-Again, it is in hash key order (i.e., no particular order).
+Again, it is in the order in which the keys were inserted.
 
 If we combine these two techniques, we can print out the contents of a
 dictionary sorted by the *value* stored in each key-value pair.
 
 To do this, we first make a list of tuples where each tuple is
-`(value, key)`. The `items` method would give us a
-list of `(key, value)` tuples, but this time we want to sort
+`(value, key)`. The `items` method would give us
+`(key, value)` tuples, but this time we want to sort
 by value, not key. Once we have constructed the list with the value-key
 tuples, it is a simple matter to sort the list in reverse order and
 print it out.
@@ -435,7 +443,7 @@ print the ten most common words in the text as follows:
 \VerbatimInput{../code3/count3.py} 
 
 The first part of the program which reads the file and computes the
-dictionary that maps each word to the count of words in the document is
+dictionary that maps each word to the count of that word in the document is
 unchanged. But instead of simply printing out `counts` and
 ending the program, we construct a list of `(val, key)`
 tuples and then sort the list in reverse order.
@@ -443,7 +451,7 @@ tuples and then sort the list in reverse order.
 Since the value is first, it will be used for the comparisons. If there
 is more than one tuple with the same value, it will look at the second
 element (the key), so tuples where the value is the same will be further
-sorted by the alphabetical order of the key.
+sorted by the reverse alphabetical order of the key.
 
 At the end we write a nice `for` loop which does a multiple
 assignment iteration and prints out the ten most common words by
@@ -619,19 +627,11 @@ DSU
     result.
 \index{DSU pattern}
 
-gather
-:   The operation of assembling a variable-length argument tuple.
-\index{gather}
-
 hashable
 :   A type that has a hash function. Immutable types like integers,
     floats, and strings are hashable; mutable types like lists and
     dictionaries are not.
 \index{hashable}
-
-scatter
-:   The operation of treating a sequence as a list of arguments.
-\index{scatter}
 
 shape (of a data structure)
 :   A summary of the type, size, and composition of a data structure.
@@ -656,7 +656,7 @@ Exercises
 ---------
 
 **Exercise 1:** Revise a previous program as follows: Read and parse the
-"From " lines and pull out the addresses from the line. Count the number
+"From " lines and pull out the addresses from the lines. Count the number
 of messages from each person using a dictionary.
 
 After all the data has been read, print the person with the most commits
