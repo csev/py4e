@@ -283,8 +283,8 @@ turned off.</p></li>
 but it is much slower than the main memory. The advantage of the
 secondary memory is that it can store information even when there is no
 power to the computer. Examples of secondary memory are disk drives or
-flash memory (typically found in USB sticks and portable music
-players).</p></li>
+flash memory (typically found in USB sticks and solid-state
+drives).</p></li>
 <li><p>The <em>Input and Output Devices</em> are simply our screen,
 keyboard, mouse, microphone, speaker, touchpad, etc. They are all of the
 ways we interact with the computer.</p></li>
@@ -412,8 +412,8 @@ terminal or command window and you will type <em>python</em> and the
 Python interpreter will start executing in interactive mode and appear
 somewhat as follows:</p>
 <p></p>
-<pre class="python"><code>Python 3.11.6 (main, Nov  2 2023, 04:39:43)
-   [Clang 14.0.3 (clang-1403.0.22.14.1)] on darwin
+<pre class="python"><code>Python 3.15.2 (main, Oct 25 2026, 16:57:51)
+   [Clang 21.0.0 (clang-2100.3.34.2)] on darwin
 Type &quot;help&quot;, &quot;copyright&quot;, &quot;credits&quot; or &quot;license&quot; for more
 information.
 &gt;&gt;&gt;</code></pre>
@@ -426,8 +426,8 @@ language words or sentences. You might want to use the standard line
 that astronauts use when they land on a faraway planet and try to speak
 with the inhabitants of the planet:</p>
 <pre class="python"><code>&gt;&gt;&gt; I come in peace, please take me to your leader
-File &quot;&lt;stdin&gt;&quot;, line 1
-    I come in peace take me tou your leader
+  File &quot;&lt;stdin&gt;&quot;, line 1
+    I come in peace, please take me to your leader
       ^^^^
 SyntaxError: invalid syntax
 &gt;&gt;&gt;</code></pre>
@@ -470,6 +470,8 @@ interacting with the inhabitants of Planet Python:</p>
 <pre class="python"><code>&gt;&gt;&gt; good-bye
 Traceback (most recent call last):
   File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    good-bye
+    ^^^^
 NameError: name &#39;good&#39; is not defined
 &gt;&gt;&gt; if you don&#39;t mind, I need to leave
   File &quot;&lt;stdin&gt;&quot;, line 1
@@ -577,7 +579,7 @@ computer (or the vendor installed it), you copied a machine-code copy of
 the translated Python program onto your system. In Windows, the
 executable machine code for Python itself is likely in a file with a
 name like:</p>
-<pre><code>C:\Python35\python.exe</code></pre>
+<pre><code>C:\Python315\python.exe</code></pre>
 <p>That is more than you really need to know to be a Python programmer,
 but sometimes it pays to answer those little nagging questions right at
 the beginning.</p>
@@ -616,7 +618,7 @@ Python program.</p>
 <p>It might be easiest to understand what a program is by thinking about
 a problem that a program might be built to solve, and then looking at a
 program that would solve that problem.</p>
-<p>Lets say you are doing Social Computing research on Facebook posts
+<p>Let’s say you are doing Social Computing research on Facebook posts
 and you are interested in the most frequently used word in a series of
 posts. You could print out the stream of Facebook posts and pore over
 the text looking for the most common word, but that would take a long
@@ -733,7 +735,7 @@ holds a grudge against them. Because of this grudge, Python takes our
 perfectly written programs and rejects them as “unfit” just to torment
 us.</p>
 <pre class="python"><code>&gt;&gt;&gt; primt &#39;Hello world!&#39;
-File &quot;&lt;stdin&gt;&quot;, line 1
+  File &quot;&lt;stdin&gt;&quot;, line 1
     primt &#39;Hello world!&#39;
           ^^^^^^^^^^^^^^
 SyntaxError: invalid syntax
@@ -741,15 +743,17 @@ SyntaxError: invalid syntax
 &gt;&gt;&gt; primt (&#39;Hello world&#39;)
 Traceback (most recent call last):
   File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    primt (&#39;Hello world&#39;)
+    ^^^^^
 NameError: name &#39;primt&#39; is not defined. Did you mean: &#39;print&#39;?
 
 &gt;&gt;&gt; I hate you Python!
-File &quot;&lt;stdin&gt;&quot;, line 1
+  File &quot;&lt;stdin&gt;&quot;, line 1
     I hate you Python!
       ^^^^
 SyntaxError: invalid syntax
 &gt;&gt;&gt; if you come out of there, I would teach you a lesson
-File &quot;&lt;stdin&gt;&quot;, line 1
+  File &quot;&lt;stdin&gt;&quot;, line 1
     if you come out of there, I would teach you a lesson
            ^^^^
 SyntaxError: invalid syntax
@@ -760,12 +764,12 @@ you need it. Its error messages sound harsh, but they are just Python’s
 call for help. It has looked at what you typed, and it simply cannot
 understand what you have entered.</p>
 <p>Python is much more like a dog, loving you unconditionally, having a
-few key words that it understands, looking you with a sweet look on its
-face (<code>&gt;&gt;&gt;</code>), and waiting for you to say something
-it understands. When Python says “SyntaxError: invalid syntax”, it is
-simply wagging its tail and saying, “You seemed to say something but I
-just don’t understand what you meant, but please keep talking to me
-(<code>&gt;&gt;&gt;</code>).”</p>
+few key words that it understands, looking at you with a sweet look on
+its face (<code>&gt;&gt;&gt;</code>), and waiting for you to say
+something it understands. When Python says “SyntaxError: invalid
+syntax”, it is simply wagging its tail and saying, “You seemed to say
+something but I just don’t understand what you meant, but please keep
+talking to me (<code>&gt;&gt;&gt;</code>).”</p>
 <p>As your programs become increasingly sophisticated, you will
 encounter three general types of errors:</p>
 <dl>
@@ -830,7 +834,7 @@ build scaffolding.
 </dd>
 <dt>ruminating</dt>
 <dd>
-Take some time to think! What kind of error is it: syntax, runtime,
+Take some time to think! What kind of error is it: syntax, logic,
 semantic? What information can you get from the error messages, or from
 the output of the program? What kind of error could cause the problem
 you’re seeing? What did you change last, before the problem appeared?
@@ -1023,9 +1027,9 @@ d) A word processing document</p>
 <p><strong>Exercise 5:</strong> What is wrong with the following
 code:</p>
 <pre class="python"><code>&gt;&gt;&gt; primt &#39;Hello world!&#39;
-File &quot;&lt;stdin&gt;&quot;, line 1
-  primt &#39;Hello world!&#39;
-                     ^
+  File &quot;&lt;stdin&gt;&quot;, line 1
+    primt &#39;Hello world!&#39;
+          ^^^^^^^^^^^^^^
 SyntaxError: invalid syntax
 &gt;&gt;&gt;</code></pre>
 <p><strong>Exercise 6:</strong> Where in the computer is a variable such

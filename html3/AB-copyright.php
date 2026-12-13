@@ -8,7 +8,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>-</title>
+  <title>Copyright Detail</title>
   <style>
     html {
       color: #1a1a1a;
@@ -174,11 +174,11 @@
 </head>
 <body>
 <h1 id="copyright-detail">Copyright Detail</h1>
-<p>This work is licensed under a Creative Common
+<p>This work is licensed under a Creative Commons
 Attribution-NonCommercial-ShareAlike 3.0 Unported License. This license
 is available at</p>
 <p><a
-href="creativecommons.org/licenses/by-nc-sa/3.0/">creativecommons.org/licenses/by-nc-sa/3.0/</a>.</p>
+href="https://creativecommons.org/licenses/by-nc-sa/3.0/">creativecommons.org/licenses/by-nc-sa/3.0/</a>.</p>
 <p>I would have preferred to license the book under the less restrictive
 CC-BY-SA license. But unfortunately there are a few unscrupulous
 organizations who search for and find freely licensed books, and then
@@ -188,8 +188,8 @@ that gives the wishes of the actual copyright holder preference over a
 non-copyright holder attempting to publish a freely licensed work.
 Unfortunately there are many print-on-demand services and very few have
 as well-considered a policy as KDP.</p>
-<p>Regretfully, I added the NC element to the license this book to give
-me recourse in case someone tries to clone this book and sell it
+<p>Regretfully, I added the NC element to the license of this book to
+give me recourse in case someone tries to clone this book and sell it
 commercially. Unfortunately, adding NC limits uses of this material that
 I would like to permit. So I have added this section of the document to
 describe specific situations where I am giving my permission in advance

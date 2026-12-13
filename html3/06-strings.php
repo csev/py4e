@@ -8,7 +8,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>-</title>
+  <title>Strings</title>
   <style>
     html {
       color: #1a1a1a;
@@ -180,7 +180,7 @@
 characters one at a time with the bracket operator:</p>
 <pre class="python"><code>&gt;&gt;&gt; fruit = &#39;banana&#39;
 &gt;&gt;&gt; letter = fruit[1]</code></pre>
-<p> </p>
+<p></p>
 <p>The second statement extracts the character at index position 1 from
 the <code>fruit</code> variable and assigns it to the
 <code>letter</code> variable.</p>
@@ -209,7 +209,11 @@ index, but the value of the index has to be an integer. Otherwise you
 get:</p>
 <p> </p>
 <pre class="python"><code>&gt;&gt;&gt; letter = fruit[1.5]
-TypeError: string indices must be integers</code></pre>
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    letter = fruit[1.5]
+             ~~~~~^^^^^
+TypeError: string indices must be integers, not &#39;float&#39;</code></pre>
 <h2 id="getting-the-length-of-a-string-using-len">Getting the length of
 a string using <code>len</code></h2>
 <p> </p>
@@ -383,17 +387,18 @@ methods.</p>
 &gt;&gt;&gt; dir(stuff)
 [... &#39;capitalize&#39;, &#39;casefold&#39;, &#39;center&#39;, &#39;count&#39;, &#39;encode&#39;,
 &#39;endswith&#39;, &#39;expandtabs&#39;, &#39;find&#39;, &#39;format&#39;, &#39;format_map&#39;,
-&#39;index&#39;, &#39;isalnum&#39;, &#39;isalpha&#39;, &#39;isdecimal&#39;, &#39;isdigit&#39;,
-&#39;isidentifier&#39;, &#39;islower&#39;, &#39;isnumeric&#39;, &#39;isprintable&#39;,
-&#39;isspace&#39;, &#39;istitle&#39;, &#39;isupper&#39;, &#39;join&#39;, &#39;ljust&#39;, &#39;lower&#39;,
-&#39;lstrip&#39;, &#39;maketrans&#39;, &#39;partition&#39;, &#39;replace&#39;, &#39;rfind&#39;,
+&#39;index&#39;, &#39;isalnum&#39;, &#39;isalpha&#39;, &#39;isascii&#39;, &#39;isdecimal&#39;,
+&#39;isdigit&#39;, &#39;isidentifier&#39;, &#39;islower&#39;, &#39;isnumeric&#39;,
+&#39;isprintable&#39;, &#39;isspace&#39;, &#39;istitle&#39;, &#39;isupper&#39;, &#39;join&#39;,
+&#39;ljust&#39;, &#39;lower&#39;, &#39;lstrip&#39;, &#39;maketrans&#39;, &#39;partition&#39;,
+&#39;removeprefix&#39;, &#39;removesuffix&#39;, &#39;replace&#39;, &#39;rfind&#39;,
 &#39;rindex&#39;, &#39;rjust&#39;, &#39;rpartition&#39;, &#39;rsplit&#39;, &#39;rstrip&#39;,
 &#39;split&#39;, &#39;splitlines&#39;, &#39;startswith&#39;, &#39;strip&#39;, &#39;swapcase&#39;,
 &#39;title&#39;, &#39;translate&#39;, &#39;upper&#39;, &#39;zfill&#39;]
 &gt;&gt;&gt; help(str.capitalize)
-Help on method_descriptor:
+Help on method descriptor capitalize:
 
-capitalize(self, /)
+capitalize(self, /) unbound builtins.str method
     Return a capitalized version of the string.
 
     More specifically, make the first character have upper
@@ -566,8 +571,9 @@ hello there
 print this!
 &gt;
 Traceback (most recent call last):
-  File &quot;copytildone.py&quot;, line 3, in &lt;module&gt;
+  File &quot;copytildone2.py&quot;, line 3, in &lt;module&gt;
     if line[0] == &#39;#&#39;:
+       ~~~~^^^
 IndexError: string index out of range</code></pre>
 <p>The code works fine until it is presented an empty line. Then there
 is no zero-th character, so we get a traceback. There are two solutions

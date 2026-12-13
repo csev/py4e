@@ -83,7 +83,7 @@ The triple single quote (`'''`), as well as the triple double quote (`"""`), all
 Calling `fromstring` converts the string representation of
 the XML into a "tree" of XML elements. When the XML is in a tree,
 we have a series of methods we can call to extract portions
-of data from the XML string.  The `find` function searches
+of data from the XML string.  The `find` method searches
 through the XML tree and retrieves the element that matches
 the specified tag.
 
@@ -112,9 +112,9 @@ all of the nodes. In the following program, we loop through all of the
 
 The `findall` method retrieves a Python list of subtrees that
 represent the `user` structures in the XML tree. Then we can
-write a `for` loop that looks at each of the user nodes, and
-prints the `name` and `id` text elements along with the `x` 
-attribute from the `user` node.
+write a `for` loop that looks at each of the `user` nodes, and
+prints the `name` and `id` text elements as well
+as the `x` attribute from the `user` node.
 
 ~~~~
 User count: 2
@@ -127,7 +127,7 @@ Attribute 7
 ~~~~
 
 It is important to include all parent level elements in the `findall`
-statement except for the top level element (e.g., `users/user`).
+call except for the top level element (e.g., `users/user`).
 Otherwise, Python will not find any desired nodes.
 
 ~~~~ {.python}
@@ -157,8 +157,8 @@ print('User count:', len(lst2))
 ~~~~
 
 `lst` stores all `user` elements that are nested within their `users`
-parent. `lst2` looks for `user` elements that are not nested within
-the top level `stuff` element where there are none.
+parent. `lst2` looks for `user` elements that are direct children of
+the top level `stuff` element, and there are none.
 
 ~~~~
 User count: 2
@@ -192,7 +192,7 @@ from above:
 ~~~~
 
 You will notice some differences. First, in XML, we can add attributes
-like "intl" to the "phone" tag. In JSON, we simply have key-value pairs.
+like `type="intl"` to the "phone" tag. In JSON, we simply have key-value pairs.
 Also the XML "person" tag is gone, replaced by a set of outer curly
 braces.
 
@@ -428,7 +428,7 @@ SOA
     network, rather than having all functionality in one standalone
     codebase.
 \index{SOA}
-\index{Service Oriented Architecture}
+\index{Service-Oriented Architecture}
 
 Wire Format  
 :   A standardized format (such as XML or JSON) used to represent structured 

@@ -47,7 +47,7 @@ This is a long and complex 176-page document with a lot of detail. If
 you find it interesting, feel free to read it all. But if you take a
 look around page 36 of RFC2616 you will find the syntax for the GET
 request. To request a document from a web server, we make a connection,
-e.g. to the `www.pr4e.org` server on port 80, and then send a
+e.g. to the `data.pr4e.org` server on port 80, and then send a
 line of the form
 
 `GET http://data.pr4e.org/romeo.txt HTTP/1.0 `
@@ -68,7 +68,7 @@ display what the server sends back.
 \VerbatimInput{../code3/socket1.py}
 
 First the program makes a connection to port 80 on the server
-[www.pr4e.com](http://www.pr4e.com). Since our program is playing the role
+`data.pr4e.org`. Since our program is playing the role
 of the "web browser", the HTTP protocol says we must send the GET
 command followed by a blank line. `\r\n` signifies an EOL (end of line),
 so `\r\n\r\n` signifies nothing between two EOL sequences. That is the
@@ -78,7 +78,7 @@ equivalent of a blank line.
 
 Once we send that blank line, we write a loop that receives data in
 512-character chunks from the socket and prints the data out until there
-is no more data to read (i.e., the recv() returns an empty string).
+is no more data to read (i.e., `recv()` returns zero bytes).
 
 The program produces the following output:
 
@@ -119,7 +119,8 @@ send and receive the data according to the protocol.
 
 However, since the protocol that we use most commonly is the HTTP web
 protocol, Python has a special library specifically designed to support
-the HTTP protocol for the retrieval of documents and data over the web.
+the HTTP protocol for the retrieval of documents and data over the web,
+`urllib`, which we'll cover shortly.
 
 One of the requirements for using the HTTP protocol is the need to send
 and receive data as bytes objects, instead of strings. In the preceding
@@ -145,7 +146,7 @@ Retrieving an image over HTTP
 
 In the above example, we retrieved a plain text file which had newlines
 in the file and we simply copied the data to the screen as the program
-ran. We can use a similar program to retrieve an image across using
+ran. We can use a similar program to retrieve an image using
 HTTP. Instead of copying the data to the screen as the program runs, we
 accumulate the data in a string, trim off the headers, and then save the
 image data to a file as follows:
@@ -183,7 +184,7 @@ Content-Type: image/jpeg
 ~~~~
 
 You can see that for this url, the `Content-Type` header
-indicates that body of the document is an image
+indicates that the body of the document is an image
 (`image/jpeg`). Once the program completes, you can view the
 image data by opening the file `stuff.jpg` in an image
 viewer.
@@ -191,14 +192,14 @@ viewer.
 As the program runs, you can see that we don't get 5120 characters each
 time we call the `recv()` method. We get as many characters
 as have been transferred across the network to us by the web server at
-the moment we call `recv()`. In this example, we either get
-as few as 3200 characters each time we request up to 5120 characters of
+the moment we call `recv()`. In this example, we sometimes get
+as few as 3200 characters when we request up to 5120 characters of
 data.
 
 Your results may be different depending on your network speed. Also note
 that on the last call to `recv()` we get 3167 bytes, which is
 the end of the stream, and in the next call to `recv()` we
-get a zero-length string that tells us that the server has called
+get zero bytes, which tells us that the server has called
 `close()` on its end of the socket and there is no more data
 forthcoming.
 
@@ -209,7 +210,7 @@ We can slow down our successive `recv()` calls by
 uncommenting the call to `time.sleep()`. This way, we wait a
 quarter of a second after each call so that the server can "get ahead"
 of us and send more data to us before we call `recv()` again.
-With the delay, in place the program executes as follows:
+With the delay in place, the program executes as follows:
 
 ~~~~
 $ python urljpeg.py
@@ -236,7 +237,7 @@ Connection: close
 Content-Type: image/jpeg
 ~~~~
 
-Now other than the first and last calls to `recv()`, we now
+Now other than the first and last calls to `recv()`, we
 get 5120 characters each time we ask for new data.
 
 There is a buffer between the server making `send()` requests
@@ -307,7 +308,7 @@ follows:
 
 This program reads all of the data in at once across the network and
 stores it in the variable `img` in the main memory of your
-computer, then opens the file `cover.jpg` and writes the data
+computer, then opens the file `cover3.jpg` and writes the data
 out to your disk. The `wb` argument for `open()` opens a binary file
 for writing only. This program will work if the size of the file is less than
 the size of the memory of your computer.
@@ -374,15 +375,15 @@ We can construct a well-formed regular expression to match and extract
 the link values from the above text as follows:
 
 ~~~~
-href="http[s]?://.+?"
+href="http[s]?://.*?"
 ~~~~
 
 Our regular expression looks for strings that start with
-"href=\"http://" or "href=\"https://", followed by one or more characters (`.+?`),
+"href=\"http://" or "href=\"https://", followed by zero or more characters (`.*?`),
 followed by another double quote. The question mark behind the `[s]?` indicates
 to search for the string "http" followed by zero or one "s". 
 
-The question mark added to the `.+?` indicates
+The question mark added to the `.*?` indicates
 that the match is to be done in a "non-greedy" fashion instead of a
 "greedy" fashion. A non-greedy match tries to find the
 *smallest* possible matching string and a greedy match
@@ -403,7 +404,7 @@ program:
 The `ssl` library allows this program to access web sites that strictly
 enforce HTTPS. The `read` method returns HTML source code as a bytes object 
 instead of returning an HTTPResponse object. The `findall` regular expression
-method will give us a list of all of the strings that match our
+function will give us a list of all of the strings that match our
 regular expression, returning only the link text between the double quotes.
 
 When we run the program and input a URL, we get the following output:
@@ -524,11 +525,11 @@ http://sphinx.pocoo.org/
 ~~~~
 
 This list is much longer because some HTML anchor tags are relative
-paths (e.g., tutorial/index.html) or in-page references (e.g., '#')
+paths (e.g., `tutorial/index.html`) or in-page references (e.g., `#`)
 that do not include "http://" or "https://", which was a
 requirement in our regular expression.
 
-You can use also BeautifulSoup to pull out various parts of each tag:
+You can also use BeautifulSoup to pull out various parts of each tag:
 
 \VerbatimInput{../code3/urllink2.py}
 
@@ -538,8 +539,9 @@ Enter - http://www.dr-chuck.com/page1.htm
 TAG: <a href="http://www.dr-chuck.com/page2.htm">
 Second Page</a>
 URL: http://www.dr-chuck.com/page2.htm
-Content: ['\nSecond Page']
-Attrs: [('href', 'http://www.dr-chuck.com/page2.htm')]
+Contents:
+Second Page
+Attrs: {'href': 'http://www.dr-chuck.com/page2.htm'}
 ~~~~
 
 `html.parser` is the HTML parser included in the standard Python 3 library.
@@ -554,14 +556,14 @@ Bonus section for Unix / Linux users
 ------------------------------------
 
 If you have a Linux, Unix, or Macintosh computer, you probably have
-commands built in to your operating system that retrieves both plain
+commands built in to your operating system that retrieve both plain
 text and binary files using the HTTP or File Transfer (FTP) protocols.
 One of these commands is `curl`:
 
 \index{curl}
 
 ~~~~ {.bash}
-$ curl -O http://www.py4e.com/cover.jpg
+$ curl -O https://www.py4e.com/cover.jpg
 ~~~~
 
 The command `curl` is short for "copy URL" and so the two
@@ -606,7 +608,7 @@ scrape
     page, then looks at the web page content. Often programs are
     following the links in one page to find the next page so they can
     traverse a network of pages or a social network.
-\index{socket}
+\index{scrape}
 
 socket
 :   A network connection between two applications where the applications
@@ -645,7 +647,7 @@ document. Don't worry about the headers for this exercise, simply show
 the first 3000 characters of the document contents.
 
 **Exercise 4:** Change the `urllinks.py` program to extract and
-count paragraph (p) tags from the retrieved HTML document and display
+count paragraph (`p`) tags from the retrieved HTML document and display
 the count of the paragraphs as the output of your program. Do not
 display the paragraph text, only count them. Test your program on
 several small web pages as well as some larger web pages.

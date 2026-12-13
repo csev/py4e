@@ -8,7 +8,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>-</title>
+  <title>Iteration</title>
   <style>
     html {
       color: #1a1a1a;
@@ -187,6 +187,10 @@ update <code>x</code> with the new value.”</p>
 because Python evaluates the right side before it assigns a value to
 <code>x</code>:</p>
 <pre class="python"><code>&gt;&gt;&gt; x = x + 1
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    x = x + 1
+        ^
 NameError: name &#39;x&#39; is not defined</code></pre>
 <p>Before you can update a variable, you have to <em>initialize</em> it,
 usually with a simple assignment:</p>
@@ -566,7 +570,7 @@ calls itself or a loop.
 <p><strong>Exercise 1:</strong> Write a program which repeatedly reads
 integers until the user enters “done”. Once “done” is entered, print out
 the total, count, and average of the integers. If the user enters
-anything other than a integers, detect their mistake using
+anything other than an integer, detect their mistake using
 <code>try</code> and <code>except</code> and print an error message and
 skip to the next integers.</p>
 <pre><code>Enter a number: 4

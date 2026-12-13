@@ -8,7 +8,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>-</title>
+  <title>Networked programs</title>
   <style>
     html {
       color: #1a1a1a;
@@ -212,8 +212,8 @@ class="uri">https://www.w3.org/Protocols/rfc2616/rfc2616.txt</a></p>
 you find it interesting, feel free to read it all. But if you take a
 look around page 36 of RFC2616 you will find the syntax for the GET
 request. To request a document from a web server, we make a connection,
-e.g. to the <code>www.pr4e.org</code> server on port 80, and then send a
-line of the form</p>
+e.g. to the <code>data.pr4e.org</code> server on port 80, and then send
+a line of the form</p>
 <p><code>GET http://data.pr4e.org/romeo.txt HTTP/1.0</code></p>
 <p>where the second parameter is the web page we are requesting, and
 then we also send a blank line. The web server will respond with some
@@ -241,13 +241,12 @@ while True:
 mysock.close()
 
 # Code: https://www.py4e.com/code3/socket1.py</code></pre>
-<p>First the program makes a connection to port 80 on the server <a
-href="http://www.pr4e.com">www.pr4e.com</a>. Since our program is
-playing the role of the “web browser”, the HTTP protocol says we must
-send the GET command followed by a blank line. <code>\r\n</code>
-signifies an EOL (end of line), so <code>\r\n\r\n</code> signifies
-nothing between two EOL sequences. That is the equivalent of a blank
-line.</p>
+<p>First the program makes a connection to port 80 on the server
+<code>data.pr4e.org</code>. Since our program is playing the role of the
+“web browser”, the HTTP protocol says we must send the GET command
+followed by a blank line. <code>\r\n</code> signifies an EOL (end of
+line), so <code>\r\n\r\n</code> signifies nothing between two EOL
+sequences. That is the equivalent of a blank line.</p>
 <figure>
 <img src="../images/socket.svg" alt="A Socket Connection" style="height: 2.0in;"/>
 <figcaption>
@@ -256,7 +255,8 @@ A Socket Connection
 </figure>
 <p>Once we send that blank line, we write a loop that receives data in
 512-character chunks from the socket and prints the data out until there
-is no more data to read (i.e., the recv() returns an empty string).</p>
+is no more data to read (i.e., <code>recv()</code> returns zero
+bytes).</p>
 <p>The program produces the following output:</p>
 <pre><code>HTTP/1.1 200 OK
 Date: Wed, 11 Apr 2018 18:52:55 GMT
@@ -289,8 +289,8 @@ find the document which describes the protocol and write the code to
 send and receive the data according to the protocol.</p>
 <p>However, since the protocol that we use most commonly is the HTTP web
 protocol, Python has a special library specifically designed to support
-the HTTP protocol for the retrieval of documents and data over the
-web.</p>
+the HTTP protocol for the retrieval of documents and data over the web,
+<code>urllib</code>, which we’ll cover shortly.</p>
 <p>One of the requirements for using the HTTP protocol is the need to
 send and receive data as bytes objects, instead of strings. In the
 preceding example, the <code>encode()</code> and <code>decode()</code>
@@ -307,10 +307,10 @@ HTTP</h2>
 <p> </p>
 <p>In the above example, we retrieved a plain text file which had
 newlines in the file and we simply copied the data to the screen as the
-program ran. We can use a similar program to retrieve an image across
-using HTTP. Instead of copying the data to the screen as the program
-runs, we accumulate the data in a string, trim off the headers, and then
-save the image data to a file as follows:</p>
+program ran. We can use a similar program to retrieve an image using
+HTTP. Instead of copying the data to the screen as the program runs, we
+accumulate the data in a string, trim off the headers, and then save the
+image data to a file as follows:</p>
 <pre class="python"><code>import socket
 import time
 
@@ -371,7 +371,7 @@ Expires: Wed, 11 Jan 1984 05:00:00 GMT
 Connection: close
 Content-Type: image/jpeg</code></pre>
 <p>You can see that for this url, the <code>Content-Type</code> header
-indicates that body of the document is an image
+indicates that the body of the document is an image
 (<code>image/jpeg</code>). Once the program completes, you can view the
 image data by opening the file <code>stuff.jpg</code> in an image
 viewer.</p>
@@ -379,20 +379,20 @@ viewer.</p>
 each time we call the <code>recv()</code> method. We get as many
 characters as have been transferred across the network to us by the web
 server at the moment we call <code>recv()</code>. In this example, we
-either get as few as 3200 characters each time we request up to 5120
+sometimes get as few as 3200 characters when we request up to 5120
 characters of data.</p>
 <p>Your results may be different depending on your network speed. Also
 note that on the last call to <code>recv()</code> we get 3167 bytes,
 which is the end of the stream, and in the next call to
-<code>recv()</code> we get a zero-length string that tells us that the
-server has called <code>close()</code> on its end of the socket and
-there is no more data forthcoming.</p>
+<code>recv()</code> we get zero bytes, which tells us that the server
+has called <code>close()</code> on its end of the socket and there is no
+more data forthcoming.</p>
 <p> </p>
 <p>We can slow down our successive <code>recv()</code> calls by
 uncommenting the call to <code>time.sleep()</code>. This way, we wait a
 quarter of a second after each call so that the server can “get ahead”
 of us and send more data to us before we call <code>recv()</code> again.
-With the delay, in place the program executes as follows:</p>
+With the delay in place, the program executes as follows:</p>
 <pre><code>$ python urljpeg.py
 5120 5120
 5120 10240
@@ -416,7 +416,7 @@ Expires: Wed, 11 Jan 1984 05:00:00 GMT
 Connection: close
 Content-Type: image/jpeg</code></pre>
 <p>Now other than the first and last calls to <code>recv()</code>, we
-now get 5120 characters each time we ask for new data.</p>
+get 5120 characters each time we ask for new data.</p>
 <p>There is a buffer between the server making <code>send()</code>
 requests and our application making <code>recv()</code> requests. When
 we run the program with the delay in place, at some point the server
@@ -490,10 +490,11 @@ fhand.close()
 # Code: https://www.py4e.com/code3/curl1.py</code></pre>
 <p>This program reads all of the data in at once across the network and
 stores it in the variable <code>img</code> in the main memory of your
-computer, then opens the file <code>cover.jpg</code> and writes the data
-out to your disk. The <code>wb</code> argument for <code>open()</code>
-opens a binary file for writing only. This program will work if the size
-of the file is less than the size of the memory of your computer.</p>
+computer, then opens the file <code>cover3.jpg</code> and writes the
+data out to your disk. The <code>wb</code> argument for
+<code>open()</code> opens a binary file for writing only. This program
+will work if the size of the file is less than the size of the memory of
+your computer.</p>
 <p>However if this is a large audio or video file, this program may
 crash or at least run extremely slowly when your computer runs out of
 memory. In order to avoid running out of memory, we retrieve the data in
@@ -549,13 +550,13 @@ Second Page&lt;/a&gt;.
 &lt;/p&gt;</code></pre>
 <p>We can construct a well-formed regular expression to match and
 extract the link values from the above text as follows:</p>
-<pre><code>href=&quot;http[s]?://.+?&quot;</code></pre>
+<pre><code>href=&quot;http[s]?://.*?&quot;</code></pre>
 <p>Our regular expression looks for strings that start with
-“href="http://” or “href="https://”, followed by one or more characters
-(<code>.+?</code>), followed by another double quote. The question mark
+“href="http://” or “href="https://”, followed by zero or more characters
+(<code>.*?</code>), followed by another double quote. The question mark
 behind the <code>[s]?</code> indicates to search for the string “http”
 followed by zero or one “s”.</p>
-<p>The question mark added to the <code>.+?</code> indicates that the
+<p>The question mark added to the <code>.*?</code> indicates that the
 match is to be done in a “non-greedy” fashion instead of a “greedy”
 fashion. A non-greedy match tries to find the <em>smallest</em> possible
 matching string and a greedy match tries to find the <em>largest</em>
@@ -585,8 +586,8 @@ for link in links:
 <p>The <code>ssl</code> library allows this program to access web sites
 that strictly enforce HTTPS. The <code>read</code> method returns HTML
 source code as a bytes object instead of returning an HTTPResponse
-object. The <code>findall</code> regular expression method will give us
-a list of all of the strings that match our regular expression,
+object. The <code>findall</code> regular expression function will give
+us a list of all of the strings that match our regular expression,
 returning only the link text between the double quotes.</p>
 <p>When we run the program and input a URL, we get the following
 output:</p>
@@ -642,7 +643,7 @@ from the anchor (<code>a</code>) tags.</p>
 
 import urllib.request, urllib.parse, urllib.error
 from bs4 import BeautifulSoup
-import ssl # defauts to certicate verification and most secure protocol (now TLS)
+import ssl # defaults to certificate verification and most secure protocol (now TLS)
 
 # Ignore SSL/TLS certificate errors
 ctx = ssl.create_default_context()
@@ -709,10 +710,10 @@ https://www.python.org/psf/donations/
 bugs.html
 http://sphinx.pocoo.org/</code></pre>
 <p>This list is much longer because some HTML anchor tags are relative
-paths (e.g., tutorial/index.html) or in-page references (e.g., ‘#’) that
-do not include “http://” or “https://”, which was a requirement in our
-regular expression.</p>
-<p>You can use also BeautifulSoup to pull out various parts of each
+paths (e.g., <code>tutorial/index.html</code>) or in-page references
+(e.g., <code>#</code>) that do not include “http://” or “https://”,
+which was a requirement in our regular expression.</p>
+<p>You can also use BeautifulSoup to pull out various parts of each
 tag:</p>
 <pre class="python"><code># To run this, download the BeautifulSoup zip file
 # http://www.py4e.com/code3/bs4.zip
@@ -746,8 +747,9 @@ Enter - http://www.dr-chuck.com/page1.htm
 TAG: &lt;a href=&quot;http://www.dr-chuck.com/page2.htm&quot;&gt;
 Second Page&lt;/a&gt;
 URL: http://www.dr-chuck.com/page2.htm
-Content: [&#39;\nSecond Page&#39;]
-Attrs: [(&#39;href&#39;, &#39;http://www.dr-chuck.com/page2.htm&#39;)]</code></pre>
+Contents:
+Second Page
+Attrs: {&#39;href&#39;: &#39;http://www.dr-chuck.com/page2.htm&#39;}</code></pre>
 <p><code>html.parser</code> is the HTML parser included in the standard
 Python 3 library. Information on other HTML parsers is available at:</p>
 <p><a
@@ -758,11 +760,11 @@ comes to parsing HTML.</p>
 <h2 id="bonus-section-for-unix-linux-users">Bonus section for Unix /
 Linux users</h2>
 <p>If you have a Linux, Unix, or Macintosh computer, you probably have
-commands built in to your operating system that retrieves both plain
-text and binary files using the HTTP or File Transfer (FTP) protocols.
-One of these commands is <code>curl</code>:</p>
+commands built in to your operating system that retrieve both plain text
+and binary files using the HTTP or File Transfer (FTP) protocols. One of
+these commands is <code>curl</code>:</p>
 <p></p>
-<pre class="bash"><code>$ curl -O http://www.py4e.com/cover.jpg</code></pre>
+<pre class="bash"><code>$ curl -O https://www.py4e.com/cover.jpg</code></pre>
 <p>The command <code>curl</code> is short for “copy URL” and so the two
 examples listed earlier to retrieve binary files with
 <code>urllib</code> are cleverly named <code>curl1.py</code> and
@@ -833,10 +835,11 @@ characters in the document. Don’t worry about the headers for this
 exercise, simply show the first 3000 characters of the document
 contents.</p>
 <p><strong>Exercise 4:</strong> Change the <code>urllinks.py</code>
-program to extract and count paragraph (p) tags from the retrieved HTML
-document and display the count of the paragraphs as the output of your
-program. Do not display the paragraph text, only count them. Test your
-program on several small web pages as well as some larger web pages.</p>
+program to extract and count paragraph (<code>p</code>) tags from the
+retrieved HTML document and display the count of the paragraphs as the
+output of your program. Do not display the paragraph text, only count
+them. Test your program on several small web pages as well as some
+larger web pages.</p>
 <p><strong>Exercise 5:</strong> (Advanced) Change the socket program so
 that it only shows data after the headers and a blank line have been
 received. Remember that <code>recv</code> receives characters (newlines

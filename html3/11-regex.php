@@ -8,7 +8,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>-</title>
+  <title>Regular expressions</title>
   <style>
     html {
       color: #1a1a1a;
@@ -194,6 +194,10 @@ regular expressions, see:</p>
 class="uri">https://en.wikipedia.org/wiki/Regular_expression</a></p>
 <p><a href="https://docs.python.org/library/re.html"
 class="uri">https://docs.python.org/library/re.html</a></p>
+<p>You can also bookmark the following page to experiment with regular
+expressions as you learn:</p>
+<p><a href="https://regex101.com/"
+class="uri">https://regex101.com/</a></p>
 <p>The regular expression module <code>re</code> must be imported into
 your program before you can use it. The simplest use of the regular
 expression module is the <code>search()</code> function. The following
@@ -217,7 +221,7 @@ expressions, since we could have just as easily used
 <p>The power of the regular expressions comes when we add special
 characters to the search string that allow us to more precisely control
 which lines match the string. Adding these special characters to our
-regular expression allow us to do sophisticated matching and extraction
+regular expression allows us to do sophisticated matching and extraction
 while writing very little code.</p>
 <p>For example, the caret character is used in regular expressions to
 match “the beginning” of a line. We could change our program to only
@@ -234,10 +238,10 @@ for line in hand:
 # Code: https://www.py4e.com/code3/re02.py</code></pre>
 <p>Now we will only match lines that <em>start with</em> the string
 “From:”. This is still a very simple example that we could have done
-equivalently with the <code>startswith()</code> method from the string
-module. But it serves to introduce the notion that regular expressions
-contain special action characters that give us more control as to what
-will match the regular expression.</p>
+equivalently with the <code>startswith()</code> string method. But it
+serves to introduce the notion that regular expressions contain special
+action characters that give us more control as to what will match the
+regular expression.</p>
 <p></p>
 <h2 id="character-matching-in-regular-expressions">Character matching in
 regular expressions</h2>
@@ -285,18 +289,24 @@ following line:</p>
 <p>You can think of the <code>.+</code> wildcard as expanding to match
 all the characters between the colon character and the at-sign.</p>
 <pre><code>From:.+@</code></pre>
-<p>It is good to think of the plus and asterisk characters as “pushy”.
-For example, the following string would match the last at-sign in the
-string as the <code>.+</code> pushes outwards, as shown below:</p>
-<pre><code>From: stephen.marquard@uct.ac.za, csev@umich.edu, and cwen @iupui.edu</code></pre>
-<p>It is possible to tell an asterisk or plus sign not to be so “greedy”
-by adding another character. See the detailed documentation for
-information on turning off the greedy behavior.</p>
+<p>It is good to think of the plus and asterisk characters as “pushy” or
+“greedy.” For example, the following string would match the last at-sign
+in the string as the <code>.+</code> pushes outwards, the one in
+<code>cwen@iupui.edu</code>.</p>
+<pre><code>From: stephen.marquard@uct.ac.za, csev@umich.edu, and cwen@iupui.edu</code></pre>
+<p>It is possible to tell an asterisk or plus sign not to be so
+“greedy.” If you append <code>?</code>, to make it <code>.*?</code> or
+<code>.+?</code>, your regex will match the very first instance rather
+than the last instance. In the example above, using <code>.+?@</code>
+would instead match the first at-sign, the one in
+<code>stephen.marquard@uct.ac.za</code>. For more details, see the <a
+href="https://docs.python.org/3/library/re.html">Python documentation on
+greedy vs non-greedy quantifiers</a>.</p>
 <p></p>
 <h2 id="extracting-data-using-regular-expressions">Extracting data using
 regular expressions</h2>
 <p>If we want to extract data from a string in Python we can use the
-<code>findall()</code> method to extract all of the substrings which
+<code>findall()</code> function to extract all of the substrings which
 match a regular expression. Let’s use the example of wanting to extract
 anything that looks like an email address from any line regardless of
 format. For example, we want to pull the email addresses from each of
@@ -307,7 +317,7 @@ Return-Path: &lt;postmaster@collab.sakaiproject.org&gt;
 Received: (from apache@localhost)
 Author: stephen.marquard@uct.ac.za</code></pre>
 <p>We don’t want to write code for each of the types of lines, splitting
-and slicing differently for each line. This following program uses
+and slicing differently for each line. The following program uses
 <code>findall()</code> to find the lines with email addresses in them
 and extract one or more addresses from each of those lines.</p>
 <p> </p>
@@ -317,10 +327,14 @@ lst = re.findall(r&#39;\S+@\S+&#39;, s)
 print(lst)
 
 # Code: https://www.py4e.com/code3/re05.py</code></pre>
-<p>The <code>findall()</code> method searches the string in the second
+<p>The <code>findall()</code> function searches the string in the second
 argument and returns a list of all of the strings that look like email
 addresses. We are using a two-character sequence that matches a
-non-whitespace character (<code>\S</code>).</p>
+non-whitespace character (<code>\S</code>). You will notice we’ve also
+appended the letter <code>r</code> just before our regular expression;
+this tells Python to interpret our regular expression as a raw string,
+and not to treat backslashes as escape characters (like we use with
+<code>\n</code>).</p>
 <p>The output of the program would be:</p>
 <pre><code>[&#39;csev@umich.edu&#39;, &#39;cwen@iupui.edu&#39;]</code></pre>
 <p>Translating the regular expression, we are looking for substrings
@@ -408,13 +422,13 @@ for line in hand:
 [&#39;source@collab.sakaiproject.org&#39;]
 [&#39;apache@localhost&#39;]</code></pre>
 <p>Notice that on the <code>source@collab.sakaiproject.org</code> lines,
-our regular expression eliminated two letters at the end of the string
-(“&gt;;”). This is because when we append <code>[a-zA-Z]</code> to the
-end of our regular expression, we are demanding that whatever string the
-regular expression parser finds must end with a letter. So when it sees
-the “&gt;” at the end of “sakaiproject.org&gt;;” it simply stops at the
-last “matching” letter it found (i.e., the “g” was the last good
-match).</p>
+our regular expression eliminated two characters at the end of the
+string (“&gt;;”). This is because when we append <code>[a-zA-Z]</code>
+to the end of our regular expression, we are demanding that whatever
+string the regular expression parser finds must end with a letter. So
+when it sees the “&gt;” at the end of “sakaiproject.org&gt;;” it simply
+stops at the last “matching” letter it found (i.e., the “g” was the last
+good match).</p>
 <p>Also note that the output of the program is a Python list that has a
 string as the single element in the list.</p>
 <h2 id="combining-searching-and-extracting">Combining searching and
@@ -445,7 +459,7 @@ import re
 hand = open(&#39;mbox-short.txt&#39;)
 for line in hand:
     line = line.rstrip()
-    if re.search(r&#39;^X\S*: [0-9.]+&#39;, line):
+    if re.search(r&#39;^X-.*: [0-9.]+&#39;, line):
         print(line)
 
 # Code: https://www.py4e.com/code3/re10.py</code></pre>
@@ -472,12 +486,12 @@ matches the regular expression.</p>
 <pre class="python"><code># Search for lines that start with &#39;X&#39; followed by any
 # non whitespace characters and &#39;:&#39; followed by a space
 # and any number. The number can include a decimal.
-# Then print the number if it is greater than zero.
+# Then print the number if one is found
 import re
 hand = open(&#39;mbox-short.txt&#39;)
 for line in hand:
     line = line.rstrip()
-    x = re.findall(r&#39;^X\S*: ([0-9.]+)&#39;, line)
+    x = re.findall(r&#39;^X-.*: ([0-9.]+)&#39;, line)
     if len(x) &gt; 0:
         print(x)
 
@@ -510,7 +524,7 @@ import re
 hand = open(&#39;mbox-short.txt&#39;)
 for line in hand:
     line = line.rstrip()
-    x = re.findall(&#39;^Details:.*rev=([0-9]+)&#39;, line)
+    x = re.findall(r&#39;^Details:.*rev=([0-9]+)$&#39;, line)
     if len(x) &gt; 0:
         print(x)
 
@@ -520,7 +534,8 @@ start with <code>Details:</code>, followed by any number of characters
 (<code>.*</code>), followed by <code>rev=</code>, and then by one or
 more digits. We want to find lines that match the entire expression but
 we only want to extract the integer number at the end of the line, so we
-surround <code>[0-9]+</code> with parentheses.</p>
+surround <code>[0-9]+</code> with parentheses, and we add <code>$</code>
+to indicate matches specifically at the end of the line.</p>
 <p>When we run the program, we get the following output:</p>
 <pre><code>[&#39;39772&#39;]
 [&#39;39771&#39;]
@@ -538,12 +553,12 @@ message. We looked for lines of the form:</p>
 <pre><code>From stephen.marquard@uct.ac.za Sat Jan  5 09:14:16 2008</code></pre>
 <p>and wanted to extract the hour of the day for each line. Previously
 we did this with two calls to <code>split</code>. First the line was
-split into words and then we pulled out the fifth word and split it
+split into words and then we pulled out the sixth word and split it
 again on the colon character to pull out the two characters we were
 interested in.</p>
 <p>While this worked, it actually results in pretty brittle code that is
 assuming the lines are nicely formatted. If you were to add enough error
-checking (or a big try/except block) to insure that your program never
+checking (or a big try/except block) to ensure that your program never
 failed when presented with incorrectly formatted lines, the code would
 balloon to 10-15 lines of code that was pretty hard to read.</p>
 <p>We can do this in a far simpler way with the following regular
@@ -577,24 +592,25 @@ for line in hand:
 [&#39;15&#39;]
 ...</code></pre>
 <h2 id="escape-character">Escape character</h2>
-<p>Since we use special characters in regular expressions to match the
-beginning or end of a line or specify wild cards, we need a way to
-indicate that these characters are “normal” and we want to match the
-actual character such as a dollar sign or caret.</p>
+<p>Regular expressions utilize special characters like <code>^</code> to
+match the beginning of a line, <code>$</code> for the end of a line, and
+<code>.</code> as a wildcard; however, sometimes we want to match those
+characters literally. We need a way to indicate that we want to match
+the actual character such as a caret symbol, dollar sign, or period.</p>
 <p>We can indicate that we want to simply match a character by prefixing
 that character with a backslash. For example, we can find money amounts
 with the following regular expression.</p>
 <pre class="python"><code>import re
 x = &#39;We just received $10.00 for cookies.&#39;
-y = re.findall(&#39;\$[0-9.]+&#39;,x)</code></pre>
+y = re.findall(r&#39;\$[0-9.]+&#39;,x)</code></pre>
 <p>Since we prefix the dollar sign with a backslash, it actually matches
 the dollar sign in the input string instead of matching the “end of
 line”, and the rest of the regular expression matches one or more digits
-or the period character. <em>Note:</em> Inside square brackets,
-characters are not “special”. So when we say <code>[0-9.]</code>, it
-really means digits or a period. Outside of square brackets, a period is
-the “wild-card” character and matches any character. Inside square
-brackets, the period is a period.</p>
+or the period character. Remember, as we saw above, inside square
+brackets, characters are not “special”. So when we say
+<code>[0-9.]</code>, it really means digits or a period. Outside of
+square brackets, a period is the “wild-card” character and matches any
+character. Inside square brackets, the period is a period.</p>
 <h2 id="summary">Summary</h2>
 <p>While this only scratched the surface of regular expressions, we have
 learned a bit about the language of regular expressions. They are search
@@ -649,7 +665,8 @@ the Unix operating system since the 1960s and it is available in nearly
 all programming languages in one form or another.</p>
 <p></p>
 <p>As a matter of fact, there is a command-line program built into Unix
-called <em>grep</em> (Generalized Regular Expression Parser) that does
+called <em>grep</em> (from the <code>g/re/p</code> command of the
+<code>ed</code> editor: Global Regular Expression Print) that does
 pretty much the same as the <code>search()</code> examples in this
 chapter. So if you have a Macintosh or Linux system, you can try the
 following commands in your command-line window.</p>
@@ -663,10 +680,11 @@ string “From:” in the file <em>mbox-short.txt</em>. If you experiment
 with the <code>grep</code> command a bit and read the documentation for
 <code>grep</code>, you will find some subtle differences between the
 regular expression support in Python and the regular expression support
-in <code>grep</code>. As an example, <code>grep</code> does not support
-the non-blank character <code>\S</code> so you will need to use the
-slightly more complex set notation <code>[^ ]</code>, which simply means
-match a character that is anything other than a space.</p>
+in <code>grep</code>. As an example, some versions of <code>grep</code>
+do not support the non-blank character <code>\S</code>, so with those
+you will need to use the slightly more complex set notation
+<code>[^ ]</code>, which simply means match a character that is anything
+other than a space.</p>
 <h2 id="debugging">Debugging</h2>
 <p>Python has some simple and rudimentary built-in documentation that
 can be quite helpful if you need a quick refresher to trigger your
@@ -678,21 +696,22 @@ can be viewed in the Python interpreter in interactive mode.</p>
 
 help&gt; modules</code></pre>
 <p>If you know what module you want to use, you can use the
-<code>dir()</code> command to find the methods in the module as
+<code>dir()</code> function to find the functions in the module as
 follows:</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; import re
+<pre class="python"><code>&gt;&gt;&gt; import re
 &gt;&gt;&gt; dir(re)
-[.. &#39;compile&#39;, &#39;copy_reg&#39;, &#39;error&#39;, &#39;escape&#39;, &#39;findall&#39;,
-&#39;finditer&#39;, &#39;match&#39;, &#39;purge&#39;, &#39;search&#39;, &#39;split&#39;, &#39;sre_compile&#39;,
-&#39;sre_parse&#39;, &#39;sub&#39;, &#39;subn&#39;, &#39;sys&#39;, &#39;template&#39;]</code></pre>
+[.. &#39;compile&#39;, &#39;copyreg&#39;, &#39;enum&#39;, &#39;error&#39;, &#39;escape&#39;, &#39;findall&#39;,
+&#39;finditer&#39;, &#39;fullmatch&#39;, &#39;functools&#39;, &#39;match&#39;, &#39;prefixmatch&#39;,
+&#39;purge&#39;, &#39;search&#39;, &#39;split&#39;, &#39;sub&#39;, &#39;subn&#39;]</code></pre>
 <p>You can also get a small amount of documentation on a particular
-method using the help command combined with the desired method.</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; help (re.search)
+function using the <code>help()</code> function combined with the
+desired function.</p>
+<pre class="python"><code>&gt;&gt;&gt; help (re.search)
 Help on function search in module re:
 
 search(pattern, string, flags=0)
     Scan through string looking for a match to the pattern, returning
-    a match object, or None if no match was found.
+    a Match object, or None if no match was found.
 &gt;&gt;&gt;</code></pre>
 <p>The built-in documentation is not very extensive, but it can be
 helpful when you are in a hurry or don’t have access to a web browser or
@@ -714,7 +733,8 @@ regular expression expand outward to match the largest possible string.
 <dd>
 A command available in most Unix systems that searches through text
 files looking for lines that match regular expressions. The command name
-stands for “Generalized Regular Expression Parser”.
+comes from <code>g/re/p</code>, a command of the <code>ed</code> editor
+that stands for “Global Regular Expression Print”.
 </dd>
 <dt>regular expression</dt>
 <dd>
@@ -744,13 +764,13 @@ mbox.txt had 14368 lines that matched ^X-
 
 $ python grep.py
 Enter a regular expression: java$
-mbox.txt had 4175 lines that matched java$</code></pre>
+mbox.txt had 4218 lines that matched java$</code></pre>
 <p><strong>Exercise 2:</strong> Write a program to look for lines of the
 form:</p>
 <pre><code>New Revision: 39772</code></pre>
 <p><strong>Extract the number from each of the lines using a regular
-expression and the <code>findall()</code> method. Compute the average of
-the numbers and print out the average as an integer.</strong></p>
+expression and the <code>findall()</code> function. Compute the average
+of the numbers and print out the average as an integer.</strong></p>
 <pre><code>Enter file:mbox.txt
 38549
 

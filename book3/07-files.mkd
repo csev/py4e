@@ -54,7 +54,7 @@ from [www.py4e.com/code3/mbox.txt](http://www.py4e.com/code3/mbox.txt)
 ~~~~ {.python}
 >>> fhand = open('mbox.txt')
 >>> print(fhand)
-<_io.TextIOWrapper name='mbox.txt' mode='r' encoding='cp1252'>
+<_io.TextIOWrapper name='mbox.txt' mode='r' encoding='utf-8'>
 ~~~~
 
 \index{file handle}
@@ -73,7 +73,8 @@ and you will not get a handle to access the contents of the file:
 ~~~~ {.python}
 >>> fhand = open('stuff.txt')
 Traceback (most recent call last):
-File "<stdin>", line 1, in <module>
+  File "<stdin>", line 1, in <module>
+    fhand = open('stuff.txt')
 FileNotFoundError: [Errno 2] No such file or directory: 'stuff.txt'
 ~~~~
 
@@ -162,13 +163,10 @@ file, it is quite easy to construct a `for` loop to read
 through and count each of the lines in a file:
 
 \VerbatimInput{../code3/open.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 We can use the file handle as the sequence in our `for` loop.
 Our `for` loop simply counts the number of lines in the file
-and prints them out. The rough translation of the `for` loop
+and prints out the count. The rough translation of the `for` loop
 into English is, "for each line in the file represented by the file
 handle, add one to the `count` variable."
 
@@ -222,7 +220,7 @@ because each call to `read` exhausts the resource:
 0
 ~~~~
 
-Remember that this form of the `open` function should only be used
+Remember that the `read` method should only be used
 if the file data will fit comfortably in the main memory of your computer.
 If the file is too large to fit in main memory, you should write your
 program to read the file in chunks using a `for` or `while` loop.
@@ -245,9 +243,6 @@ started with the prefix "From:", we could use the string method
 prefix:
 
 \VerbatimInput{../code3/search1.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 When this program runs, we get the following output:
 
@@ -275,9 +270,6 @@ simpler approach is to use the *rstrip* method which
 strips whitespaces from the right side of a string as follows:
 
 \VerbatimInput{../code3/search2.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 When this program runs, we get the following output:
 
@@ -302,9 +294,6 @@ We can structure the loop to follow the pattern of skipping
 uninteresting lines as follows:
 
 \VerbatimInput{../code3/search3.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 The output of the program is the same. In English, the uninteresting
 lines are those which do not start with "From:", which we skip using
@@ -320,9 +309,6 @@ which contain the string "@uct.ac.za" (i.e., they come from the
 University of Cape Town in South Africa):
 
 \VerbatimInput{../code3/search4.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 Which produces the following output:
 
@@ -356,9 +342,6 @@ This is quite simple to do by reading the file name from the user using
 `input` as follows:
 
 \VerbatimInput{../code3/search6.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 We read the file name from the user and place it in a variable named
 `fname` and open that file. Now we can run the program
@@ -375,7 +358,7 @@ There were 27 subject lines in mbox-short.txt
 ~~~~
 
 Before peeking at the next section, take a look at the above program and
-ask yourself, "What could go possibly wrong here?" or "What might our
+ask yourself, "What could possibly go wrong here?" or "What might our
 friendly user do that would cause our nice little program to
 ungracefully exit with a traceback, making us look not-so-cool in the
 eyes of our users?"
@@ -431,9 +414,6 @@ assume that the `open` call might fail and add recovery code
 when the `open` fails as follows:
 
 \VerbatimInput{../code3/search7.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 The `exit` function terminates the program. It is a function
 that we call that never returns. Now when our user (or QA team) types in
@@ -474,7 +454,7 @@ parameter:
 ~~~~ {.python}
 >>> fout = open('output.txt', 'w')
 >>> print(fout)
-<_io.TextIOWrapper name='output.txt' mode='w' encoding='cp1252'>
+<_io.TextIOWrapper name='output.txt' mode='w' encoding='utf-8'>
 ~~~~
 
 If the file already exists, opening it in write mode clears out the old
@@ -515,7 +495,7 @@ lost if the power goes off.
 >>> fout.close()
 ~~~~
 
-We could close the files which we open for read as well, but we can be a
+We could close the files which we open for reading as well, but we can be a
 little sloppy if we are only opening a few files since Python makes sure
 that all open files are closed when the program ends. When we are
 writing files, we want to explicitly close the files so as to leave
@@ -588,7 +568,7 @@ Pythonic
 \index{Pythonic}
 
 Quality Assurance
-:   A person or team focused on insuring the overall quality of a
+:   A person or team focused on ensuring the overall quality of a
     software product. QA is often involved in testing a product and
     identifying problems before the product is released.
 \index{Quality Assurance}
@@ -639,7 +619,7 @@ Enter the file name: mbox-short.txt
 Average spam confidence: 0.750718518519
 ~~~~
 
-Test your file on the *mbox.txt* and *mbox-short.txt* files.
+Test your program on the *mbox.txt* and *mbox-short.txt* files.
 
 **Exercise 3:**
 

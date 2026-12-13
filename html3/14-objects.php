@@ -8,7 +8,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>-</title>
+  <title>Object-oriented programming</title>
   <style>
     html {
       color: #1a1a1a;
@@ -196,14 +196,14 @@ and aesthetic to writing code.</p>
 important to write code that is easy to understand. If you are working
 on a million-line program, you can never keep the entire program in your
 mind at the same time. We need ways to break large programs into
-multiple smaller pieces so that we have less to look at when solving a
+multiple smaller pieces so that we have less to look at when we solve a
 problem, fix a bug, or add a new feature.</p>
-<p>In a way, object oriented programming is a way to arrange your code
+<p>In a way, object-oriented programming is a way to arrange your code
 so that you can zoom into 50 lines of the code and understand it while
 ignoring the other 999,950 lines of code for the moment.</p>
 <h2 id="getting-started">Getting started</h2>
 <p>Like many aspects of programming, it is necessary to learn the
-concepts of object oriented programming before you can use them
+concepts of object-oriented programming before you can use them
 effectively. You should approach this chapter as a way to learn some
 terms and concepts and work through a few simple examples to lay a
 foundation for future learning.</p>
@@ -252,16 +252,17 @@ a particular position in a list.</p>
 output of the <code>dir()</code> function:</p>
 <pre><code>&gt;&gt;&gt; stuff = list()
 &gt;&gt;&gt; dir(stuff)
-[&#39;__add__&#39;, &#39;__class__&#39;, &#39;__contains__&#39;, &#39;__delattr__&#39;,
-&#39;__delitem__&#39;, &#39;__dir__&#39;, &#39;__doc__&#39;, &#39;__eq__&#39;,
+[&#39;__add__&#39;, &#39;__class__&#39;, &#39;__class_getitem__&#39;, &#39;__contains__&#39;,
+&#39;__delattr__&#39;, &#39;__delitem__&#39;, &#39;__dir__&#39;, &#39;__doc__&#39;, &#39;__eq__&#39;,
 &#39;__format__&#39;, &#39;__ge__&#39;, &#39;__getattribute__&#39;, &#39;__getitem__&#39;,
-&#39;__gt__&#39;, &#39;__hash__&#39;, &#39;__iadd__&#39;, &#39;__imul__&#39;, &#39;__init__&#39;,
-&#39;__iter__&#39;, &#39;__le__&#39;, &#39;__len__&#39;, &#39;__lt__&#39;, &#39;__mul__&#39;,
-&#39;__ne__&#39;, &#39;__new__&#39;, &#39;__reduce__&#39;, &#39;__reduce_ex__&#39;,
-&#39;__repr__&#39;, &#39;__reversed__&#39;, &#39;__rmul__&#39;, &#39;__setattr__&#39;,
-&#39;__setitem__&#39;, &#39;__sizeof__&#39;, &#39;__str__&#39;, &#39;__subclasshook__&#39;,
-&#39;append&#39;, &#39;clear&#39;, &#39;copy&#39;, &#39;count&#39;, &#39;extend&#39;, &#39;index&#39;,
-&#39;insert&#39;, &#39;pop&#39;, &#39;remove&#39;, &#39;reverse&#39;, &#39;sort&#39;]
+&#39;__getstate__&#39;, &#39;__gt__&#39;, &#39;__hash__&#39;, &#39;__iadd__&#39;, &#39;__imul__&#39;,
+&#39;__init__&#39;, &#39;__init_subclass__&#39;, &#39;__iter__&#39;, &#39;__le__&#39;,
+&#39;__len__&#39;, &#39;__lt__&#39;, &#39;__mul__&#39;, &#39;__ne__&#39;, &#39;__new__&#39;,
+&#39;__reduce__&#39;, &#39;__reduce_ex__&#39;, &#39;__repr__&#39;, &#39;__reversed__&#39;,
+&#39;__rmul__&#39;, &#39;__setattr__&#39;, &#39;__setitem__&#39;, &#39;__sizeof__&#39;,
+&#39;__str__&#39;, &#39;__subclasshook__&#39;, &#39;append&#39;, &#39;clear&#39;, &#39;copy&#39;,
+&#39;count&#39;, &#39;extend&#39;, &#39;index&#39;, &#39;insert&#39;, &#39;pop&#39;, &#39;remove&#39;,
+&#39;reverse&#39;, &#39;sort&#39;]
 &gt;&gt;&gt;</code></pre>
 <p>The rest of this chapter will define all of the above terms so make
 sure to come back after you finish the chapter and re-read the above
@@ -302,7 +303,7 @@ connecting different objects together to accomplish a task:</p>
 
 import urllib.request, urllib.parse, urllib.error
 from bs4 import BeautifulSoup
-import ssl # defauts to certicate verification and most secure protocol (now TLS)
+import ssl # defaults to certificate verification and most secure protocol (now TLS)
 
 # Ignore SSL/TLS certificate errors
 ctx = ssl.create_default_context()
@@ -327,8 +328,8 @@ that <code>urllib</code> returns and hand it to BeautifulSoup for
 parsing. BeautifulSoup makes use of the object
 <code>html.parser</code><a href="#fn1" class="footnote-ref" id="fnref1"
 role="doc-noteref"><sup>1</sup></a> and returns an object. We call the
-<code>tags()</code> method on the returned object that returns a
-dictionary of tag objects. We loop through the tags and call the
+returned object like a function, <code>soup('a')</code>, which returns a
+list of tag objects. We loop through the tags and call the
 <code>get()</code> method for each tag to print out the
 <code>href</code> attribute.</p>
 <p>We can draw a picture of this program and how the objects work
@@ -403,12 +404,12 @@ an.party()
 <p>Each method looks like a function, starting with the <code>def</code>
 keyword and consisting of an indented block of code.</p>
 <p>The first method is a specially-named method called
-<code>__init()__</code>. This method is called to do any initial setup
+<code>__init__()</code>. This method is called to do any initial setup
 of the data we want to store in the object. In this class we allocate
 the <code>x</code> attribute using dot notation and initialize it to
 zero.</p>
 <pre class="python"><code>    self.x = 0</code></pre>
-<p>The other method named <code>party</code>. The methods all have a
+<p>The other method is named <code>party</code>. The methods all have a
 special first parameter that we name by convention <code>self</code>.
 The first parameter gives us access to the object instance so we can set
 attributes and call methods using dot notation.</p>
@@ -447,14 +448,15 @@ instance of dictionary, and assign it to the variable
 object, the variable <code>an</code> is used to point to that object. We
 use <code>an</code> to access the code and data for that particular
 instance of the <code>PartyAnimal</code> class.</p>
-<p>Each Partyanimal object/instance contains within it a variable
-<code>x</code> and a method/function named <code>party</code>. We call
-the <code>party</code> method in this line:</p>
+<p>Each <code>PartyAnimal</code> object/instance contains within it a
+variable <code>x</code> and a method/function named <code>party</code>.
+We call the <code>party</code> method in this line:</p>
 <pre class="python"><code>an.party()</code></pre>
 <p>When the <code>party</code> method is called, the first parameter
 (which we call by convention <code>self</code>) points to the particular
-instance of the PartyAnimal object that <code>party</code> is called
-from. Within the <code>party</code> method, we see the line:</p>
+instance of the <code>PartyAnimal</code> object that <code>party</code>
+is called from. Within the <code>party</code> method, we see the
+line:</p>
 <pre class="python"><code>self.x = self.x + 1</code></pre>
 <p>This syntax using the <em>dot</em> operator is saying ‘the x within
 self.’ Each time <code>party()</code> is called, the internal
@@ -470,10 +472,9 @@ parameter (i.e., <code>self</code> within the method). You can think of
 <p>When the program executes, it produces the following output:</p>
 <pre><code>So far 1
 So far 2
-So far 3
-So far 4</code></pre>
+So far 3</code></pre>
 <p>The object is constructed, and the <code>party</code> method is
-called four times, both incrementing and printing the value for
+called three times, both incrementing and printing the value for
 <code>x</code> within the <code>an</code> object.</p>
 <h2 id="classes-as-types">Classes as types</h2>
 <p> </p>
@@ -549,7 +550,7 @@ an contains 42</code></pre>
 method to give us a chance to set up some default or initial values for
 the object. When Python encounters the line:</p>
 <pre><code>an = 42</code></pre>
-<p>It actually “throws our object away” so it can reuse the
+<p>it actually “throws our object away” so it can reuse the
 <code>an</code> variable to store the value <code>42</code>. Just at the
 moment when our <code>an</code> object is being “destroyed” our
 destructor code (<code>__del__</code>) is called. We cannot stop our
@@ -595,8 +596,8 @@ constructor as the object is constructed:</p>
 within the object instance.</p>
 <pre><code>self.name = nam</code></pre>
 <p>The output of the program shows that each of the objects
-(<code>s</code> and <code>j</code>) contain their own independent copies
-of <code>x</code> and <code>nam</code>:</p>
+(<code>s</code> and <code>j</code>) contains its own independent copies
+of <code>x</code> and <code>name</code>:</p>
 <pre><code>Sally constructed
 Sally party count 1
 Jim constructed
@@ -639,10 +640,11 @@ the variables (<code>x</code>) and methods (<code>party</code>) from the
 method in the <code>CricketFan</code> class, we call the
 <code>party</code> method from the <code>PartyAnimal</code> class.</p>
 <p>We use a special syntax in the <code>__init__()</code> method in the
-<code>CricketFan</code> class to insure that we call the
-<code>__init()__</code> method in the <code>PartyAnimal</code> so that
-whatever setup that <code>PartyAnimal</code> needs is done in addition
-to the setup needed for the <code>CriocketFan</code> extensions.</p>
+<code>CricketFan</code> class to ensure that we call the
+<code>__init__()</code> method in the <code>PartyAnimal</code> class so
+that whatever setup that <code>PartyAnimal</code> needs is done in
+addition to the setup needed for the <code>CricketFan</code>
+extensions.</p>
 <pre class="python"><code>   def __init__(self, nam) :
        super().__init__(nam)
        self.points = 0</code></pre>
@@ -701,9 +703,7 @@ method within the <code>stuff</code>. This is equivalent to calling the
 and passing the <code>stuff</code> object as the first parameter and the
 position we are looking for as the second parameter.</p>
 <p>At the end of the program, the <code>stuff</code> object is discarded
-but not before calling the <em>destructor</em> (named
-<code>__del__</code>) so that the object can clean up any loose ends as
-necessary.</p>
+and Python frees its memory.</p>
 <p>Those are the basics of object-oriented programming. There are many
 additional details as to how to best use object-oriented approaches when
 developing large applications and libraries that are beyond the scope of
@@ -775,7 +775,7 @@ https://www.flickr.com/photos/dinnerseries/23570475099<a href="#fnref2"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn3"><p>If you are curious about where the <code>list</code>
 class is defined, take a look at (hopefully the URL won’t change)
-https://github.com/python/cpython/blob/master/Objects/listobject.c - the
+https://github.com/python/cpython/blob/main/Objects/listobject.c - the
 list class is written in a language called “C”. If you take a look at
 that source code and find it curious you might want to explore C
 programming with an eye towards building objects at

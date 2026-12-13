@@ -8,7 +8,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>-</title>
+  <title>Using Databases and SQL</title>
   <style>
     html {
       color: #1a1a1a;
@@ -214,11 +214,11 @@ Relational Databases
 table, row, and column are more formally referred to as
 <em>relation</em>, <em>tuple</em>, and <em>attribute</em>, respectively.
 We will use the less formal terms in this chapter.</p>
-<h2 id="database-browser-for-sqlite">Database Browser for SQLite</h2>
+<h2 id="db-browser-for-sqlite">DB Browser for SQLite</h2>
 <p>While this chapter will focus on using Python to work with data in
 SQLite database files, many operations can be done more conveniently
-using software called the <em>Database Browser for SQLite</em> which is
-freely available from:</p>
+using software called the <em>DB Browser for SQLite</em> which is freely
+available from:</p>
 <p><a href="http://sqlitebrowser.org/"
 class="uri">http://sqlitebrowser.org/</a></p>
 <p>Using the browser you can easily create tables, insert data, edit
@@ -427,11 +427,12 @@ the rows that match the <code>WHERE</code> clause. If a
 <code>DELETE</code> statement. The <code>WHERE</code> clause determines
 which rows are to be deleted:</p>
 <pre class="sql"><code>DELETE FROM Track WHERE title = &#39;My Way&#39;</code></pre>
-<p> These four basic SQL commands (INSERT, SELECT, UPDATE, and DELETE)
-allow the four basic operations needed to create and maintain data. We
-use “CRUD” (Create, Read, Update, and Delete) to capture all these
-concepts in a single term.<a href="#fn2" class="footnote-ref"
-id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p> These four basic SQL commands (<code>INSERT</code>,
+<code>SELECT</code>, <code>UPDATE</code>, and <code>DELETE</code>) allow
+the four basic operations needed to create and maintain data. We use
+“CRUD” (Create, Read, Update, and Delete) to capture all these concepts
+in a single term.<a href="#fn2" class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a></p>
 <h2 id="multiple-tables-and-basic-data-modeling">Multiple tables and
 basic data modeling</h2>
 <p> The real power of a relational database is when we create multiple
@@ -445,12 +446,12 @@ introduce the most basic concepts of relational data modeling in this
 section. For more detail on data modeling you can start with:</p>
 <p><a href="http://en.wikipedia.org/wiki/Relational_model"
 class="uri">http://en.wikipedia.org/wiki/Relational_model</a></p>
-<p> Lets say for our tracks database we wanted to track the name of the
+<p> Let’s say for our tracks database we wanted to track the name of the
 <code>artist</code> for each track in addition to the <code>title</code>
 and number of plays for each track. A simple approach might be to simply
 add another column to the database called <code>artist</code> and put
 the name of the artist in the column as follows:</p>
-<pre class="python"><code>DROP TABLE IF EXISTS Track;
+<pre class="sql"><code>DROP TABLE IF EXISTS Track;
 CREATE TABLE Track (title TEXT, plays INTEGER, artist TEXT);</code></pre>
 <p>Then we could insert a few tracks into our table.</p>
 <pre class="sql"><code>INSERT INTO Track (title, plays, artist)
@@ -476,7 +477,7 @@ If we need the data more than once, we create a numeric <em>key</em> for
 the data and reference the actual data using this key. Especially if the
 multiple entries refer to the same object.</p>
 <p>To demonstrate the slippery slope we are going down by assigning
-string columns to out database model, think about how we would change
+string columns to our database model, think about how we would change
 the data model if we wanted to keep track of the eye color of our
 artists? Would we do this?</p>
 <pre class="sql"><code>DROP TABLE IF EXISTS Track;
@@ -487,35 +488,36 @@ INSERT INTO Track (title, plays, artist, eyes)
 INSERT INTO Track (title, plays, artist, eyes)
     VALUES (&#39;New York&#39;, 25, &#39;Frank Sinatra&#39;, &#39;Blue&#39;);</code></pre>
 <p>Since Frank Sinatra recorded over 1200 songs, are we really going to
-put the string ‘Blue’ in 1200 rows in our <code>Track</code> table. And
-what would happen if we decided his eye color was ‘Light Blue’?
-Something just does not feel right.</p>
-<p>The correct solution is to create a table for the each
+put the string <code>'Blue'</code> in 1200 rows in our
+<code>Track</code> table? And what would happen if we decided his eye
+color was <code>'Light Blue'</code>? Something just does not feel
+right.</p>
+<p>The correct solution is to create a table for each
 <code>Artist</code> and store all the data about the artist in that
 table. And then somehow we need to make a connection between a row in
 the <code>Track</code> table to a row in the <code>Artist</code> table.
 Perhaps we could call this “link” between two “tables” a “relationship”
 between two tables. And that is exactly what database experts decided to
-all these links.</p>
-<p>Lets make an <code>Artist</code> table as follows:</p>
+call all these links.</p>
+<p>Let’s make an <code>Artist</code> table as follows:</p>
 <pre class="sql"><code>DROP TABLE IF EXISTS Artist;
 CREATE TABLE Artist (name TEXT, eyes TEXT);
 INSERT INTO Artist (name, eyes)
    VALUES (&#39;Frank Sinatra&#39;, &#39;blue&#39;);</code></pre>
 <p> Now we have two tables but we need a way to <em>link</em> rows in
 the two tables. To do this, we need what we call ‘keys’. These keys will
-just be integer numbers that we can use to lookup a row in different
+just be integer numbers that we can use to look up a row in a different
 table. If we are going to make links to rows inside of a table, we need
 to add a <em>primary key</em> to the rows in the table. By convention we
-usually name the primary key column ‘id’. So our <code>Artist</code>
-table looks as follows:</p>
+usually name the primary key column <code>id</code>. So our
+<code>Artist</code> table looks as follows:</p>
 <pre class="sql"><code>DROP TABLE IF EXISTS Artist;
 CREATE TABLE Artist (id INTEGER, name TEXT, eyes TEXT);
 INSERT INTO Artist (id, name, eyes)
    VALUES (42, &#39;Frank Sinatra&#39;, &#39;blue&#39;);</code></pre>
-<p>Now we have a row in the table for ‘Frank Sinatra’ (and his eye
-color) and a primary key of ‘42’ to use to link our tracks to him. So we
-alter our Track table as follows:</p>
+<p>Now we have a row in the table for <code>'Frank Sinatra'</code> (and
+his eye color) and a primary key of <code>42</code> to use to link our
+tracks to him. So we alter our Track table as follows:</p>
 <pre class="sql"><code>DROP TABLE IF EXISTS Track;
 CREATE TABLE Track (title TEXT, plays INTEGER,
     artist_id INTEGER);
@@ -535,19 +537,19 @@ want to see the name and eye color of the artist. To do this we use the
 FROM Track JOIN Artist
 ON Track.artist_id = Artist.id;</code></pre>
 <p>The <code>JOIN</code> clause includes an <code>ON</code> condition
-that defines how the rows are to to be connected. For each row in
+that defines how the rows are to be connected. For each row in
 <code>Track</code> add the data from <code>Artist</code> from the row
-where <code>artist_id</code> <code>Track</code> table matches the
+where <code>artist_id</code> in the <code>Track</code> table matches the
 <code>id</code> from the <code>Artist</code> table.</p>
 <p>The output would be:</p>
 <pre><code>My Way|15|Frank Sinatra|blue
 New York|25|Frank Sinatra|blue</code></pre>
 <p>While it might seem a little clunky and your instincts might tell you
 that it would be faster just to keep the data in one table, it turns out
-the the limit on database performance is how much data needs to be
-scanned when retrieving a query. While the details are very complex,
-integers are a lot smaller than strings (especially Unicode) and far
-quicker to to move and compare.</p>
+the limit on database performance is how much data needs to be scanned
+when retrieving a query. While the details are very complex, integers
+are a lot smaller than strings (especially Unicode) and far quicker to
+move and compare.</p>
 <h2 id="data-model-diagrams">Data model diagrams</h2>
 <p> While our <code>Track</code> and <code>Artist</code> database design
 is simple with just two tables and a single one-to-many relationship,
@@ -570,19 +572,19 @@ the end of each line indicating the nature of the relationship.</p>
 class="uri">https://en.wikipedia.org/wiki/Entity-relationship_model</a></p>
 <p>In this case, “many” tracks can be associated with each artist. So
 the track end is shown with the crow’s foot spread out indicating it is
-the” “many” end. The artist end is shown with a vertical like that
+the “many” end. The artist end is shown with a vertical line that
 indicates “one”. There will be “many” artists in general, but the
 important aspect is that for each artist there will be many tracks. And
 each of those artists may be associated with multiple tracks.</p>
-<p> You will note that the column that holds the <em>foreign_key</em>
+<p> You will note that the column that holds the <em>foreign key</em>
 like <code>artist_id</code> is on the “many” end and the <em>primary
 key</em> is at the “one” end.</p>
 <p>Since the pattern of foreign and primary key placement is so
 consistent and follows the “many” and “one” ends of the lines, we never
 include either the primary or foreign key columns in our diagram of the
-data model as shown in the second diagram as shown in Figure . The
-columns are thought of as “implementation detail” to capture the nature
-of the relationship details and not an essential part of the data being
+data model as shown in the second diagram in Figure . The columns are
+thought of as “implementation detail” to capture the nature of the
+relationship details and not an essential part of the data being
 modeled.</p>
 <figure>
 <img src="../images/one-to-many.png" alt="A Succinct One-to-Many Data Model\label{figo2m}" style="height: 1.5in;"/>
@@ -593,7 +595,7 @@ A Succinct One-to-Many Data Model
 <h2 id="automatically-creating-primary-keys">Automatically creating
 primary keys</h2>
 <p> In the above example, we arbitrarily assigned Frank the primary key
-of 42. However when we are inserting millions or rows, it is nice to
+of 42. However when we are inserting millions of rows, it is nice to
 have the database automatically generate the values for the id column.
 We do this by declaring the <code>id</code> column as a
 <code>PRIMARY KEY</code> and leave out the <code>id</code> value when
@@ -607,7 +609,7 @@ INSERT INTO Artist (name, eyes)
 to the Frank Sinatra row. But we then need a way to have the database
 tell us the <code>id</code> value for the recently inserted row. One way
 is to use a <code>SELECT</code> statement to retrieve data from an
-SQLite built-in-fuction called <code>last_insert_rowid()</code>.</p>
+SQLite built-in function called <code>last_insert_rowid()</code>.</p>
 <pre><code>sqlite&gt; DROP TABLE IF EXISTS Artist;
 sqlite&gt; CREATE TABLE Artist (id INTEGER PRIMARY KEY,
    ...&gt;     name TEXT, eyes TEXT);
@@ -618,17 +620,17 @@ sqlite&gt; select last_insert_rowid();
 sqlite&gt; SELECT * FROM Artist;
 1|Frank Sinatra|blue
 sqlite&gt;</code></pre>
-<p>Once we know the <code>id</code> of our ‘Frank Sinatra’ row, we can
-use it when we <code>INSERT</code> the tracks into the
+<p>Once we know the <code>id</code> of our <code>'Frank Sinatra'</code>
+row, we can use it when we <code>INSERT</code> the tracks into the
 <code>Track</code> table. As a general strategy, we add these
 <code>id</code> columns to any table we create:</p>
 <pre><code>sqlite&gt; DROP TABLE IF EXISTS Track;
 sqlite&gt; CREATE TABLE Track (id INTEGER PRIMARY KEY,
    ...&gt;     title TEXT, plays INTEGER, artist_id INTEGER);</code></pre>
-<p>Note that the <code>artist_id</code> value is the new auto-assigned
-row in the <code>Artist</code> table and that while we added an
-<code>INTEGER PRIMARY KEY</code> to the the <code>Track</code> table, we
-did not include <code>id</code> in the list of fields on the
+<p>Note that the <code>artist_id</code> value is the id auto-assigned to
+the new row in the <code>Artist</code> table and that while we added an
+<code>INTEGER PRIMARY KEY</code> to the <code>Track</code> table, we did
+not include <code>id</code> in the list of fields on the
 <code>INSERT</code> statements into the <code>Track</code> table. Again
 this tells the database to choose a unique value for us for the
 <code>id</code> column.</p>
@@ -647,10 +649,10 @@ the inserts to retrieve the value that the database assigned to the
 Python, we can ask for the <code>id</code> value in our code and store
 it in a variable for later use.</p>
 <h2 id="logical-keys-for-fast-lookup">Logical keys for fast lookup</h2>
-<p> If we had a table full of artists and a table full of tracks, each
-with a foreign key link to a row in a table full of artists and we
-wanted to list all the tracks that were sung by ‘Frank Sinatra’ as
-follows:</p>
+<p> Suppose we had a table full of artists and a table full of tracks,
+each with a foreign key link to a row in a table full of artists and we
+wanted to list all the tracks that were sung by
+<code>'Frank Sinatra'</code> as follows:</p>
 <pre><code>SELECT title, plays, name, eyes
 FROM Track JOIN Artist
 ON Track.artist_id = Artist.id
@@ -673,21 +675,21 @@ and uses it automatically if it will increase the performance of a
 database query.</p>
 <p>These text columns that are used to find rows based on some
 information in the “real world” like the name of an artist are called
-<em>Logical keys</em>.</p>
-<h2 id="adding-constraints-to-the-data-database">Adding constraints to
-the data database</h2>
+<em>logical keys</em>.</p>
+<h2 id="adding-constraints-to-the-database">Adding constraints to the
+database</h2>
 <p> We can also use an index to enforce a constraint (i.e. rules) on our
 database operations. The most common constraint is a <em>uniqueness
 constraint</em> which insists that all of the values in a column are
-unique. We can add the optional <code>UNIQUE</code> keyword, to the
+unique. We can add the optional <code>UNIQUE</code> keyword to the
 <code>CREATE INDEX</code> statement to tell the database that we would
 like it to enforce the constraint on our SQL. We can drop and re-create
 the <code>artist_name</code> index with a <code>UNIQUE</code> constraint
 as follows.</p>
 <pre><code>DROP INDEX artist_name;
 CREATE UNIQUE INDEX artist_name ON Artist(name);</code></pre>
-<p>If we try to insert ‘Frank Sinatra’ a second time, it will fail with
-an error.</p>
+<p>If we try to insert <code>'Frank Sinatra'</code> a second time, it
+will fail with an error.</p>
 <pre><code>sqlite&gt; SELECT * FROM Artist;
 1|Frank Sinatra|blue
 sqlite&gt; INSERT INTO Artist (name, eyes)
@@ -695,7 +697,7 @@ sqlite&gt; INSERT INTO Artist (name, eyes)
 Runtime error: UNIQUE constraint failed: Artist.name (19)
 sqlite&gt;</code></pre>
 <p> We can tell the database to ignore any duplicate key errors by
-adding the <code>IGNORE</code> keyword to the <code>INSERT</code>
+adding the <code>OR IGNORE</code> keywords to the <code>INSERT</code>
 statement as follows:</p>
 <pre><code>sqlite&gt; INSERT OR IGNORE INTO Artist (name, eyes)
    ...&gt;     VALUES (&#39;Frank Sinatra&#39;, &#39;blue&#39;);
@@ -715,8 +717,8 @@ sqlite&gt; SELECT * FROM Artist;
 2|Elvis|blue
 sqlite&gt;</code></pre>
 <p>Since we have not added a uniqueness constraint to the eye color
-column, there is no problem having multiple ‘Blue’ values in the
-<code>eye</code> column.</p>
+column, there is no problem having multiple ‘blue’ values in the
+<code>eyes</code> column.</p>
 <figure>
 <img src="../images/tracks-albums-artists.png" alt="Tracks, Albums, and Artists\label{figtaa}" style="height: 1.5in;"/>
 <figcaption>
@@ -725,10 +727,10 @@ Tracks, Albums, and Artists
 </figure>
 <h2 id="sample-multi-table-application">Sample multi-table
 application</h2>
-<p>A sample application called <code>tracks_csv.py</code> shows how
-these ideas can be combined to parse textual data and load it into
-several tables using a proper data model with relational connections
-between the tables.</p>
+<p>A sample application called <code>tracks.py</code> shows how these
+ideas can be combined to parse textual data and load it into several
+tables using a proper data model with relational connections between the
+tables.</p>
 <p>This application reads and parses a comma-separated file
 <code>tracks.csv</code> based on an export from Dr. Chuck’s iTunes
 library.</p>
@@ -764,11 +766,11 @@ CREATE TABLE Track (
 );</code></pre>
 <p>We are adding the <code>UNIQUE</code> keyword to <code>TEXT</code>
 columns that we would like to have a uniqueness constraint that we will
-use in <code>INSERT IGNORE</code> statements. This is more succinct that
-separate <code>CREATE INDEX</code> statements but has the same
+use in <code>INSERT OR IGNORE</code> statements. This is more succinct
+than separate <code>CREATE INDEX</code> statements but has the same
 effect.</p>
 <p>With these tables in place, we write the following code
-<code>tracks_csv.py</code> to parse the data and insert it into the
+<code>tracks.py</code> to parse the data and insert it into the
 tables:</p>
 <pre class="python"><code>import sqlite3
 
@@ -778,9 +780,9 @@ cur = conn.cursor()
 handle = open(&#39;tracks.csv&#39;)
 
 for line in handle:
-    line = line.strip();
+    line = line.strip()
     pieces = line.split(&#39;,&#39;)
-    if len(pieces) != 6 : continue
+    if len(pieces) &lt; 6 : continue
 
     name = pieces[0]
     artist = pieces[1]
@@ -871,7 +873,7 @@ models.</p>
 <h2 id="many-to-many-relationships-in-databases">Many to many
 relationships in databases</h2>
 <p> Some data relationships cannot be modeled by a simple one-to-many
-relationship. For example, lets say we are going to build a data model
+relationship. For example, let’s say we are going to build a data model
 for a course management system. There will be courses, users, and
 rosters. A user can be on the roster for many courses and a course will
 have many users on its roster.</p>
@@ -881,7 +883,7 @@ that has the “many” indicator on both ends of the lines. The problem is
 how to <em>implement</em> the relationship using primary keys and
 foreign keys.</p>
 <p>Before we explore how we implement many-to-many relationships, let’s
-see if we could hack something up by extending a one-to many
+see if we could hack something up by extending a one-to-many
 relationship.</p>
 <figure>
 <img src="../images/many-to-many.png" alt="A Many to Many Relationship\label{figm2m}" style="height: 1.5in;"/>
@@ -893,19 +895,19 @@ A Many to Many Relationship
 this:</p>
 <pre class="sql"><code>CREATE TABLE Course (
     id     INTEGER PRIMARY KEY,
-    title  TEXT UNIQUE
-    student_ids ARRAY OF INTEGER;
+    title  TEXT UNIQUE,
+    student_ids ARRAY OF INTEGER
 );</code></pre>
 <p>Sadly, while this is a tempting idea, SQL does not support arrays.<a
 href="#fn3" class="footnote-ref" id="fnref3"
 role="doc-noteref"><sup>3</sup></a></p>
-<p>Or we could just make long string and concatenate all the
+<p>Or we could just make a long string and concatenate all the
 <code>User</code> primary keys into a long string separated by
 commas.</p>
 <pre class="sql"><code>CREATE TABLE Course (
     id     INTEGER PRIMARY KEY,
-    title  TEXT UNIQUE
-    student_ids ARRAY OF INTEGER;
+    title  TEXT UNIQUE,
+    student_ids TEXT
 );
 
 INSERT INTO Course (title, student_ids)
@@ -953,10 +955,10 @@ tables. Each entry in the member table links a row in the
 going <em>through</em> the <code>Member</code> table.</p>
 <p> We indicate that the <em>combination</em> of <code>course_id</code>
 and <code>user_id</code> is the <code>PRIMARY KEY</code> for the
-<code>Member</code> table, also creating an uniqueness constraint for a
+<code>Member</code> table, also creating a uniqueness constraint for a
 <code>course_id</code> / <code>user_id</code> combination.</p>
-<p>Now lets say we need to insert a number of students into the rosters
-of a number of courses. Lets assume the data comes to us in a
+<p>Now let’s say we need to insert a number of students into the rosters
+of a number of courses. Let’s assume the data comes to us in a
 JSON-formatted file with records like this:</p>
 <pre><code>[
   [ &quot;Charley&quot;, &quot;si110&quot;],
@@ -971,9 +973,9 @@ JSON-formatted file with records like this:</p>
   [ &quot;Rosa&quot;, &quot;si106&quot;],
 ...
 ]</code></pre>
-<p> We could write code as follows to read the JSON file and insert the
-members of each course roster into the database using the following
-code:</p>
+<p> We could write the following code, <code>roster.py</code>, to read
+the JSON file and insert the members of each course roster into the
+database:</p>
 <pre class="python"><code>import json
 import sqlite3
 
@@ -1008,8 +1010,9 @@ for entry in json_data:
 <p>Like in a previous example, we first make sure that we have an entry
 in the <code>User</code> table and know the primary key of the entry as
 well as an entry in the <code>Course</code> table and know its primary
-key. We use the ‘INSERT OR IGNORE’ and ‘SELECT’ pattern so our code
-works regardless of whether the record is in the table or not.</p>
+key. We use the <code>INSERT OR IGNORE</code> and <code>SELECT</code>
+pattern so our code works regardless of whether the record is in the
+table or not.</p>
 <p>Our insert into the <code>Member</code> table is simply inserting the
 two integers as a new or existing row depending on the constraint to
 make sure we do not end up with duplicate entries in the
@@ -1017,7 +1020,7 @@ make sure we do not end up with duplicate entries in the
 <code>course_id</code> combination.</p>
 <p> To reconstruct our data across all three tables, we again use
 <code>JOIN</code> / <code>ON</code> to construct a <code>SELECT</code>
-query;</p>
+query:</p>
 <pre><code>sqlite&gt; SELECT * FROM Course
    ...&gt; JOIN Member ON Course.id = Member.course_id
    ...&gt; JOIN User ON Member.user_id = User.id;
@@ -1054,7 +1057,7 @@ simple learning management system, we will also need to understand the
 <em>role</em> that each user is assigned in each course.</p>
 <p>If we first try to solve this by adding an “instructor” flag to the
 <code>User</code> table, we will find that this does not work because a
-user can be a instructor in one course and a student in another course.
+user can be an instructor in one course and a student in another course.
 If we add an <code>instructor_id</code> to the <code>Course</code> table
 it will not work because a course can have multiple instructors. And
 there is no one-to-many hack that can deal with the fact that the number
@@ -1062,7 +1065,7 @@ of roles will expand into roles like Teaching Assistant or Parent.</p>
 <p>But if we simply add a <code>role</code> column to the
 <code>Member</code> table - we can represent a wide range of roles, role
 combinations, etc.</p>
-<p>Lets change our member table as follows:</p>
+<p>Let’s change our member table as follows:</p>
 <pre class="sql"><code>DROP TABLE Member;
 
 CREATE TABLE Member (
@@ -1072,7 +1075,7 @@ CREATE TABLE Member (
     PRIMARY KEY (user_id, course_id)
 );</code></pre>
 <p>For simplicity, we will decide that zero in the role means “student”
-and one in the <code>role</code> means instructor. Lets assume our JSON
+and one in the <code>role</code> means instructor. Let’s assume our JSON
 data is augmented with the role as follows:</p>
 <pre><code>[
   [ &quot;Charley&quot;, &quot;si110&quot;, 1],
@@ -1100,9 +1103,9 @@ incorporate role as follows:</p>
     cur.execute(&#39;&#39;&#39;INSERT OR REPLACE INTO Member
         (user_id, course_id, role) VALUES ( ?, ?, ? )&#39;&#39;&#39;,
         ( user_id, course_id, role ) )</code></pre>
-<p>In a real system, we would proably build a <code>Role</code> table
+<p>In a real system, we would probably build a <code>Role</code> table
 and make the <code>role</code> column in <code>Member</code> a foreign
-key into the Role table as follows:</p>
+key, <code>role_id</code>, into the Role table as follows:</p>
 <pre class="sql"><code>DROP TABLE Member;
 
 CREATE TABLE Member (
@@ -1124,7 +1127,7 @@ INSERT INTO Role (id, name) VALUES (1, &#39;Instructor&#39;);</code></pre>
 omit it in the <code>INSERT</code> statement. But we can also choose the
 <code>id</code> value as long as the value is not already in the
 <code>id</code> column and does not violate the implied
-<code>UNIQUE</code> constaint on primary keys.</p>
+<code>UNIQUE</code> constraint on primary keys.</p>
 <h2 id="summary">Summary</h2>
 <p>This chapter has covered a lot of ground to give you an overview of
 the basics of using a database in Python. It is more complicated to
@@ -1149,8 +1152,8 @@ fast as possible.</p>
 <h2 id="debugging">Debugging</h2>
 <p>One common pattern when you are developing a Python program to
 connect to an SQLite database will be to run a Python program and check
-the results using the Database Browser for SQLite. The browser allows
-you to quickly check to see if your program is working properly.</p>
+the results using the DB Browser for SQLite. The browser allows you to
+quickly check to see if your program is working properly.</p>
 <p>You must be careful because SQLite takes care to keep two programs
 from changing the same data at the same time. For example, if you open a
 database in the browser and make a change to the database and have not
@@ -1194,8 +1197,8 @@ tables.
 </dd>
 <dt>index</dt>
 <dd>
-Additional data that the database software maintains as rows and inserts
-into a table to make lookups very fast.
+Additional data that the database software maintains as rows are
+inserted into a table to make lookups very fast.
 </dd>
 <dt>logical key</dt>
 <dd>
@@ -1223,7 +1226,7 @@ typically called a “table”.
 <dt>tuple</dt>
 <dd>
 A single entry in a database table that is a set of attributes. More
-typically called “row”.
+typically called a “row”.
 </dd>
 </dl>
 <p></p>

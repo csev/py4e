@@ -8,7 +8,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>-</title>
+  <title>Tuples</title>
   <style>
     html {
       color: #1a1a1a;
@@ -194,24 +194,24 @@ code:</p>
 <p>To create a tuple with a single element, you have to include the
 final comma:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; t1 = (&#39;a&#39;,)
+<pre class="python"><code>&gt;&gt;&gt; t1 = (&#39;a&#39;,)
 &gt;&gt;&gt; type(t1)
-&lt;type &#39;tuple&#39;&gt;</code></pre>
+&lt;class &#39;tuple&#39;&gt;</code></pre>
 <p>Without the comma Python treats <code>('a')</code> as an expression
 with a string in parentheses that evaluates to a string:</p>
 <pre class="python"><code>&gt;&gt;&gt; t2 = (&#39;a&#39;)
 &gt;&gt;&gt; type(t2)
-&lt;type &#39;str&#39;&gt;</code></pre>
+&lt;class &#39;str&#39;&gt;</code></pre>
 <p>Another way to construct a tuple is the built-in function
 <code>tuple</code>. With no argument, it creates an empty tuple:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; t = tuple()
+<pre class="python"><code>&gt;&gt;&gt; t = tuple()
 &gt;&gt;&gt; print(t)
 ()</code></pre>
 <p>If the argument is a sequence (string, list, or tuple), the result of
 the call to <code>tuple</code> is a tuple with the elements of the
 sequence:</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; t = tuple(&#39;lupins&#39;)
+<pre class="python"><code>&gt;&gt;&gt; t = tuple(&#39;lupins&#39;)
 &gt;&gt;&gt; print(t)
 (&#39;l&#39;, &#39;u&#39;, &#39;p&#39;, &#39;i&#39;, &#39;n&#39;, &#39;s&#39;)</code></pre>
 <p>Because <code>tuple</code> is the name of a constructor, you should
@@ -219,9 +219,9 @@ avoid using it as a variable name.</p>
 <p>Most list operators also work on tuples. The bracket operator indexes
 an element:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; t = (&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;)
+<pre class="python"><code>&gt;&gt;&gt; t = (&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;)
 &gt;&gt;&gt; print(t[0])
-&#39;a&#39;</code></pre>
+a</code></pre>
 <p>And the slice operator selects a range of elements.</p>
 <p> </p>
 <pre class="python"><code>&gt;&gt;&gt; print(t[1:3])
@@ -230,10 +230,14 @@ an element:</p>
 error:</p>
 <p> </p>
 <pre class="python"><code>&gt;&gt;&gt; t[0] = &#39;A&#39;
-TypeError: object doesn&#39;t support item assignment</code></pre>
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    t[0] = &#39;A&#39;
+    ~^^^
+TypeError: &#39;tuple&#39; object does not support item assignment</code></pre>
 <p>You can’t modify the elements of a tuple, but you can replace one
 tuple with another:</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; t = (&#39;A&#39;,) + t[1:]
+<pre class="python"><code>&gt;&gt;&gt; t = (&#39;A&#39;,) + t[1:]
 &gt;&gt;&gt; print(t)
 (&#39;A&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;)</code></pre>
 <h2 id="comparing-tuples">Comparing tuples</h2>
@@ -243,11 +247,11 @@ starts by comparing the first element from each sequence. If they are
 equal, it goes on to the next element, and so on, until it finds
 elements that differ. Subsequent elements are not considered (even if
 they are really big).</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; (0, 1, 2) &lt; (0, 3, 4)
+<pre class="python"><code>&gt;&gt;&gt; (0, 1, 2) &lt; (0, 3, 4)
 True
 &gt;&gt;&gt; (0, 1, 2000000) &lt; (0, 3, 4)
 True</code></pre>
-<p>The <code>sort</code> function works the same way. It sorts primarily
+<p>The <code>sort</code> method works the same way. It sorts primarily
 by first element, but in the case of a tie, it sorts by second element,
 and so on.</p>
 <p>This feature lends itself to a pattern called <em>DSU</em> for</p>
@@ -259,7 +263,7 @@ preceding the elements from the sequence,
 </dd>
 <dt>Sort</dt>
 <dd>
-the list of tuples using the Python built-in <code>sort</code>, and
+the list of tuples using the list <code>sort</code> method, and
 </dd>
 <dt>Undecorate</dt>
 <dd>
@@ -309,7 +313,7 @@ variable at a time to the given sequence.</p>
 <p>In this example we have a two-element tuple and assign the first and
 second elements of the tuple to the variables <code>x</code> and
 <code>y</code> in a single statement.</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; m = ( &#39;have&#39;, &#39;fun&#39; )
+<pre class="python"><code>&gt;&gt;&gt; m = ( &#39;have&#39;, &#39;fun&#39; )
 &gt;&gt;&gt; x, y = m
 &gt;&gt;&gt; x
 &#39;have&#39;
@@ -319,7 +323,7 @@ second elements of the tuple to the variables <code>x</code> and
 <p>This is more general than tuple-to-tuple assignment. Both tuples and
 lists are sequences, so this syntax works with a two element list as
 well.</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; m = [ &#39;have&#39;, &#39;fun&#39; ]
+<pre class="python"><code>&gt;&gt;&gt; m = [ &#39;have&#39;, &#39;fun&#39; ]
 &gt;&gt;&gt; x, y = m
 &gt;&gt;&gt; x
 &#39;have&#39;
@@ -329,7 +333,7 @@ well.</p>
 <p>It is not magic, Python <em>roughly</em> translates the tuple
 assignment syntax to be the following:<a href="#fn2"
 class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
-<pre class="python trinket"><code>&gt;&gt;&gt; m = ( &#39;have&#39;, &#39;fun&#39; )
+<pre class="python"><code>&gt;&gt;&gt; m = ( &#39;have&#39;, &#39;fun&#39; )
 &gt;&gt;&gt; x = m[0]
 &gt;&gt;&gt; y = m[1]
 &gt;&gt;&gt; x
@@ -359,7 +363,11 @@ assignments.</p>
 right must be the same:</p>
 <p> </p>
 <pre class="python"><code>&gt;&gt;&gt; a, b = 1, 2, 3
-ValueError: too many values to unpack</code></pre>
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    a, b = 1, 2, 3
+    ^^^^
+ValueError: too many values to unpack (expected 2, got 3)</code></pre>
 <p>More generally, the right side can be any kind of sequence (string,
 list, or tuple). For example, to split an email address into a user name
 and a domain, you could write:</p>
@@ -375,14 +383,14 @@ monty
 python.org</code></pre>
 <h2 id="dictionaries-and-tuples">Dictionaries and tuples</h2>
 <p> </p>
-<p>Dictionaries have a method called <code>items</code> that returns a
-list of tuples, where each tuple is a key-value pair:</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; d = {&#39;b&#39;:1, &#39;a&#39;:10, &#39;c&#39;:22}
+<p>Dictionaries have a method called <code>items</code> that returns the
+key-value pairs of the dictionary, each one as a tuple:</p>
+<pre class="python"><code>&gt;&gt;&gt; d = {&#39;b&#39;:1, &#39;a&#39;:10, &#39;c&#39;:22}
 &gt;&gt;&gt; t = list(d.items())
 &gt;&gt;&gt; print(t)
 [(&#39;b&#39;, 1), (&#39;a&#39;, 10), (&#39;c&#39;, 22)]</code></pre>
-<p>As you should expect from a dictionary, the items are in
-non-alphabetical order.</p>
+<p>As you should expect from a dictionary, the items are in insertion
+order, which here is not alphabetical.</p>
 <p>However, since the list of tuples is a list, and tuples are
 comparable, we can now sort the list of tuples. Converting a dictionary
 to a list of tuples is a way for us to output the contents of a
@@ -394,8 +402,8 @@ dictionary sorted by key:</p>
 &gt;&gt;&gt; t.sort()
 &gt;&gt;&gt; t
 [(&#39;a&#39;, 10), (&#39;b&#39;, 1), (&#39;c&#39;, 22)]</code></pre>
-<p>The new list is sorted in ascending alphabetical order by the key
-value.</p>
+<p>The list of tuples is now sorted in ascending alphabetical order by
+the key.</p>
 <h2 id="multiple-assignment-with-dictionaries">Multiple assignment with
 dictionaries</h2>
 <p> </p>
@@ -406,26 +414,26 @@ dictionary in a single loop:</p>
 for key, val in d.items():
     print(val, key)</code></pre>
 <p>This loop has two <em>iteration variables</em> because
-<code>items</code> returns a list of tuples and <code>key, val</code> is
-a tuple assignment that successively iterates through each of the
+<code>items</code> gives a tuple for each pair and <code>key, val</code>
+is a tuple assignment that successively iterates through each of the
 key-value pairs in the dictionary.</p>
 <p>For each iteration through the loop, both <code>key</code> and
 <code>val</code> are advanced to the next key-value pair in the
-dictionary (still in hash order).</p>
+dictionary (still in insertion order).</p>
 <p>The output of this loop is:</p>
 <pre><code>10 a
 1 b
 22 c</code></pre>
-<p>Again, it is in hash key order (i.e., no particular order).</p>
+<p>Again, it is in the order in which the keys were inserted.</p>
 <p>If we combine these two techniques, we can print out the contents of
 a dictionary sorted by the <em>value</em> stored in each key-value
 pair.</p>
 <p>To do this, we first make a list of tuples where each tuple is
-<code>(value, key)</code>. The <code>items</code> method would give us a
-list of <code>(key, value)</code> tuples, but this time we want to sort
-by value, not key. Once we have constructed the list with the value-key
+<code>(value, key)</code>. The <code>items</code> method would give us
+<code>(key, value)</code> tuples, but this time we want to sort by
+value, not key. Once we have constructed the list with the value-key
 tuples, it is a simple matter to sort the list in reverse order and
-print out the new, sorted list.</p>
+print it out.</p>
 <pre class="python"><code>&gt;&gt;&gt; d = {&#39;a&#39;:10, &#39;b&#39;:1, &#39;c&#39;:22}
 &gt;&gt;&gt; l = list()
 &gt;&gt;&gt; for key, val in d.items() :
@@ -438,8 +446,8 @@ print out the new, sorted list.</p>
 [(22, &#39;c&#39;), (10, &#39;a&#39;), (1, &#39;b&#39;)]
 &gt;&gt;&gt;</code></pre>
 <p>By carefully constructing the list of tuples to have the value as the
-first element of each tuple, we can sort the list of tuples and get our
-dictionary contents sorted by value.</p>
+first element of each tuple, we can sort the list of tuples and print
+our dictionary contents sorted by value.</p>
 <h2 id="the-most-common-words">The most common words</h2>
 <p></p>
 <p>Coming back to our running example of the text from <em>Romeo and
@@ -465,19 +473,19 @@ for key, val in list(counts.items()):
 
 lst.sort(reverse=True)
 
-for key, val in lst[:10]:
-    print(key, val)
+for val, key in lst[:10]:
+    print(val, key)
 
 # Code: https://www.py4e.com/code3/count3.py</code></pre>
 <p>The first part of the program which reads the file and computes the
-dictionary that maps each word to the count of words in the document is
-unchanged. But instead of simply printing out <code>counts</code> and
+dictionary that maps each word to the count of that word in the document
+is unchanged. But instead of simply printing out <code>counts</code> and
 ending the program, we construct a list of <code>(val, key)</code>
 tuples and then sort the list in reverse order.</p>
 <p>Since the value is first, it will be used for the comparisons. If
 there is more than one tuple with the same value, it will look at the
 second element (the key), so tuples where the value is the same will be
-further sorted by the alphabetical order of the key.</p>
+further sorted by the reverse alphabetical order of the key.</p>
 <p>At the end we write a nice <code>for</code> loop which does a
 multiple assignment iteration and prints out the ten most common words
 by iterating through a slice of the list (<code>lst[:10]</code>).</p>
@@ -599,19 +607,11 @@ tuples, etc.
 Abbreviation of “decorate-sort-undecorate”, a pattern that involves
 building a list of tuples, sorting, and extracting part of the result.
 </dd>
-<dt>gather</dt>
-<dd>
-The operation of assembling a variable-length argument tuple.
-</dd>
 <dt>hashable</dt>
 <dd>
 A type that has a hash function. Immutable types like integers, floats,
 and strings are hashable; mutable types like lists and dictionaries are
 not.
-</dd>
-<dt>scatter</dt>
-<dd>
-The operation of treating a sequence as a list of arguments.
 </dd>
 <dt>shape (of a data structure)</dt>
 <dd>
@@ -635,7 +635,7 @@ assigned to the variables on the left.
 <h2 id="exercises">Exercises</h2>
 <p><strong>Exercise 1:</strong> Revise a previous program as follows:
 Read and parse the “From” lines and pull out the addresses from the
-line. Count the number of messages from each person using a
+lines. Count the number of messages from each person using a
 dictionary.</p>
 <p>After all the data has been read, print the person with the most
 commits by creating a list of (count, email) tuples from the dictionary.

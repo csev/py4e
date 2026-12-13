@@ -8,7 +8,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>-</title>
+  <title>Contributions</title>
   <style>
     html {
       color: #1a1a1a;
@@ -197,7 +197,7 @@ https://gr.py4e.com Translation: Konstantia Kiourtidou</p></li>
 </ul>
 <p>Anyone who is given permission to translate the book agrees to
 provide a free copy of the book online. Some of the translations are
-available in print and avalailable for purchase.</p>
+available in print and available for purchase.</p>
 <h2 id="contributor-list-for-python-for-everybody">Contributor List for
 Python for Everybody</h2>
 <p>The source for the book is maintained in <code>github</code> and you
@@ -213,7 +213,40 @@ Wójtowicz, Elliott Hauser, Stephen Catto, Sue Blumenberg, Tamara
 Brunnock, Mihaela Mack, Chris Kolosiwsky, Dustin Farley, Jens Leerssen,
 Naveen KT, Mirza Ibrahimovic, Naveen (<span class="citation"
 data-cites="togarnk">@togarnk</span>), Zhou Fangyi, Alistair Walsh,
-Erica Brody, Jih-Sheng Huang, Louis Luangkesorn, and Michael Fudge</p>
+Erica Brody, Jih-Sheng Huang, Louis Luangkesorn, Michael Fudge, Adam
+Beck, <span class="citation" data-cites="aimright">@aimright</span>,
+Antonio Estela, Arnab Dutta, Bill Corbett, BionicSticks, Bryan Barrows,
+Captain Vim, <span class="citation"
+data-cites="catwarner">@catwarner</span>, <span class="citation"
+data-cites="chall12">@chall12</span>, <span class="citation"
+data-cites="ChetanChekuri">@ChetanChekuri</span>, Chris Hanlon,
+Christian Isaman, Connor Clark, Dave Cuthbert, David Fulmer, Devon
+(<span class="citation" data-cites="DJGunn">@DJGunn</span>), Engramar
+Bollas, <span class="citation"
+data-cites="EternalFootman">@EternalFootman</span>, Fabian Eberts,
+Gabriel Araújo Medeiros, Gagan Shrestha, Hailey Wang, <span
+class="citation" data-cites="hamoon-n1">@hamoon-n1</span>, HungVoSked,
+<span class="citation" data-cites="jaspmf">@jaspmf</span>, Jiakuang He,
+Joe Sahlstrom, Jon Craton, Jonathan D Johnston, <span class="citation"
+data-cites="jtspinks">@jtspinks</span>, Kevin Darbyshire-Bryant, Kirill
+Setdekov, Krishnakumar Gopalakrishnan, Liu Yihua, <span class="citation"
+data-cites="lorepressiani">@lorepressiani</span>, Louis Aloia, Louisa
+(<span class="citation" data-cites="loetcodes">@loetcodes</span>), Lucy
+Tallents, Magda Stremeski, Marcos Forlenza, Matt Elder, Michael Pfundt,
+Michael Smith, MrCode, Nabarun (<span class="citation"
+data-cites="nabaruns">@nabaruns</span>), Nodøn, <span class="citation"
+data-cites="orbicularis">@orbicularis</span>, Oscar Silva, <span
+class="citation" data-cites="PolarBear85">@PolarBear85</span>, <span
+class="citation" data-cites="pravintargaryen">@pravintargaryen</span>,
+Prawal Pokharel, Robert Larsson, Ruida Zeng, Sam Friedman, <span
+class="citation" data-cites="sanjayrao77">@sanjayrao77</span>, Shane
+Dewar, <span class="citation" data-cites="sjbober">@sjbober</span>,
+<span class="citation" data-cites="skan12345">@skan12345</span>, Stephen
+(<span class="citation" data-cites="saildata">@saildata</span>), Susan
+Borda, TalosGL, <span class="citation"
+data-cites="tx3eh8IUD1">@tx3eh8IUD1</span>, Villu Orav, Vinícius de
+França Nóbrega, William Becher, Yernat Yestekov, and <span
+class="citation" data-cites="Yicky">@Yicky</span></p>
 <p>You can see contribution details at:</p>
 <p>https://github.com/csev/py4e/graphs/contributors</p>
 <h2 id="contributor-list-for-python-for-informatics">Contributor List
@@ -273,7 +306,7 @@ Scientist: Learning with Python</em>, also under the GNU Free
 Documentation License. As Green Tea Press, I published the book and
 started selling hard copies through Amazon.com and college book stores.
 Other books from Green Tea Press are available at <a
-href="greenteapress.com">greenteapress.com</a>.</p>
+href="https://greenteapress.com">greenteapress.com</a>.</p>
 <p>In 2003 I started teaching at Olin College and I got to teach Python
 for the first time. The contrast with Java was striking. Students
 struggled less, learned more, worked on more interesting projects, and
@@ -332,19 +365,19 @@ Mitchell, Kalin Harvey, Christopher P. Smith, David Hutchins, Gregor
 Lingl, Julie Peters, Florin Oprina, D. J. Webre, Ken, Ivo Wever, Curtis
 Yanko, Ben Logan, Jason Armstrong, Louis Cordier, Brian Cain, Rob Black,
 Jean-Philippe Rey at Ecole Centrale Paris, Jason Mader at George
-Washington University made a number Jan Gundtofte-Bruun, Abel David and
-Alexis Dinno, Charles Thayer, Roger Sperberg, Sam Bull, Andrew Cheung,
-C. Corey Capel, Alessandra, Wim Champagne, Douglas Wright, Jared
-Spindor, Lin Peiheng, Ray Hagtvedt, Torsten Hübsch, Inga Petuhhov, Arne
-Babenhauserheide, Mark E. Casida, Scott Tyler, Gordon Shephard, Andrew
-Turner, Adam Hobart, Daryl Hammond and Sarah Zimmerman, George Sass,
-Brian Bingham, Leah Engelbert-Fenton, Joe Funke, Chao-chao Chen, Jeff
-Paine, Lubos Pintes, Gregg Lind and Abigail Heithoff, Max Hailperin,
-Chotipat Pornavalai, Stanislaw Antol, Eric Pashman, Miguel Azevedo,
-Jianhua Liu, Nick King, Martin Zuther, Adam Zimmerman, Ratnakar Tiwari,
-Anurag Goel, Kelli Kratzer, Mark Griffiths, Roydan Ongie, Patryk
-Wolowiec, Mark Chonofsky, Russell Coleman, Wei Huang, Karen Barber, Nam
-Nguyen, Stéphane Morin, Fernando Tardio, and Paul Stoop.</p>
+Washington University, Jan Gundtofte-Bruun, Abel David and Alexis Dinno,
+Charles Thayer, Roger Sperberg, Sam Bull, Andrew Cheung, C. Corey Capel,
+Alessandra, Wim Champagne, Douglas Wright, Jared Spindor, Lin Peiheng,
+Ray Hagtvedt, Torsten Hübsch, Inga Petuhhov, Arne Babenhauserheide, Mark
+E. Casida, Scott Tyler, Gordon Shephard, Andrew Turner, Adam Hobart,
+Daryl Hammond and Sarah Zimmerman, George Sass, Brian Bingham, Leah
+Engelbert-Fenton, Joe Funke, Chao-chao Chen, Jeff Paine, Lubos Pintes,
+Gregg Lind and Abigail Heithoff, Max Hailperin, Chotipat Pornavalai,
+Stanislaw Antol, Eric Pashman, Miguel Azevedo, Jianhua Liu, Nick King,
+Martin Zuther, Adam Zimmerman, Ratnakar Tiwari, Anurag Goel, Kelli
+Kratzer, Mark Griffiths, Roydan Ongie, Patryk Wolowiec, Mark Chonofsky,
+Russell Coleman, Wei Huang, Karen Barber, Nam Nguyen, Stéphane Morin,
+Fernando Tardio, and Paul Stoop.</p>
 </body>
 </html>
 <?php if ( file_exists("../bookfoot.php") ) {

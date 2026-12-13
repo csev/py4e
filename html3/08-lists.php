@@ -8,7 +8,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>-</title>
+  <title>Lists</title>
   <style>
     html {
       color: #1a1a1a;
@@ -195,7 +195,7 @@ another list:</p>
 create one with empty brackets, <code>[]</code>.</p>
 <p> </p>
 <p>As you might expect, you can assign list values to variables:</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; cheeses = [&#39;Cheddar&#39;, &#39;Edam&#39;, &#39;Gouda&#39;]
+<pre class="python"><code>&gt;&gt;&gt; cheeses = [&#39;Cheddar&#39;, &#39;Edam&#39;, &#39;Gouda&#39;]
 &gt;&gt;&gt; numbers = [17, 123]
 &gt;&gt;&gt; empty = []
 &gt;&gt;&gt; print(cheeses, numbers, empty)
@@ -214,7 +214,7 @@ items in a list or reassign an item in a list. When the bracket operator
 appears on the left side of an assignment, it identifies the element of
 the list that will be assigned.</p>
 <p></p>
-<pre class="python trinket"><code>&gt;&gt;&gt; numbers = [17, 123]
+<pre class="python"><code>&gt;&gt;&gt; numbers = [17, 123]
 &gt;&gt;&gt; numbers[1] = 5
 &gt;&gt;&gt; print(numbers)
 [17, 5]</code></pre>
@@ -238,7 +238,7 @@ the list.</li>
 </ul>
 <p> </p>
 <p>The <code>in</code> operator also works on lists.</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; cheeses = [&#39;Cheddar&#39;, &#39;Edam&#39;, &#39;Gouda&#39;]
+<pre class="python"><code>&gt;&gt;&gt; cheeses = [&#39;Cheddar&#39;, &#39;Edam&#39;, &#39;Gouda&#39;]
 &gt;&gt;&gt; &#39;Edam&#39; in cheeses
 True
 &gt;&gt;&gt; &#39;Brie&#39; in cheeses
@@ -258,7 +258,7 @@ common way to do that is to combine the functions <code>range</code> and
     numbers[i] = numbers[i] * 2</code></pre>
 <p>This loop traverses the list and updates each element.
 <code>len</code> returns the number of elements in the list.
-<code>range</code> returns a list of indices from 0 to <span
+<code>range</code> returns a sequence of indices from 0 to <span
 class="math inline"><em>n</em> − 1</span>, where <span
 class="math inline"><em>n</em></span> is the length of the list. Each
 time through the loop, <code>i</code> gets the index of the next
@@ -277,7 +277,7 @@ counts as a single element. The length of this list is four:</p>
 <p></p>
 <p>The <code>+</code> operator concatenates lists:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; a = [1, 2, 3]
+<pre class="python"><code>&gt;&gt;&gt; a = [1, 2, 3]
 &gt;&gt;&gt; b = [4, 5, 6]
 &gt;&gt;&gt; c = a + b
 &gt;&gt;&gt; print(c)
@@ -285,16 +285,16 @@ counts as a single element. The length of this list is four:</p>
 <p>Similarly, the <code>*</code> operator repeats a list a given number
 of times:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; [0] * 4
+<pre class="python"><code>&gt;&gt;&gt; [0] * 4
 [0, 0, 0, 0]
 &gt;&gt;&gt; [1, 2, 3] * 3
 [1, 2, 3, 1, 2, 3, 1, 2, 3]</code></pre>
-<p>The first example repeats four times. The second example repeats the
-list three times.</p>
+<p>The first example repeats <code>[0]</code> four times. The second
+example repeats the list <code>[1, 2, 3]</code> three times.</p>
 <h2 id="list-slices">List slices</h2>
 <p> </p>
 <p>The slice operator also works on lists:</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; t = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;, &#39;f&#39;]
+<pre class="python"><code>&gt;&gt;&gt; t = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;, &#39;f&#39;]
 &gt;&gt;&gt; t[1:3]
 [&#39;b&#39;, &#39;c&#39;]
 &gt;&gt;&gt; t[:4]
@@ -313,7 +313,7 @@ performing operations that fold, spindle, or mutilate lists.</p>
 <p>A slice operator on the left side of an assignment can update
 multiple elements:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; t = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;, &#39;f&#39;]
+<pre class="python"><code>&gt;&gt;&gt; t = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;, &#39;f&#39;]
 &gt;&gt;&gt; t[1:3] = [&#39;x&#39;, &#39;y&#39;]
 &gt;&gt;&gt; print(t)
 [&#39;a&#39;, &#39;x&#39;, &#39;y&#39;, &#39;d&#39;, &#39;e&#39;, &#39;f&#39;]</code></pre>
@@ -322,14 +322,14 @@ multiple elements:</p>
 <p>Python provides methods that operate on lists. For example,
 <code>append</code> adds a new element to the end of a list:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; t = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]
+<pre class="python"><code>&gt;&gt;&gt; t = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]
 &gt;&gt;&gt; t.append(&#39;d&#39;)
 &gt;&gt;&gt; print(t)
 [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;]</code></pre>
 <p><code>extend</code> takes a list as an argument and appends all of
 the elements:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; t1 = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]
+<pre class="python"><code>&gt;&gt;&gt; t1 = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]
 &gt;&gt;&gt; t2 = [&#39;d&#39;, &#39;e&#39;]
 &gt;&gt;&gt; t1.extend(t2)
 &gt;&gt;&gt; print(t1)
@@ -338,7 +338,7 @@ the elements:</p>
 <p><code>sort</code> arranges the elements of the list from low to
 high:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; t = [&#39;d&#39;, &#39;c&#39;, &#39;e&#39;, &#39;b&#39;, &#39;a&#39;]
+<pre class="python"><code>&gt;&gt;&gt; t = [&#39;d&#39;, &#39;c&#39;, &#39;e&#39;, &#39;b&#39;, &#39;a&#39;]
 &gt;&gt;&gt; t.sort()
 &gt;&gt;&gt; print(t)
 [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;]</code></pre>
@@ -351,7 +351,7 @@ you will be disappointed with the result.</p>
 <p>There are several ways to delete elements from a list. If you know
 the index of the element you want, you can use <code>pop</code>:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; t = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]
+<pre class="python"><code>&gt;&gt;&gt; t = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]
 &gt;&gt;&gt; x = t.pop(1)
 &gt;&gt;&gt; print(t)
 [&#39;a&#39;, &#39;c&#39;]
@@ -363,14 +363,14 @@ element.</p>
 <p>If you don’t need the removed value, you can use the <code>del</code>
 statement:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; t = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]
+<pre class="python"><code>&gt;&gt;&gt; t = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]
 &gt;&gt;&gt; del t[1]
 &gt;&gt;&gt; print(t)
 [&#39;a&#39;, &#39;c&#39;]</code></pre>
 <p>If you know the element you want to remove (but not the index), you
 can use <code>remove</code>:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; t = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]
+<pre class="python"><code>&gt;&gt;&gt; t = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]
 &gt;&gt;&gt; t.remove(&#39;b&#39;)
 &gt;&gt;&gt; print(t)
 [&#39;a&#39;, &#39;c&#39;]</code></pre>
@@ -378,7 +378,7 @@ can use <code>remove</code>:</p>
 <p> </p>
 <p>To remove more than one element, you can use <code>del</code> with a
 slice index:</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; t = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;, &#39;f&#39;]
+<pre class="python"><code>&gt;&gt;&gt; t = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;, &#39;f&#39;]
 &gt;&gt;&gt; del t[1:5]
 &gt;&gt;&gt; print(t)
 [&#39;a&#39;, &#39;f&#39;]</code></pre>
@@ -388,7 +388,7 @@ including, the second index.</p>
 <p>There are a number of built-in functions that can be used on lists
 that allow you to quickly look through a list without writing your own
 loops:</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; nums = [3, 41, 12, 9, 74, 15]
+<pre class="python"><code>&gt;&gt;&gt; nums = [3, 41, 12, 9, 74, 15]
 &gt;&gt;&gt; print(len(nums))
 6
 &gt;&gt;&gt; print(max(nums))
@@ -398,7 +398,7 @@ loops:</p>
 &gt;&gt;&gt; print(sum(nums))
 154
 &gt;&gt;&gt; print(sum(nums)/len(nums))
-25</code></pre>
+25.666666666666668</code></pre>
 <p>The <code>sum()</code> function only works when the list elements are
 numbers. The other functions (<code>max()</code>, <code>len()</code>,
 etc.) work with lists of strings and other types that can be
@@ -446,7 +446,7 @@ values, but a list of characters is not the same as a string. To convert
 from a string to a list of characters, you can use
 <code>list</code>:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; s = &#39;spam&#39;
+<pre class="python"><code>&gt;&gt;&gt; s = &#39;spam&#39;
 &gt;&gt;&gt; t = list(s)
 &gt;&gt;&gt; print(t)
 [&#39;s&#39;, &#39;p&#39;, &#39;a&#39;, &#39;m&#39;]</code></pre>
@@ -458,7 +458,7 @@ because it looks too much like the number “1”. So that’s why I use
 letters. If you want to break a string into words, you can use the
 <code>split</code> method:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; s = &#39;pining for the fjords&#39;
+<pre class="python"><code>&gt;&gt;&gt; s = &#39;pining for the fjords&#39;
 &gt;&gt;&gt; t = s.split()
 &gt;&gt;&gt; print(t)
 [&#39;pining&#39;, &#39;for&#39;, &#39;the&#39;, &#39;fjords&#39;]
@@ -471,7 +471,7 @@ particular word in the list.</p>
 <em>delimiter</em> that specifies which characters to use as word
 boundaries. The following example uses a hyphen as a delimiter:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; s = &#39;spam-spam-spam&#39;
+<pre class="python"><code>&gt;&gt;&gt; s = &#39;spam-spam-spam&#39;
 &gt;&gt;&gt; delimiter = &#39;-&#39;
 &gt;&gt;&gt; s.split(delimiter)
 [&#39;spam&#39;, &#39;spam&#39;, &#39;spam&#39;]</code></pre>
@@ -480,7 +480,7 @@ list of strings and concatenates the elements. <code>join</code> is a
 string method, so you have to invoke it on the delimiter and pass the
 list as a parameter:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; t = [&#39;pining&#39;, &#39;for&#39;, &#39;the&#39;, &#39;fjords&#39;]
+<pre class="python"><code>&gt;&gt;&gt; t = [&#39;pining&#39;, &#39;for&#39;, &#39;the&#39;, &#39;fjords&#39;]
 &gt;&gt;&gt; delimiter = &#39; &#39;
 &gt;&gt;&gt; delimiter.join(t)
 &#39;pining for the fjords&#39;</code></pre>
@@ -537,14 +537,14 @@ same object.</p>
 <p> </p>
 <p>To check whether two variables refer to the same object, you can use
 the <code>is</code> operator.</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; a = &#39;banana&#39;
+<pre class="python"><code>&gt;&gt;&gt; a = &#39;banana&#39;
 &gt;&gt;&gt; b = &#39;banana&#39;
 &gt;&gt;&gt; a is b
 True</code></pre>
 <p>In this example, Python only created one string object, and both
 <code>a</code> and <code>b</code> refer to it.</p>
 <p>But when you create two lists, you get two objects:</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; a = [1, 2, 3]
+<pre class="python"><code>&gt;&gt;&gt; a = [1, 2, 3]
 &gt;&gt;&gt; b = [1, 2, 3]
 &gt;&gt;&gt; a is b
 False</code></pre>
@@ -564,7 +564,7 @@ elements, we would say it has the same value.</p>
 <p> </p>
 <p>If <code>a</code> refers to an object and you assign
 <code>b = a</code>, then both variables refer to the same object:</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; a = [1, 2, 3]
+<pre class="python"><code>&gt;&gt;&gt; a = [1, 2, 3]
 &gt;&gt;&gt; b = a
 &gt;&gt;&gt; b is a
 True</code></pre>
@@ -599,7 +599,7 @@ from a list:</p>
 <pre class="python"><code>def delete_head(t):
     del t[0]</code></pre>
 <p>Here’s how it is used:</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; letters = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]
+<pre class="python"><code>&gt;&gt;&gt; letters = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]
 &gt;&gt;&gt; delete_head(letters)
 &gt;&gt;&gt; print(letters)
 [&#39;b&#39;, &#39;c&#39;]</code></pre>
@@ -610,7 +610,7 @@ and operations that create new lists. For example, the
 <code>append</code> method modifies a list, but the <code>+</code>
 operator creates a new list:</p>
 <p> </p>
-<pre class="python trinket"><code>&gt;&gt;&gt; t1 = [1, 2]
+<pre class="python"><code>&gt;&gt;&gt; t1 = [1, 2]
 &gt;&gt;&gt; t2 = t1.append(3)
 &gt;&gt;&gt; print(t1)
 [1, 2, 3]
@@ -619,7 +619,7 @@ None
 
 &gt;&gt;&gt; t3 = t1 + [3]
 &gt;&gt;&gt; print(t3)
-[1, 2, 3]
+[1, 2, 3, 3]
 &gt;&gt;&gt; t1 is t3
 False</code></pre>
 <p>This difference is important when you write functions that are
@@ -638,7 +638,7 @@ of a list:</p>
     return t[1:]</code></pre>
 <p>This function leaves the original list unmodified. Here’s how it is
 used:</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; letters = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]
+<pre class="python"><code>&gt;&gt;&gt; letters = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]
 &gt;&gt;&gt; rest = tail(letters)
 &gt;&gt;&gt; print(rest)
 [&#39;b&#39;, &#39;c&#39;]</code></pre>
@@ -721,18 +721,22 @@ for line in fhand:
     if words[0] != &#39;From&#39; : continue
     print(words[2])</code></pre>
 <p>This looks much simpler and we don’t even need to do the
-<code>rstrip</code> to remove the newline at the end of the file. But is
+<code>rstrip</code> to remove the newline at the end of the line. But is
 it better?</p>
 <pre><code>python search8.py
 Sat
 Traceback (most recent call last):
-  File &quot;search8.py&quot;, line 5, in &lt;module&gt;
+  File &quot;search8.py&quot;, line 4, in &lt;module&gt;
     if words[0] != &#39;From&#39; : continue
+       ~~~~~^^^
 IndexError: list index out of range</code></pre>
 <p>It kind of works and we see the day from the first line (Sat), but
 then the program fails with a traceback error. What went wrong? What
 messed-up data caused our elegant, clever, and very Pythonic program to
 fail?</p>
+<p>(If you run the <code>search8.py</code> and <code>search9.py</code>
+files that come with the book, you will not see this error, because they
+already include the check that we add below.)</p>
 <p>You could stare at it for a long time and puzzle through it or ask
 someone for help, but the quicker and smarter approach is to add a
 <code>print</code> statement. The best place to add the print statement
@@ -740,7 +744,7 @@ is right before the line where the program failed and print out the data
 that seems to be causing the failure.</p>
 <p>Now this approach may generate a lot of lines of output, but at least
 you will immediately have some clue as to the problem at hand. So we add
-a print of the variable <code>words</code> right before line five. We
+a print of the variable <code>words</code> right before line four. We
 even add a prefix “Debug:” to the line so we can keep our regular output
 separate from our debug output.</p>
 <pre class="python"><code>for line in fhand:
@@ -755,8 +759,9 @@ happened just before the traceback.</p>
 Debug: [&#39;X-DSPAM-Probability:&#39;, &#39;0.0000&#39;]
 Debug: []
 Traceback (most recent call last):
-  File &quot;search9.py&quot;, line 6, in &lt;module&gt;
+  File &quot;search9.py&quot;, line 5, in &lt;module&gt;
     if words[0] != &#39;From&#39; : continue
+       ~~~~~^^^
 IndexError: list index out of range</code></pre>
 <p>Each debug line is printing the list of words which we get when we
 <code>split</code> the line into words. When the program fails, the list
@@ -771,14 +776,13 @@ Details: http://source.sakaiproject.org/viewsvn/?view=rev&amp;rev=39772</code></
 <p>The error occurs when our program encounters a blank line! Of course
 there are “zero words” on a blank line. Why didn’t we think of that when
 we were writing the code? When the code looks for the first word
-(<code>word[0]</code>) to check to see if it matches “From”, we get an
+(<code>words[0]</code>) to check to see if it matches “From”, we get an
 “index out of range” error.</p>
 <p>This of course is the perfect place to add some <em>guardian</em>
 code to avoid checking the first word if the first word is not there.
 There are many ways to protect this code; we will choose to check the
 number of words we have before we look at the first word:</p>
 <pre class="python"><code>fhand = open(&#39;mbox-short.txt&#39;)
-count = 0
 for line in fhand:
     words = line.split()
     # print(&#39;Debug:&#39;, words)
@@ -871,7 +875,7 @@ href="http://www.py4e.com/code3/romeo.txt">www.py4e.com/code3/romeo.txt</a>.
 Create a list of unique words, which will contain the final result.
 Write a program to open the file <code>romeo.txt</code> and read it line
 by line. For each line, split the line into a list of words using the
-<code>split</code> function. For each word, check to see if the word is
+<code>split</code> method. For each word, check to see if the word is
 already in the list of unique words. If the word is not in the list of
 unique words, add it to the list. When the program completes, sort and
 print the list of unique words in alphabetical order.</p>
@@ -887,13 +891,13 @@ collection of emails. This was used by early email servers and desktop
 apps. Without getting into too many details, MBOX is a text file, which
 stores emails consecutively. Emails are separated by a special line
 which starts with <code>From</code> (notice the space). Importantly,
-lines starting with <code>From:</code> (notice the colon) describes the
-email itself and does not act as a separator. Imagine you wrote a
-minimalist email app, that lists the email of the senders in the user’s
-Inbox and counts the number of emails.</p>
-<p>Write a program to read through the mail box data and when you find
+lines starting with <code>From:</code> (notice the colon) describe the
+email itself and do not act as a separator. Imagine you wrote a
+minimalist email app, that lists the email addresses of the senders in
+the user’s Inbox and counts the number of emails.</p>
+<p>Write a program to read through the mail box data and when you find a
 line that starts with “From”, you will split the line into words using
-the <code>split</code> function. We are interested in who sent the
+the <code>split</code> method. We are interested in who sent the
 message, which is the second word on the From line.</p>
 <pre><code>From stephen.marquard@uct.ac.za Sat Jan 5 09:14:16 2008</code></pre>
 <p>You will parse the From line and print out the second word for each

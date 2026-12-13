@@ -8,7 +8,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>-</title>
+  <title>Conditional execution</title>
   <style>
     html {
       color: #1a1a1a;
@@ -180,7 +180,7 @@
 false. The following examples use the operator <code>==</code>, which
 compares two operands and produces <code>True</code> if they are equal
 and <code>False</code> otherwise:</p>
-<pre class="python trinket"><code>&gt;&gt;&gt; 5 == 5
+<pre class="python"><code>&gt;&gt;&gt; 5 == 5
 True
 &gt;&gt;&gt; 5 == 6
 False</code></pre>
@@ -294,7 +294,7 @@ end of a block, otherwise Python will return an error:</p>
 ... print(&#39;Done&#39;)
   File &quot;&lt;stdin&gt;&quot;, line 3
     print(&#39;Done&#39;)
-        ^
+    ^^^^^
 SyntaxError: invalid syntax</code></pre>
 <p>A blank line at the end of a block of statements is not necessary
 when writing and executing a script, but it may improve readability of
@@ -416,7 +416,7 @@ does not execute the following statement.</p>
 <p>Here is a sample program to convert a Fahrenheit temperature to a
 Celsius temperature:</p>
 <p> </p>
-<pre class="python"><code>inp = input(&#39;Enter Fahrenheit Temperature: &#39;)
+<pre class="python"><code>inp = input(&#39;Enter Fahrenheit Temperature:&#39;)
 fahr = float(inp)
 cel = (fahr - 32.0) * 5.0 / 9.0
 print(cel)
@@ -502,6 +502,8 @@ False
 &gt;&gt;&gt; x &gt;= 2 and (x/y) &gt; 2
 Traceback (most recent call last):
   File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    x &gt;= 2 and (x/y) &gt; 2
+                ~^~
 ZeroDivisionError: division by zero
 &gt;&gt;&gt;</code></pre>
 <p>The third calculation failed because Python was evaluating
@@ -526,6 +528,8 @@ False
 &gt;&gt;&gt; x &gt;= 2 and (x/y) &gt; 2 and y != 0
 Traceback (most recent call last):
   File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    x &gt;= 2 and (x/y) &gt; 2 and y != 0
+                ~^~
 ZeroDivisionError: division by zero
 &gt;&gt;&gt;</code></pre>
 <p>In the first logical expression, <code>x &gt;= 2</code> is
@@ -537,7 +541,7 @@ never reach <code>(x/y)</code>.</p>
 <em>after</em> the <code>(x/y)</code> calculation so the expression
 fails with an error.</p>
 <p>In the second expression, we say that <code>y != 0</code> acts as a
-<em>guard</em> to insure that we only execute <code>(x/y)</code> if
+<em>guard</em> to ensure that we only execute <code>(x/y)</code> if
 <code>y</code> is non-zero.</p>
 <h2 id="debugging">Debugging</h2>
 <p> </p>
@@ -556,11 +560,9 @@ and we are used to ignoring them.</p>
 &gt;&gt;&gt;  y = 6
   File &quot;&lt;stdin&gt;&quot;, line 1
     y = 6
-    ^
 IndentationError: unexpected indent</code></pre>
 <p>In this example, the problem is that the second line is indented by
-one space. But the error message points to <code>y</code>, which is
-misleading. In general, error messages indicate where the problem was
+one space. In general, error messages indicate where the problem was
 discovered, but the actual error might be earlier in the code, sometimes
 on a previous line.</p>
 <p>In general, error messages tell you where the problem was discovered,
