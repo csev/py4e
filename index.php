@@ -13,7 +13,49 @@ require_once "top.php";
 
 require_once "nav.php";
 ?>
+<style>
+.py4e-evolving {
+    margin: 0 0 1.35rem;
+    padding: 0.85rem 1.15rem 1rem;
+    background: color-mix(in srgb, var(--primary, #0D47A1) 9%, var(--background-color, #fff));
+    border: 1px solid color-mix(in srgb, var(--primary, #0D47A1) 28%, var(--background-color, #fff));
+    border-left: 4px solid var(--primary, #0D47A1);
+    border-radius: 4px;
+}
+.py4e-evolving p {
+    margin: 0.4rem 0 0;
+    line-height: 1.5;
+}
+.py4e-evolving-kicker {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--primary, #0D47A1);
+}
+.py4e-evolving-link {
+    margin-top: 0.65rem;
+}
+.py4e-evolving-link a {
+    font-weight: 700;
+}
+</style>
 <main id="container">
+<aside class="py4e-evolving" aria-labelledby="py4e-evolving-title">
+<p class="py4e-evolving-kicker" id="py4e-evolving-title">Starting January 15, 2027</p>
+<p>
+The content on this site will be evolving. I am re-recording the lectures and
+replacing them with versions brought up to date with Python, and adding
+supplementary materials about AI on
+<a href="https://python.dr-chuck.com/" target="_blank" rel="noopener noreferrer">PY4E-AI</a>.
+</p>
+<p>
+The course is not going to become an AI Python course.
+It is Python first and AI second.
+</p>
+<p class="py4e-evolving-link"><a href="with-ai.php">Python for Everybody with AI</a></p>
+</aside>
 <div style="margin-left: 10px; float:right">
 <iframe width="400" height="225" src="https://www.youtube.com/embed/UjeNA_JtXME?list=PLlRFEj9H3Oj7Bp8-DfGpfAfDBiblRfl5p&rel=0" frameborder="0" allowfullscreen title="Python for Everybody course introduction video"></iframe>
 </div>
