@@ -118,6 +118,19 @@ The shell can do the same thing. <code>download hello.py</code> saves that
 file to your computer. <code>upload</code> opens the file picker.
 </p>
 
+<h2>Installing this software locally</h2>
+<p>
+If you need to handle larger files than PythonShell can handle in the browser,
+you can install PythonShell on your computer. You can download this application
+onto your computer using one of the following links:
+</p>
+<ul>
+<li><a href="https://apps.microsoft.com/detail/9msr2dk58fw9" target="_blank" rel="noopener noreferrer">Windows App Store</a></li>
+<!--
+<li><a href="" target="_blank" rel="noopener noreferrer">Mac App Store</a></li>
+-->
+</ul>
+
 <h2>PythonShell and the autograder</h2>
 <p>
 You can copy and paste code back and forth between PythonShell and the
