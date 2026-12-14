@@ -122,15 +122,15 @@ file to your computer. <code>upload</code> opens the file picker.
 <p>
 You can copy and paste code back and forth between PythonShell and the
 autograder. Write and try the program in PythonShell. When it works, select
-the code, copy it, and paste it into the autograder to turn it in. If the
-autograder shows a problem, copy that code back into PythonShell, fix it,
-and paste the new version into the autograder.
+the code, copy it, and paste it into the autograder to turn it in. When you
+change the code in the autograder, copy it from the autograder back into
+PythonShell and continue to edit there, or edit in the autograder. A program
+in PythonShell is not turned in until you run it in the autograder and a
+grade is awarded.
 </p>
 <p>
 Use PythonShell to try ideas and to keep working copies, including more than
-one version of a file. Use the autograder when a lesson asks you to submit
-an exercise. A program in PythonShell is not turned in until you paste it
-into the autograder.
+one version of a file.
 </p>
 <p class="pythonshell-launch">
 <a class="btn btn-primary" href="https://shell.py4e.com/" target="_blank" rel="noopener noreferrer">Launch PythonShell</a>
