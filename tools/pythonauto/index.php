@@ -75,6 +75,8 @@ $EX = false;
 $XCODE = false;
 $EXERCISE_KEY = false;
 $PARSONS_SEED = false;
+$STDIN = false;
+$STDIN_PX = 76;
 
 // Check which exercise we are supposed to do - settings, then custom, then 
 // inherit, then GET
@@ -109,6 +111,16 @@ if ( $ex !== false && $ex != "code" ) {
         $DESIRED2 = isset($EX["desired2"]) ? $EX["desired2"] : '';
         $DESIRED = rtrim($DESIRED);
         $DESIRED2 = rtrim($DESIRED2);
+        if ( isset($EX["stdin"]) ) {
+            $STDIN = $EX["stdin"];
+            $stdin_lines = substr_count($STDIN, "\n") + 1;
+            if ( trim($STDIN) === '' ) $stdin_lines = 1;
+            // Label, textarea padding, and about one row per line.
+            // Stay small next to the output panes.
+            $STDIN_PX = 34 + (18 * $stdin_lines);
+            if ( $STDIN_PX < 80 ) $STDIN_PX = 80;
+            if ( $STDIN_PX > 170 ) $STDIN_PX = 170;
+        }
         if ( isset($EX["code"]) ) $CODE = $EX["code"];
         if ( isset($EX["checks"]) ) $CHECKS = json_encode($EX["checks"]);
         if ( isset($EX["xcode"]) ) $XCODE = $EX["xcode"];
@@ -268,6 +280,41 @@ body { font-family: sans-serif; }
 textarea.ace-backed {
     display: none !important;
 }
+<?php if ( $STDIN !== false ) { ?>
+#stdin-pane {
+    height: <?php echo((int)$STDIN_PX); ?>px;
+    background: #f4f8fc;
+    overflow: hidden;
+}
+#stdin-wrap {
+    position: relative;
+    height: 100%;
+}
+#stdin-label {
+    display: block;
+    line-height: 18px;
+    height: 18px;
+    margin: 0;
+}
+#stdin {
+    position: absolute;
+    top: 20px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 4px 6px;
+    box-sizing: border-box;
+    font-family: Courier, monospace;
+    font-size: 14px;
+    line-height: 18px;
+    resize: none;
+    color: #000;
+    background: #fff;
+    border: 1px solid #ccc;
+}
+<?php } ?>
 #code {
     color: #000;
     background-color: #fff;
@@ -342,6 +389,11 @@ function load_files() {
         echo("   window.PARSONS_EXERCISE = ".json_encode($EXERCISE_KEY).";\n");
         echo("   window.PARSONS_SEED = ".$PARSONS_SEED.";\n");
     }
+    if ( $STDIN === false ) {
+        echo("   window.STDIN_INITIAL = null;\n");
+    } else {
+        echo("   window.STDIN_INITIAL = ".json_encode($STDIN).";\n");
+    }
 ?>
 </script>
 <script type="text/javascript" src="static/parsons-blocks.js"></script>
@@ -353,6 +405,7 @@ function load_files() {
     window.ACE_EDITOR = false;
     window.SPLIT_1 = false;
     window.SPLIT_2 = false;
+    window.SPLIT_STDIN = false;
     window.MOBILE = false;
     window.INFO_FOCUS_RETURN = null;
 
@@ -558,6 +611,69 @@ function outf(text) {
         output.innerHTML = newoutput;
     }
 
+    // Lines the next input() calls will read. null means there is no Input
+    // area, so the playground still uses a prompt.
+    window.STDIN_LINES = null;
+    window.STDIN_POS = 0;
+    window.STDIN_EXTRA = 0;
+    window.STDIN_RESTORE_POP = null;
+
+    function restoreStdinPop() {
+        if ( !window.STDIN_RESTORE_POP ) return;
+        var restore = window.STDIN_RESTORE_POP;
+        window.STDIN_RESTORE_POP = null;
+        restore();
+    }
+
+    function loadStdinLines() {
+        restoreStdinPop();
+        window.STDIN_POS = 0;
+        window.STDIN_EXTRA = 0;
+        var el = document.getElementById("stdin");
+        if ( !el ) {
+            window.STDIN_LINES = null;
+            return;
+        }
+        var text = String(el.value || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+        if ( text.charAt(text.length - 1) === "\n" ) text = text.slice(0, -1);
+        window.STDIN_LINES = text.length ? text.split("\n") : [];
+    }
+
+    // input() used to block on window.prompt, so a loop could not spin.
+    // After the supplied lines are used up, a few extra reads return "".
+    // More than that stops the run. Python except can catch a throw from
+    // input(), and Skulpt enters that handler with Array.pop, so the stop
+    // throws again from pop. That throw leaves Skulpt's catch and is not
+    // an alert.
+    function stopAtEndOfInput() {
+        if ( !window.STDIN_RESTORE_POP ) {
+            var origPop = Array.prototype.pop;
+            Array.prototype.pop = function () {
+                Array.prototype.pop = origPop;
+                window.STDIN_RESTORE_POP = null;
+                origPop.apply(this, arguments);
+                throw new Sk.builtin.SystemExit("end of input");
+            };
+            window.STDIN_RESTORE_POP = function () {
+                if ( Array.prototype.pop !== origPop ) Array.prototype.pop = origPop;
+            };
+            setTimeout(restoreStdinPop, 0);
+        }
+        throw new Sk.builtin.SystemExit("end of input");
+    }
+
+    function readInputLine(prompt) {
+        if ( window.STDIN_LINES === null ) {
+            return window.prompt(prompt);
+        }
+        if ( window.STDIN_POS < window.STDIN_LINES.length ) {
+            return window.STDIN_LINES[window.STDIN_POS++];
+        }
+        window.STDIN_EXTRA += 1;
+        if ( window.STDIN_EXTRA > 8 ) stopAtEndOfInput();
+        return "";
+    }
+
     var sendCodeFail = false;
     function runit()
     {
@@ -606,11 +722,11 @@ function outf(text) {
          */
         // Skulpt-2009-09-15
         // https://github.com/skulpt/skulpt/issues/639
+        loadStdinLines();
         Sk.configure({output:outf, read: builtinRead, __future__: Sk.python3,
             inputfunTakesPrompt: true,
             inputfun: function (prompt) {
-                console.log('inputfun', prompt);
-                return window.prompt(prompt);
+                return readInputLine(prompt);
             }
         });
         // Sk.execLimit = 10000; // Ten Seconds
@@ -618,6 +734,7 @@ function outf(text) {
         try {
             var module = Sk.importMainWithBody("<stdin>", false, prog);
         } catch (e) {
+            restoreStdinPop();
             $("#spinner").hide();
             setOutputBusy(false);
             var f = e + ''; // Convert to a string.
@@ -634,9 +751,17 @@ function outf(text) {
     }
 
     function resetcode() {
-        if ( ! confirm("Are you sure you want to reset the code area to the original sample code?") ) return;
+        var resetMsg = "Are you sure you want to reset the code area to the original sample code?";
+        if ( document.getElementById("stdin") ) {
+            resetMsg = "Are you sure you want to reset the code and input areas to the original sample?";
+        }
+        if ( ! confirm(resetMsg) ) return;
         if ( window.ACE_EDITOR !== false ) ace_destroy();
         document.getElementById("code").value = document.getElementById("resetcode").value;
+        var stdin = document.getElementById("stdin");
+        if ( stdin && window.STDIN_INITIAL !== null && window.STDIN_INITIAL !== undefined ) {
+            stdin.value = window.STDIN_INITIAL;
+        }
         if ( window.MOBILE === false ) load_ace();
     }
 
@@ -926,7 +1051,15 @@ if ( isset($LINK->title) ) {
         of the assignment.  You run the program by pressing "Check Code".
         The output of your program is displayed in the "Your Output" section of the screen.
         If your output does not match the "Desired Output", you will not get a score.
-        </p><p>
+        </p>
+<?php if ( $STDIN !== false ) { ?>
+        <p>
+        This assignment reads with <b>input()</b>. Those lines are in the
+        <b>Input</b> area above Your Output, and <b>input()</b> reads them
+        one line at a time. There is no pop-up dialog.
+        </p>
+<?php } ?>
+        <p>
         Even if "Your Output" matches "Desired Output" exactly,
         the autograder still does a few checks of your source code to make sure that you
         implemented the assignment using the expected techniques from the chapter. These messages
@@ -1026,6 +1159,15 @@ if ( $OLDCODE !== false ) {
 </div>
 </div>
 <div id="outputs">
+<?php if ( $STDIN !== false ) { ?>
+<div id="stdin-pane">
+<div id="stdin-wrap">
+<b id="stdin-label">Input</b>
+<textarea id="stdin" aria-labelledby="stdin-label" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"><?php echo(htmlentities($STDIN)); ?></textarea>
+</div>
+</div>
+<div id="output-split">
+<?php } ?>
 <div id="left">
 <b id="your-output-label">Your Output</b>
 <pre id="output" class="inputarea" role="region" aria-labelledby="your-output-label" tabindex="0"></pre>
@@ -1035,6 +1177,9 @@ if ( $OLDCODE !== false ) {
 <b id="desired-output-label">Desired Output</b>
 <pre id="desired" class="inputarea" role="region" aria-labelledby="desired-output-label" tabindex="0"><?php echo($DESIRED); echo("\n"); ?></pre>
 <span id="desired2" style="display:none"><?php echo($DESIRED2); echo("\n"); ?></span>
+</div>
+<?php } ?>
+<?php if ( $STDIN !== false ) { ?>
 </div>
 <?php } ?>
 </div>
@@ -1095,7 +1240,24 @@ function compute_divs() {
             }
         });
         window.console && console.log(window.SPLIT_1);
-<?php if ( $EX !== false ) { ?>
+<?php if ( $STDIN !== false ) { ?>
+        window.SPLIT_STDIN = $('#outputs').split({
+            orientation:'horizontal',
+            limit:64,
+            position:'<?php echo((int)$STDIN_PX); ?>px',
+            onDrag: function () {
+                if ( window.SPLIT_2 ) window.SPLIT_2.position('50%');
+                if ( window.ACE_EDITOR !== false ) window.ACE_EDITOR.resize();
+            }
+        });
+        window.SPLIT_2 = $('#output-split').split({
+            orientation:'horizontal',
+            limit:80,
+            onDrag: function () {
+                if ( window.ACE_EDITOR !== false ) window.ACE_EDITOR.resize();
+            }
+        });
+<?php } else if ( $EX !== false ) { ?>
         window.SPLIT_2 = $('#outputs').split({
             orientation:'horizontal',
             limit:100,
@@ -1106,7 +1268,10 @@ function compute_divs() {
 <?php } ?>
     } else {
         window.SPLIT_1.position('50%');
-<?php if ( $EX !== false ) { ?>
+<?php if ( $STDIN !== false ) { ?>
+        window.SPLIT_STDIN.position('<?php echo((int)$STDIN_PX); ?>px');
+        window.SPLIT_2.position('50%');
+<?php } else if ( $EX !== false ) { ?>
         window.SPLIT_2.position('50%');
 <?php } ?>
     }

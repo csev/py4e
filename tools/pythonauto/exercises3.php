@@ -32,10 +32,9 @@ prinq("hello world")',
 "2.2" => Array (
 "qtext" => "<b>2.2</b> Write a program that uses <b>input</b>
 to prompt a user for their name and then
-welcomes them.  Note that <b>input</b> will pop up a dialog box.
-Enter <b>Sarah</b> in the pop-up box when you are prompted so your
-output will match the desired output.",
+welcomes them. Your program reads the name from the Input area.",
 "desired" => "Hello Sarah",
+"stdin" => "Sarah",
 "code" => '# The code below almost works
 
 name = input("Enter your name")
@@ -51,11 +50,13 @@ print("Hello", name)'),
 "2.3" => Array(
 "qtext" => "<b>2.3</b> Write a program to prompt the user for
 hours and rate per hour using input
-to compute gross pay.  Use 35 hours and a rate of 2.75 per hour to test the
-program (the pay should be 96.25).  You should use <b>input</b> to
+to compute gross pay. The hours and rate are in the Input
+area (the pay should be 96.25). You should use <b>input</b> to
 read a string and <b>float()</b> to convert the string to a number.
 Do not worry about error checking or bad user data.",
 "desired" => "Pay: 96.25",
+"stdin" => "35
+2.75",
 "code" => '# This first line is provided for you
 
 hrs = input("Enter Hours:")',
@@ -78,13 +79,15 @@ print("Pay:", pay)'),
 "qtext" => "<b>3.1</b> Write a program to prompt the user for hours and rate per hour using input
 to compute gross pay.  Pay the hourly rate for the hours up to 40 and
 1.5 times the hourly rate for all hours
-worked above 40 hours.  Use 45 hours and a rate of 10.50 per hour to test the
-program (the pay should be 498.75).  You should use <b>input</b> to
+worked above 40 hours. The hours and rate are in the Input
+area (the pay should be 498.75). You should use <b>input</b> to
 read a string and <b>float()</b> to convert the string to a number.
 Do not worry about error checking the user input - assume the user types numbers properly.
 ",
 "desired" => "498.75",
 "desired2" => "Pay: 498.75",
+"stdin" => "45
+10.50",
 "code" => 'hrs = input("Enter Hours:")
 h = float(hrs)',
 "checks" => Array(
@@ -117,9 +120,10 @@ Score    Grade<br/>
 >= 0.6     D<br/>
 < 0.6      F<br/>
 If the user enters a value out of range, print a suitable error message and exit.
-For the test, enter a score of 0.85.
+The score is in the Input area.
 ",
 "desired" => "B",
+"stdin" => "0.85",
 "code" => 'score = input("Enter Score: ")',
 "checks" => Array(
 "input" => "You must prompt for the score using the input() function.",
@@ -156,8 +160,7 @@ time-and-a-half for the hourly rate for all hours worked above 40 hours.
 Put the logic to do the computation of pay in
 a function called <b>computepay()</b>
 and use the function to do the computation.  The function should return a value.
-Use 45 hours and a rate of 10.50 per hour to test the
-program (the pay should be 498.75).
+The hours and rate are in the Input area (the pay should be 498.75).
 You should use <b>input</b> to
 read a string and <b>float()</b> to convert the string to a number.
 Do not worry about error checking the user input unless you want to -
@@ -165,6 +168,8 @@ you can assume the user types numbers properly.  Do not name your variable
 sum or use the sum() function.
 ",
 "desired" => "Pay 498.75",
+"stdin" => "45
+10.50",
 "code" => 'def computepay(h, r):
     return 42.37
 
@@ -201,11 +206,17 @@ print("Pay", p)'),
 until the user enters 'done'.  Once 'done' is entered, print out the largest and smallest
 of the numbers.  If the user enters anything other than a valid number catch it
 with a try/except and put out an appropriate message and ignore the number.
-Enter 7, 2, bob, 10,  and 4 and match the output below.
+The Input area contains the numbers, a bad value, and done.
 ",
 "desired" => "Invalid input
 Maximum is 10
 Minimum is 2",
+"stdin" => "7
+2
+bob
+10
+4
+done",
 "code" => 'largest = None
 smallest = None
 while True:
@@ -289,7 +300,8 @@ print(count,"Lines")'
 "7.1" => Array(
 "qtext" => "<b>7.1</b> Write a program that prompts for a file name, then opens that file
 and reads through the file, and print the contents of the file in upper case.  Use
-the file <b>words.txt</b> to produce the output below.".
+the file <b>words.txt</b> to produce the output below.
+The file name is in the Input area.".
 '<p>
 You can download the sample data at
 <a href="http://www.py4e.com/code3/words.txt" target="_blank">
@@ -318,6 +330,7 @@ COMPUTER TO DO TASKS ON OUR BEHALF THAT WERE REPTITIVE
 INTERESTINGLY, THE KINDS OF THINGS COMPUTERS CAN DO BEST
 ARE OFTEN THE KINDS OF THINGS THAT WE HUMANS FIND BORING
 AND MIND-NUMBING",
+"stdin" => "words.txt",
 "code" => '# Use words.txt as the file name
 fname = input("Enter file name: ")
 fh = open(fname)
@@ -348,9 +361,10 @@ as shown below.  Do not use the sum() function or a variable named sum in your s
 <p>
 You can download the sample data at
 <a href="http://www.py4e.com/code3/mbox-short.txt" target="_blank">
-http://www.py4e.com/code3/mbox-short.txt</a> when you are testing
-below enter <b>mbox-short.txt</b> as the file name.',
+http://www.py4e.com/code3/mbox-short.txt</a>
+The file name is in the Input area.',
 "desired" => "Average spam confidence: 0.7507185185185187",
+"stdin" => "mbox-short.txt",
 "code" => '# Use the file name mbox-short.txt as the file name
 fname = input("Enter file name: ")
 fh = open(fname)
@@ -391,8 +405,10 @@ sort() order as shown in the desired output.
 <p>
 You can download the sample data at
 <a href="http://www.py4e.com/code3/romeo.txt" target="_blank">
-http://www.py4e.com/code3/romeo.txt</a>',
+http://www.py4e.com/code3/romeo.txt</a>
+The file name is in the Input area.',
 "desired" => "['Arise', 'But', 'It', 'Juliet', 'Who', 'already', 'and', 'breaks', 'east', 'envious', 'fair', 'grief', 'is', 'kill', 'light', 'moon', 'pale', 'sick', 'soft', 'sun', 'the', 'through', 'what', 'window', 'with', 'yonder']",
+"stdin" => "romeo.txt",
 "code" => 'fname = input("Enter file name: ")
 fh = open(fname)
 lst = list()
@@ -436,7 +452,8 @@ a count at the end.
 '<p>
 You can download the sample data at
 <a href="http://www.py4e.com/code3/mbox-short.txt" target="_blank">
-http://www.py4e.com/code3/mbox-short.txt</a>',
+http://www.py4e.com/code3/mbox-short.txt</a>
+The file name is in the Input area.',
 "desired" => "stephen.marquard@uct.ac.za
 louis@media.berkeley.edu
 zqian@umich.edu
@@ -465,6 +482,7 @@ cwen@iupui.edu
 cwen@iupui.edu
 cwen@iupui.edu
 There were 27 lines in the file with From as the first word",
+"stdin" => "mbox-short.txt",
 "code" => 'fname = input("Enter file name: ")
 if len(fname) < 1:
     fname = "mbox-short.txt"
@@ -501,8 +519,10 @@ for 'From ' lines and takes the second
 word of those lines as the person who sent the mail.  The program creates a Python
 dictionary that maps the sender's mail address to a count of the number of times
 they appear in the file.  After the dictionary is produced, the program reads through
-the dictionary using a maximum loop to find the most prolific committer.",
+the dictionary using a maximum loop to find the most prolific committer.
+The file name is in the Input area.",
 "desired" => "cwen@iupui.edu 5",
+"stdin" => "mbox-short.txt",
 "code" => 'name = input("Enter file:")
 if len(name) < 1:
     name = "mbox-short.txt"
@@ -545,7 +565,7 @@ using a colon.
 From stephen.marquard@uct.ac.za Sat Jan  5 <b>09</b>:14:16 2008
 </pre>
 Once you have accumulated the counts for each hour, print out the counts, sorted by hour
-as shown below.",
+as shown below. The file name is in the Input area.",
 "desired" => "04 3
 06 1
 07 1
@@ -558,6 +578,7 @@ as shown below.",
 17 2
 18 1
 19 1",
+"stdin" => "mbox-short.txt",
 "code" => 'name = input("Enter file:")
 if len(name) < 1:
     name = "mbox-short.txt"
@@ -577,7 +598,7 @@ for line in handle:
     hour = tics[0]
     counts[hour] = counts.get(hour,0) + 1
 
-lst = counts.items()
+lst = list(counts.items())
 lst.sort()
 
 for key, val in lst :
@@ -605,9 +626,9 @@ Sample output is below.',
 "11.9" => Array(
 "qtext" => "<b>11.9</b> Write a program to prompt the user for a regular expression
 and read through the <b>mbox-short.txt</b> and count the number of lines that match
-the regular expression using re.search().",
-"desired" => "04 3
-19 1",
+the regular expression using re.search(). The regular expression is in the Input area.",
+"desired" => "mbox-short.txt had 216 lines that matched ^X-",
+"stdin" => "^X-",
 "code" => 'import re
 
 string = input("Enter a regular expression:")
@@ -623,7 +644,7 @@ print("mbox-short.txt had ", count, "lines that matched", string)
 
 string = input("Enter a regular expression:")
 if len(string) < 1:
-    string = "^From "
+    string = "^X-"
 handle = open("mbox-short.txt")
 count = 0
 for line in handle:
