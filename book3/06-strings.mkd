@@ -18,7 +18,6 @@ the characters one at a time with the bracket operator:
 ~~~~
 
 \index{index}
-\index{}
 
 The second statement extracts the character at index position 1 from the
 `fruit` variable and assigns it to the `letter`
@@ -59,13 +58,16 @@ index, but the value of the index has to be an integer. Otherwise you
 get:
 
 \index{index}
-\index{}
 \index{exception!TypeError}
 \index{TypeError}
 
 ~~~~ {.python}
 >>> letter = fruit[1.5]
-TypeError: string indices must be integers
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+    letter = fruit[1.5]
+             ~~~~~^^^^^
+TypeError: string indices must be integers, not 'float'
 ~~~~
 
 Getting the length of a string using `len`
@@ -122,7 +124,6 @@ Traversal through a string with a loop
 \index{for loop}
 \index{loop!for}
 \index{statement!for}
-\index{traversal}
 
 A lot of computations involve processing a string one character at a
 time. Often they start at the beginning, select each character in turn,
@@ -145,10 +146,10 @@ is false, and the body of the loop is not executed. The last character
 accessed is the one with the index `len(fruit)-1`, which is
 the last character in the string.
 
-**Exercise 1: Write a `while` loop that starts at the last
+**Exercise 1:** Write a `while` loop that starts at the last
 character in the string and works its way backwards to the first
 character in the string, printing each letter on a separate line, except
-backwards.**
+backwards.
 
 Another way to write a traversal is with a `for` loop:
 
@@ -181,7 +182,7 @@ Monty
 Python
 ~~~~
 
-The operator returns the part of the string from the "n-th" character
+The operator [n:m] returns the part of the string from the "n-th" character
 to the "m-th" character, including the first but excluding the last.
 
 If you omit the first index (before the colon), the slice starts at the
@@ -210,8 +211,8 @@ an *empty string*, represented by two quotation marks:
 An empty string contains no characters and has length 0, but other than
 that, it is the same as any other string.
 
-**Exercise 2: Given that `fruit` is a string, what does
-`fruit[:]` mean?**
+**Exercise 2:** Given that `fruit` is a string, what does
+`fruit[:]` mean?
 
 \index{copy!slice}
 \index{slice!copy}
@@ -289,8 +290,8 @@ a's.
 
 \index{encapsulation}
 
-**Exercise 3: Encapsulate this code in a function named `count`, and
-generalize it so that it accepts the string and the letter as arguments.**
+**Exercise 3:** Encapsulate this code in a function named `count`, and
+generalize it so that it accepts the string and the letter as arguments.
 
 The `in` operator
 ----------------------------
@@ -369,29 +370,31 @@ methods.
 >>> type(stuff)
 <class 'str'>
 >>> dir(stuff)
-['capitalize', 'casefold', 'center', 'count', 'encode',
+[... 'capitalize', 'casefold', 'center', 'count', 'encode',
 'endswith', 'expandtabs', 'find', 'format', 'format_map',
-'index', 'isalnum', 'isalpha', 'isdecimal', 'isdigit',
-'isidentifier', 'islower', 'isnumeric', 'isprintable',
-'isspace', 'istitle', 'isupper', 'join', 'ljust', 'lower',
-'lstrip', 'maketrans', 'partition', 'replace', 'rfind',
+'index', 'isalnum', 'isalpha', 'isascii', 'isdecimal',
+'isdigit', 'isidentifier', 'islower', 'isnumeric',
+'isprintable', 'isspace', 'istitle', 'isupper', 'join',
+'ljust', 'lower', 'lstrip', 'maketrans', 'partition',
+'removeprefix', 'removesuffix', 'replace', 'rfind',
 'rindex', 'rjust', 'rpartition', 'rsplit', 'rstrip',
 'split', 'splitlines', 'startswith', 'strip', 'swapcase',
 'title', 'translate', 'upper', 'zfill']
 >>> help(str.capitalize)
-Help on method_descriptor:
+Help on method descriptor capitalize:
 
-capitalize(...)
-    S.capitalize() -> str
-
-    Return a capitalized version of S, i.e. make the first character
-    have upper case and the rest lower case.
+capitalize(self, /) unbound builtins.str method
+    Return a capitalized version of the string.
+    
+    More specifically, make the first character have upper
+    case and the rest lower case.
 >>>
 ~~~~
 
 While the `dir` function lists the methods, and you can use
 `help` to get some simple documentation on a method, a better
 source of documentation for string methods would be
+
 <https://docs.python.org/library/stdtypes.html#string-methods>.
 
 Calling a *method* is similar to calling a function (it
@@ -502,14 +505,14 @@ can make multiple method calls in a single expression.
 \index{count method}
 \index{method!count}
 
-**Exercise 4: There is a string method called `count` that is similar to
+**Exercise 4:** There is a string method called `count` that is similar to
 the function in the previous exercise. Read the documentation of this
 method at:
 
 <https://docs.python.org/library/stdtypes.html#string-methods> 
 
 Write an invocation that counts the number of times the letter a occurs
-in "banana".**
+in "banana".
 
 Parsing strings
 ---------------
@@ -551,82 +554,52 @@ The documentation for the `find` method is available at
 
 <https://docs.python.org/library/stdtypes.html#string-methods>.
 
-Format operator
----------------
+Formatted String Literals
+-------------------------
 
-\index{format operator}
-\index{operator!format}
+\index{formatted string literals}
 
-The *format operator*, `%` allows us to
-construct strings, replacing parts of the strings with the data stored
-in variables. When applied to integers, `%` is the modulus
-operator. But when the first operand is a string, `%` is the
-format operator.
+A formatted string literal (often referred to simply as an f-string)
+allows Python expressions to be used within string literals. This is 
+accomplished by prepending an `f` to the string literal and enclosing 
+expressions in curly braces `{}`.
 
-\index{format string}
-
-The first operand is the *format string*, which contains
-one or more *format sequences* that specify how the
-second operand is formatted. The result is a string.
-
-\index{format sequence}
-
-For example, the format sequence `%d` means that the second operand
-should be formatted as an integer ("d" stands for "decimal"):
+For example, wrapping a variable name in curly braces inside an 
+f-string will cause it to be replaced by its value:
 
 ~~~~ {.python}
 >>> camels = 42
->>> '%d' % camels
+>>> f'{camels}'
 '42'
 ~~~~
 
 The result is the string '42', which is not to be confused with the
 integer value 42.
 
-A format sequence can appear anywhere in the string, so you can embed a
+An expression can appear anywhere in the string, so you can embed a
 value in a sentence:
 
 ~~~~ {.python}
 >>> camels = 42
->>> 'I have spotted %d camels.' % camels
+>>> f'I have spotted {camels} camels.'
 'I have spotted 42 camels.'
 ~~~~
 
-If there is more than one format sequence in the string, the second
-argument has to be a tuple^[A tuple is a sequence of comma-separated 
-values inside a pair of parenthesis. We will cover tuples in Chapter 10].
-Each format sequence is matched with an
-element of the tuple, in order.
-
-The following example uses `%d` to format an integer, `%g` to format
-a floating-point number (don't ask why), and `%s` to format a string:
+Several expressions can be included within a single string literal
+in order to create more complex strings.
 
 ~~~~ {.python}
->>> 'In %d years I have spotted %g %s.' % (3, 0.1, 'camels')
+>>> years = 3
+>>> count = .1
+>>> species = 'camels'
+>>> f'In {years} years I have spotted {count} {species}.'
 'In 3 years I have spotted 0.1 camels.'
 ~~~~
 
-The number of elements in the tuple must match the number of format
-sequences in the string. The types of the elements also must match the
-format sequences:
+Formatted string literals are powerful, and they can do even more than is covered 
+here. You can read more about them at
 
-\index{exception!TypeError}
-\index{TypeError}
-
-~~~~ {.python}
->>> '%d %d %d' % (1, 2)
-TypeError: not enough arguments for format string
->>> '%d' % 'dollars'
-TypeError: %d format: a number is required, not str
-~~~~
-
-In the first example, there aren't enough elements; in the second, the
-element is the wrong type.
-
-The format operator is powerful, but it can be difficult to use. You can
-read more about it at
-
-<https://docs.python.org/library/stdtypes.html#printf-style-string-formatting>.
+<https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals>.
 
 Debugging
 ---------
@@ -652,8 +625,9 @@ hello there
 print this!
 >
 Traceback (most recent call last):
-  File "copytildone.py", line 3, in <module>
+  File "copytildone2.py", line 3, in <module>
     if line[0] == '#':
+       ~~~~^^^
 IndexError: string index out of range
 ~~~~
 
@@ -674,7 +648,7 @@ if line.startswith('#'):
 Another way is to safely write the `if` statement using the
 *guardian* pattern and make sure the second logical
 expression is evaluated only where there is at least one character in
-the string.:
+the string:
 
 ~~~~ {.python}
 if len(line) > 0 and line[0] == '#':
@@ -693,23 +667,6 @@ empty string
     quotation marks.
 \index{empty string}
 
-format operator
-:   An operator, `%`, that takes a format string and a tuple
-    and generates a string that includes the elements of the tuple
-    formatted as specified by the format string.
-\index{format operator}
-\index{operator!format}
-
-format sequence
-:   A sequence of characters in a format string, like `%d`,
-    that specifies how a value should be formatted.
-\index{format sequence}
-
-format string
-:   A string, used with the format operator, that contains format
-    sequences.
-\index{format string}
-
 flag
 :   A boolean variable used to indicate whether a condition is true or false.
 \index{flag}
@@ -726,7 +683,6 @@ index
 :   An integer value used to select an item in a sequence, such as a
     character in a string.
 \index{index}
-\index{}
 
 item
 :   One of the values in a sequence.
@@ -765,25 +721,31 @@ traverse
 Exercises
 ---------
 
-**Exercise 5: Take the following Python code that stores a string:**
+**Exercise 5:** Slicing strings
 
-`str = 'X-DSPAM-Confidence: `**`0.8475`**`'`
+Take the following Python code that stores a string:
 
-**Use `find` and string slicing to extract the portion of the
+`str = 'X-DSPAM-Confidence: 0.8475'`
+
+Use `find` and string slicing to extract the portion of the
 string after the colon character and then use the `float`
-function to convert the extracted string into a floating point number.**
+function to convert the extracted string into a floating point number.
 
 \index{string method}
 \index{method!string}
 
-**Exercise 6: Read the documentation of the string methods at
-<https://docs.python.org/library/stdtypes.html#string-methods>
+**Exercise 6:** String methods
+
+Read the documentation of the string methods at
+
+<https://docs.python.org/library/stdtypes.html#string-methods>.
+
 You might want to experiment with some of them to make sure you understand
 how they work. `strip` and `replace` are
-particularly useful.**
+particularly useful.
 
-**The documentation uses a syntax that might be confusing. For example, in
+The documentation uses a syntax that might be confusing. For example, in
 `find(sub[, start[, end]])`, the brackets indicate optional arguments.
 So `sub` is required, but `start` is optional, and
-if you include `start`, then `end` is optional.**
+if you include `start`, then `end` is optional.
 

@@ -5,9 +5,13 @@
     <div class="small-12 columns">
         <h2>Setting up your Python Development Environment</h2>
         <p>
-            We have separate pages for each of the commonly used Operating Systems:
+            We have separate pages for each of the commonly used Systems:
         </p>
         <ul>
+            <li>
+                <a href="software-replit.php">Using Python on Replit</a> 
+                    (Cloud / browser based - no installation required)
+            </li>
             <li>
                 <a href="software-pyaw.php">Using Python on PythonAnywhere</a> 
                     (Cloud / browser based - no installation required)
@@ -25,12 +29,12 @@
         </ul>
         <p>
             Other cloud-provided Python environments include
-            <a href="http://trinket.io">Trinket</a>,
+            <a href="https://coddy.tech/playground/python">Coddy</a>,
             <a href="http://c9.io">Cloud9</a>, or
             <a href="http://codeanywhere.com">CodeAnywhere</a>.
         </p>
 
     </div>
 </div>
-<?php include("footer.php"); ?>
+<?php include("footer.php");
 

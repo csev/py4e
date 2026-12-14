@@ -29,9 +29,9 @@ As programs get to be millions of lines long, it becomes increasingly important
 to write code that is easy to understand.  If you are working on a million-line
 program, you can never keep the entire program in your mind at the same time.
 We need ways to break large programs into multiple smaller pieces so that
-we have less to look at when solving a problem, fix a bug, or add a new feature.
+we have less to look at when we solve a problem, fix a bug, or add a new feature.
 
-In a way, object oriented programming is a way to arrange your code
+In a way, object-oriented programming is a way to arrange your code
 so that you can zoom into 50 lines of the code and understand it
 while ignoring the other 999,950 lines of code for the moment.
 
@@ -39,7 +39,7 @@ Getting started
 ---------------
 
 Like many aspects of programming, it is necessary to learn the concepts of
-object oriented programming before you can use them effectively.
+object-oriented programming before you can use them effectively.
 You should approach this chapter as a way to learn some terms and concepts and work
 through a few simple examples to lay a foundation for future learning.
 
@@ -57,7 +57,7 @@ where the first few lines should feel very simple and natural to you.
 
 \index{list object}
 
-\VerbatimInput{../code3/party1.py}
+\VerbatimInput{../code3/objects.py}
 
 Instead of focusing on what these lines accomplish, let's look at what is
 really happening from the point of view of object-oriented programming.
@@ -95,16 +95,17 @@ looking at the output of the `dir()` function:
 
     >>> stuff = list()
     >>> dir(stuff)
-    ['__add__', '__class__', '__contains__', '__delattr__',
-    '__delitem__', '__dir__', '__doc__', '__eq__',
+    ['__add__', '__class__', '__class_getitem__', '__contains__',
+    '__delattr__', '__delitem__', '__dir__', '__doc__', '__eq__',
     '__format__', '__ge__', '__getattribute__', '__getitem__',
-    '__gt__', '__hash__', '__iadd__', '__imul__', '__init__',
-    '__iter__', '__le__', '__len__', '__lt__', '__mul__',
-    '__ne__', '__new__', '__reduce__', '__reduce_ex__',
-    '__repr__', '__reversed__', '__rmul__', '__setattr__',
-    '__setitem__', '__sizeof__', '__str__', '__subclasshook__',
-    'append', 'clear', 'copy', 'count', 'extend', 'index',
-    'insert', 'pop', 'remove', 'reverse', 'sort']
+    '__getstate__', '__gt__', '__hash__', '__iadd__', '__imul__',
+    '__init__', '__init_subclass__', '__iter__', '__le__',
+    '__len__', '__lt__', '__mul__', '__ne__', '__new__',
+    '__reduce__', '__reduce_ex__', '__repr__', '__reversed__',
+    '__rmul__', '__setattr__', '__setitem__', '__sizeof__',
+    '__str__', '__subclasshook__', 'append', 'clear', 'copy',
+    'count', 'extend', 'index', 'insert', 'pop', 'remove',
+    'reverse', 'sort']
     >>>
 
 The rest of this chapter will define all of the above terms so make sure to
@@ -148,7 +149,7 @@ make the actual network connection to retrieve the data. We take the string
 that `urllib` returns and hand it to BeautifulSoup for parsing.
 BeautifulSoup makes use of the object
 `html.parser`^[https://docs.python.org/3/library/html.parser.html] and returns an object.
-We call the `tags()` method on the returned object that returns a dictionary of tag
+We call the returned object like a function, `soup('a')`, which returns a list of tag
 objects. We loop through the tags and call the `get()` method for each tag
 to print out the `href` attribute.
 
@@ -205,9 +206,21 @@ and methods (code).
 \VerbatimInput{../code3/party2.py}
 
 Each method looks like a function, starting with the `def` keyword and
-consisting of an indented block of code.  This object has one attribute (`x`)
-and one method (`party`).  The methods have a special first parameter that
-we name by convention `self`.
+consisting of an indented block of code.
+
+The first method is a specially-named method called `__init__()`.
+This method is called to do any initial setup of the data we want to
+store in the object.  In this class we allocate the `x` attribute
+using dot notation and initialize  it to zero.
+
+~~~~ {.python}
+    self.x = 0
+~~~~
+
+The other method is named `party`.  The methods all have a special first
+parameter that we name by convention `self`.   The first parameter
+gives us access to the object instance so we can set attributes
+and call methods using dot notation.
 
 Just as the `def` keyword does not cause function code to be executed, the
 `class` keyword does not create an object.  Instead, the `class`
@@ -253,7 +266,7 @@ When the `PartyAnimal` class is used to construct an object, the variable `an`
 is used to point to that object.  We use `an` to access the code and data for that
 particular instance of the `PartyAnimal` class.
 
-Each Partyanimal object/instance contains within it a variable `x`
+Each `PartyAnimal` object/instance contains within it a variable `x`
 and a method/function named `party`. We call the `party` method in this line:
 
 ~~~~ {.python}
@@ -261,7 +274,7 @@ an.party()
 ~~~~
 
 When the `party` method is called, the first parameter (which we call by convention `self`)
-points to the particular instance of the PartyAnimal object that `party` is called from.
+points to the particular instance of the `PartyAnimal` object that `party` is called from.
 Within the `party` method, we see the line:
 
 ~~~~ {.python}
@@ -288,10 +301,9 @@ When the program executes, it produces the following output:
 So far 1
 So far 2
 So far 3
-So far 4
 ~~~~
 
-The object is constructed, and the `party` method is called four times, both
+The object is constructed, and the `party` method is called three times, both
 incrementing and printing the value for `x` within the `an` object.
 
 Classes as types
@@ -359,7 +371,7 @@ When Python encounters the line:
 an = 42
 ~~~~
 
-It actually "thows our object away" so it can reuse the `an` variable
+it actually "throws our object away" so it can reuse the `an` variable
 to store the value `42`.  Just at the moment when our `an` object is
 being "destroyed" our destructor code (`__del__`) is called.  We cannot
 stop our variable from being destroyed, but we can do any necessary
@@ -399,8 +411,8 @@ passed into the `name` attribute within the object instance.
 self.name = nam
 ~~~~
 
-The output of the program shows that each of the objects (`s` and `j`) contain their own
-independent copies of `x` and `nam`:
+The output of the program shows that each of the objects (`s` and `j`) contains its own
+independent copies of `x` and `name`:
 
 ~~~~
 Sally constructed
@@ -413,6 +425,7 @@ Sally party count 2
 Inheritance
 -----------
 
+\index{object!inheritance}
 Another powerful feature of object-oriented programming is the ability to
 create a new class by extending an existing class.  When extending a class,
 we call the original class the *parent class* and the new class the
@@ -428,6 +441,22 @@ the `PartyAnimal` class.  This means that all of the variables (`x`) and methods
 (`party`) from the `PartyAnimal` class are *inherited* by the `CricketFan` class.
 For example, within the `six` method in the `CricketFan` class, we 
 call the `party` method from the `PartyAnimal` class.
+
+We use a special syntax in the `__init__()` method in the `CricketFan` class to ensure
+that we call the `__init__()` method in the `PartyAnimal` class so that whatever setup
+that `PartyAnimal` needs is done in addition to the setup needed for the `CricketFan`
+extensions.
+
+~~~~ {.python}
+   def __init__(self, nam) :
+       super().__init__(nam)
+       self.points = 0
+~~~~
+
+\index{super class}
+The `super()` syntax is telling Python to call the `__init__` method in the class that
+we are extending.  `PartyAnimal` is the super (or parent) class and `CricketFan`
+is the sub (or child) class.
 
 As the program executes, we create `s` and `j` as independent instances
 of `PartyAnimal` and `CricketFan`. The `j` object has additional capabilities beyond
@@ -456,7 +485,7 @@ on terminology and the syntax of defining and using objects.
 Let's quickly review the code that we looked at in the beginning of the chapter.
 At this point you should fully understand what is going on.
 
-\VerbatimInput{../code3/party1.py}
+\VerbatimInput{../code3/objects.py}
 
 The first line constructs a `list` *object*.  When Python creates the `list` object,
 it calls the *constructor* method (named `__init__`) to set up the internal
@@ -476,19 +505,19 @@ is equivalent to calling the `__getitem__` method in the `list` *class*
 and passing the `stuff` object as the first parameter and the position
 we are looking for as the second parameter.
 
-At the end of the program, the `stuff` object is discarded but not before
-calling the *destructor* (named `__del__`) so that the object can clean up any
-loose ends as necessary.
+At the end of the program, the `stuff` object is discarded and Python
+frees its memory.
 
 Those are the basics of object-oriented programming. There are many additional details
 as to how to best use object-oriented approaches when developing large applications
 and libraries that are beyond the scope of this chapter.^[If
 you are curious about where the `list` class is defined, take a look
 at (hopefully the URL won't change)
-https://github.com/python/cpython/blob/master/Objects/listobject.c -
+https://github.com/python/cpython/blob/main/Objects/listobject.c -
 the list class is written in a language
 called "C". If you take a look at that source code and find it curious
-you might want to explore a few Computer Science courses.]
+you might want to explore C programming with an eye towards building objects
+at https://www.cc4e.com/.]
 
 Glossary
 --------
@@ -538,18 +567,10 @@ object
     the attributes and methods that were defined by the class.
     Some object-oriented documentation uses the term 'instance'
     interchangeably with 'object'.
-\index{method}
+\index{object}
 
 parent class
 :   The class which is being extended to create a new child class.
     The parent class contributes all of its methods and attributes
     to the new child class.
 \index{parent class}
-
-
-
-
-
-
-
-

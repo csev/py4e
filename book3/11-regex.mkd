@@ -3,7 +3,6 @@ Regular expressions
 
 So far we have been reading through files, looking for patterns and
 extracting various bits of lines that we find interesting. We have been
-
 using string methods like `split` and `find` and
 using lists and string slicing to extract portions of the lines.
 
@@ -12,7 +11,7 @@ using lists and string slicing to extract portions of the lines.
 \index{re module}
 
 This task of searching and extracting is so common that Python has a
-very powerful library called *regular expressions* that
+very powerful module called *regular expressions* that
 handles many of these tasks quite elegantly. The reason we have not
 introduced regular expressions earlier in the book is because while they
 are very powerful, they are a little complicated and their syntax takes
@@ -28,17 +27,19 @@ regular expressions, see:
 
 <https://docs.python.org/library/re.html>
 
-The regular expression library `re` must be imported into
+You can also bookmark the following page to experiment with regular 
+expressions as you learn:
+
+<https://regex101.com/>
+
+The regular expression module `re` must be imported into
 your program before you can use it. The simplest use of the regular
-expression library is the `search()` function. The following
+expression module is the `search()` function. The following
 program demonstrates a trivial use of the search function.
 
 \index{regex!search}
 
 \VerbatimInput{../code3/re01.py} 
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 We open the file, loop through each line, and use the regular expression
 `search()` to only print out lines that contain the string
@@ -51,7 +52,7 @@ expressions, since we could have just as easily used
 The power of the regular expressions comes when we add special
 characters to the search string that allow us to more precisely control
 which lines match the string. Adding these special characters to our
-regular expression allow us to do sophisticated matching and extraction
+regular expression allows us to do sophisticated matching and extraction
 while writing very little code.
 
 For example, the caret character is used in regular expressions to match
@@ -59,14 +60,11 @@ For example, the caret character is used in regular expressions to match
 lines where "From:" was at the beginning of the line as follows:
 
 \VerbatimInput{../code3/re02.py} 
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 Now we will only match lines that *start with* the string
 "From:". This is still a very simple example that we could have done
-equivalently with the `startswith()` method from the string
-library. But it serves to introduce the notion that regular expressions
+equivalently with the `startswith()` string
+method. But it serves to introduce the notion that regular expressions
 contain special action characters that give us more control as to what
 will match the regular expression.
 
@@ -87,9 +85,6 @@ of the strings "From:", "Fxxm:", "F12m:", or "F!@m:" since the period
 characters in the regular expression match any character.
 
 \VerbatimInput{../code3/re03.py} 
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 This is particularly powerful when combined with the ability to indicate
 that a character can be repeated any number of times using the `*` or
@@ -102,9 +97,6 @@ We can further narrow down the lines that we match using a repeated
 *wild card* character in the following example:
 
 \VerbatimInput{../code3/re04.py} 
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 The search string `^From:.+@` will successfully match lines that start
 with "From:", followed by one or more characters (`.+`), followed by an
@@ -121,17 +113,19 @@ characters between the colon character and the at-sign.
 From:.+@
 ~~~~
 
-It is good to think of the plus and asterisk characters as "pushy". For
-example, the following string would match the last at-sign in the string
-as the `.+` pushes outwards, as shown below:
+It is good to think of the plus and asterisk characters as "pushy" or "greedy."
+For example, the following string would match the last at-sign in the string
+as the `.+` pushes outwards, the one in `cwen@iupui.edu`.
 
 ~~~~
-From: stephen.marquard@uct.ac.za, csev@umich.edu, and cwen @iupui.edu
+From: stephen.marquard@uct.ac.za, csev@umich.edu, and cwen@iupui.edu
 ~~~~
 
-It is possible to tell an asterisk or plus sign not to be so "greedy" by
-adding another character. See the detailed documentation for information
-on turning off the greedy behavior.
+It is possible to tell an asterisk or plus sign not to be so "greedy."
+If you append `?`, to make it `.*?` or `.+?`, your regex will match the 
+very first instance rather than the last instance. In the example above, 
+using `.+?@` would instead match the first at-sign, the one in 
+`stephen.marquard@uct.ac.za`. For more details, see the [Python documentation on greedy vs non-greedy quantifiers](https://docs.python.org/3/library/re.html).
 
 \index{greedy}
 
@@ -139,7 +133,7 @@ Extracting data using regular expressions
 -----------------------------------------
 
 If we want to extract data from a string in Python we can use the
-`findall()` method to extract all of the substrings which
+`findall()` function to extract all of the substrings which
 match a regular expression. Let's use the example of wanting to extract
 anything that looks like an email address from any line regardless of
 format. For example, we want to pull the email addresses from each of
@@ -154,7 +148,7 @@ Author: stephen.marquard@uct.ac.za
 ~~~~
 
 We don't want to write code for each of the types of lines, splitting
-and slicing differently for each line. This following program uses
+and slicing differently for each line. The following program uses
 `findall()` to find the lines with email addresses in them
 and extract one or more addresses from each of those lines.
 
@@ -162,14 +156,14 @@ and extract one or more addresses from each of those lines.
 \index{regex!findall}
 
 \VerbatimInput{../code3/re05.py} 
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
-The `findall()` method searches the string in the second
+The `findall()` function searches the string in the second
 argument and returns a list of all of the strings that look like email
 addresses. We are using a two-character sequence that matches a
-non-whitespace character (`\S`).
+non-whitespace character (`\S`). You will notice we've also appended 
+the letter `r` just before our regular expression; this tells Python 
+to interpret our regular expression as a raw string, and not to treat 
+backslashes as escape characters (like we use with `\n`).
 
 The output of the program would be:
 
@@ -190,9 +184,6 @@ use this regular expression in a program to read all the lines in a file
 and print out anything that looks like an email address as follows:
 
 \VerbatimInput{../code3/re06.py} 
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 We read each line and then extract all the substrings that match our
 regular expression. Since `findall()` returns a list, we
@@ -200,19 +191,20 @@ simply check if the number of elements in our returned list is more than
 zero to print only lines where we found at least one substring that
 looks like an email address.
 
-If we run the program on *mbox.txt* we get the following
+If we run the program on *mbox-short.txt* we get the following
 output:
 
 ~~~~
-['wagnermr@iupui.edu']
-['cwen@iupui.edu']
-['<postmaster@collab.sakaiproject.org>']
-['<200801032122.m03LMFo4005148@nakamura.uits.iupui.edu>']
-['<source@collab.sakaiproject.org>;']
+...
 ['<source@collab.sakaiproject.org>;']
 ['<source@collab.sakaiproject.org>;']
 ['apache@localhost)']
 ['source@collab.sakaiproject.org;']
+['cwen@iupui.edu']
+['source@collab.sakaiproject.org']
+['cwen@iupui.edu']
+['cwen@iupui.edu']
+['wagnermr@iupui.edu']
 ~~~~
 
 Some of our email addresses have incorrect characters like "<" or ";"
@@ -244,14 +236,11 @@ zero or more non-blank characters since `[a-zA-Z0-9]` is already one
 non-blank character. Remember that the `*` or `+` applies to the single
 character immediately to the left of the plus or asterisk.
 
-\index{regex!character sets(brackets)}
+\index{regex!character sets (brackets)}
 
 If we use this expression in our program, our data is much cleaner:
 
 \VerbatimInput{../code3/re07.py} 
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 ~~~~
 ...
@@ -266,7 +255,7 @@ If we use this expression in our program, our data is much cleaner:
 ~~~~
 
 Notice that on the `source@collab.sakaiproject.org` lines, our regular
-expression eliminated two letters at the end of the string (">;").
+expression eliminated two characters at the end of the string (">;").
 This is because when we append `[a-zA-Z]` to the end of our regular
 expression, we are demanding that whatever string the regular expression
 parser finds must end with a letter. So when it sees the ">" at the end of
@@ -307,9 +296,6 @@ This is a very tight expression that will pretty much match only the
 lines we are interested in as follows:
 
 \VerbatimInput{../code3/re10.py} 
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 When we run the program, we see the data nicely filtered to show only
 the lines we are looking for.
@@ -319,6 +305,7 @@ X-DSPAM-Confidence: 0.8475
 X-DSPAM-Probability: 0.0000
 X-DSPAM-Confidence: 0.6178
 X-DSPAM-Probability: 0.0000
+...
 ~~~~
 
 But now we have to solve the problem of extracting the numbers. While it
@@ -341,9 +328,6 @@ matches the regular expression.
 So we make the following change to our program:
 
 \VerbatimInput{../code3/re11.py} 
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 Instead of calling `search()`, we add parentheses around the
 part of the regular expression that represents the floating-point number
@@ -359,7 +343,7 @@ The output from this program is as follows:
 ['0.0000']
 ['0.6961']
 ['0.0000']
-..
+...
 ~~~~
 
 The numbers are still in a list and need to be converted from strings to
@@ -378,15 +362,13 @@ at the end of these lines) using the same technique as above, we could
 write the following program:
 
 \VerbatimInput{../code3/re12.py} 
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 Translating our regular expression, we are looking for lines that start
 with `Details:`, followed by any number of characters (`.*`), followed
 by `rev=`, and then by one or more digits. We want to find lines that
 match the entire expression but we only want to extract the integer
-number at the end of the line, so we surround `[0-9]+` with parentheses.
+number at the end of the line, so we surround `[0-9]+` with parentheses,
+and we add `$` to indicate matches specifically at the end of the line.
 
 When we run the program, we get the following output:
 
@@ -401,7 +383,7 @@ When we run the program, we get the following output:
 Remember that the `[0-9]+` is "greedy" and it tries to make as large a
 string of digits as possible before extracting those digits. This
 "greedy" behavior is why we get all five digits for each number. The
-regular expression library expands in both directions until it
+regular expression module expands in both directions until it
 encounters a non-digit, or the beginning or the end of a line.
 
 Now we can use regular expressions to redo an exercise from earlier in
@@ -414,13 +396,13 @@ From stephen.marquard@uct.ac.za Sat Jan  5 09:14:16 2008
 
 and wanted to extract the hour of the day for each line. Previously we
 did this with two calls to `split`. First the line was split
-into words and then we pulled out the fifth word and split it again on
+into words and then we pulled out the sixth word and split it again on
 the colon character to pull out the two characters we were interested
 in.
 
 While this worked, it actually results in pretty brittle code that is
 assuming the lines are nicely formatted. If you were to add enough error
-checking (or a big try/except block) to insure that your program never
+checking (or a big try/except block) to ensure that your program never
 failed when presented with incorrectly formatted lines, the code would
 balloon to 10-15 lines of code that was pretty hard to read.
 
@@ -447,9 +429,6 @@ parentheses around the two digits as follows:
 This results in the following program:
 
 \VerbatimInput{../code3/re13.py} 
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 When the program runs, it produces the following output:
 
@@ -464,10 +443,11 @@ When the program runs, it produces the following output:
 Escape character
 ----------------
 
-Since we use special characters in regular expressions to match the
-beginning or end of a line or specify wild cards, we need a way to
-indicate that these characters are "normal" and we want to match the
-actual character such as a dollar sign or caret.
+Regular expressions utilize special characters like `^` to match the 
+beginning of a line, `$` for the end of a line, and `.` as a wildcard; 
+however, sometimes we want to match those characters literally. We 
+need a way to indicate that we want to match the actual character such
+as a caret symbol, dollar sign, or period.
 
 We can indicate that we want to simply match a character by prefixing
 that character with a backslash. For example, we can find money amounts
@@ -476,13 +456,13 @@ with the following regular expression.
 ~~~~ {.python}
 import re
 x = 'We just received $10.00 for cookies.'
-y = re.findall('\$[0-9.]+',x)
+y = re.findall(r'\$[0-9.]+',x)
 ~~~~
 
 Since we prefix the dollar sign with a backslash, it actually matches
 the dollar sign in the input string instead of matching the "end of
 line", and the rest of the regular expression matches one or more digits
-or the period character. *Note:* Inside square brackets,
+or the period character. Remember, as we saw above, inside square brackets,
 characters are not "special". So when we say `[0-9.]`, it really means
 digits or a period. Outside of square brackets, a period is the
 "wild-card" character and matches any character. Inside square brackets,
@@ -561,7 +541,8 @@ programming languages in one form or another.
 \index{grep}
 
 As a matter of fact, there is a command-line program built into Unix
-called *grep* (Generalized Regular Expression Parser)
+called *grep* (from the `g/re/p` command of the `ed` editor: Global
+Regular Expression Print)
 that does pretty much the same as the `search()` examples in
 this chapter. So if you have a Macintosh or Linux system, you can try
 the following commands in your command-line window.
@@ -580,8 +561,8 @@ experiment with the `grep` command a bit and read the
 documentation for `grep`, you will find some subtle
 differences between the regular expression support in Python and the
 regular expression support in `grep`. As an example,
-`grep` does not support the non-blank character
-`\S` so you will need to use the slightly more complex set
+some versions of `grep` do not support the non-blank character
+`\S`, so with those you will need to use the slightly more complex set
 notation `[^ ]`, which simply means match a character that is anything
 other than a space.
 
@@ -602,26 +583,26 @@ help> modules
 ~~~~
 
 If you know what module you want to use, you can use the
-`dir()` command to find the methods in the module as follows:
+`dir()` function to find the functions in the module as follows:
 
-~~~~ {.python .trinket}
+~~~~ {.python}
 >>> import re
 >>> dir(re)
-[.. 'compile', 'copy_reg', 'error', 'escape', 'findall',
-'finditer', 'match', 'purge', 'search', 'split', 'sre_compile',
-'sre_parse', 'sub', 'subn', 'sys', 'template']
+[.. 'compile', 'copyreg', 'enum', 'error', 'escape', 'findall',
+'finditer', 'fullmatch', 'functools', 'match', 'prefixmatch',
+'purge', 'search', 'split', 'sub', 'subn']
 ~~~~
 
-You can also get a small amount of documentation on a particular method
-using the dir command.
+You can also get a small amount of documentation on a particular function
+using the `help()` function combined with the desired function.
 
-~~~~ {.python .trinket}
+~~~~ {.python}
 >>> help (re.search)
 Help on function search in module re:
 
 search(pattern, string, flags=0)
     Scan through string looking for a match to the pattern, returning
-    a match object, or None if no match was found.
+    a Match object, or None if no match was found.
 >>>
 ~~~~
 
@@ -646,7 +627,8 @@ greedy matching
 grep
 :   A command available in most Unix systems that searches through text
     files looking for lines that match regular expressions. The command
-    name stands for "Generalized Regular Expression Parser".
+    name comes from `g/re/p`, a command of the `ed` editor that stands
+    for "Global Regular Expression Print".
 \index{grep}
 
 regular expression
@@ -663,10 +645,10 @@ wild card
 Exercises
 ---------
 
-**Exercise 1: Write a simple program to simulate the operation of the
+**Exercise 1:** Write a simple program to simulate the operation of the
 `grep` command on Unix. Ask the user to enter a regular
 expression and count the number of lines that matched the regular
-expression:**
+expression:
 
 ~~~~
 $ python grep.py
@@ -679,17 +661,17 @@ mbox.txt had 14368 lines that matched ^X-
 
 $ python grep.py
 Enter a regular expression: java$
-mbox.txt had 4175 lines that matched java$
+mbox.txt had 4218 lines that matched java$
 ~~~~
 
-**Exercise 2: Write a program to look for lines of the form:**
+**Exercise 2:** Write a program to look for lines of the form:
 
 ~~~~
 New Revision: 39772
 ~~~~
 
 **Extract the number from each of the lines using a regular expression
-and the `findall()` method. Compute the average of the
+and the `findall()` function. Compute the average of the
 numbers and print out the average as an integer.**
 
 ~~~~

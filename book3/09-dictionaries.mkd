@@ -2,13 +2,11 @@ Dictionaries
 ============
 
 \index{dictionary}
-\index{dictionary}
 
 \index{type!dict}
 \index{key}
 \index{key-value pair}
 \index{index}
-\index{}
 
 A *dictionary* is like a list, but more general. In a
 list, the index positions have to be integers; in a dictionary, the
@@ -29,7 +27,7 @@ avoid using it as a variable name.
 \index{dict function}
 \index{function!dict}
 
-~~~~ {.python .trinket}
+~~~~ {.python}
 >>> eng2sp = dict()
 >>> print(eng2sp)
 {}
@@ -55,25 +53,24 @@ pair with a colon between the key and value:
 ~~~~
 
 This output format is also an input format. For example, you can create
-a new dictionary with three items.  But if you print `eng2sp`, you might be surprised:
+a new dictionary with three items.
 
 ~~~~ {.python}
 >>> eng2sp = {'one': 'uno', 'two': 'dos', 'three': 'tres'}
 >>> print(eng2sp)
-{'one': 'uno', 'three': 'tres', 'two': 'dos'}
+{'one': 'uno', 'two': 'dos', 'three': 'tres'}
 ~~~~
 
-The order of the key-value pairs is not the same. In fact, if you type
-the same example on your computer, you might get a different result. In
-general, the order of items in a dictionary is unpredictable.
+Since Python 3.7 the order of key-value pairs is the same as their input 
+order, i.e. dictionaries are now ordered structures.
 
-But that's not a problem because the elements of a dictionary are never
+But that doesn't really matter because the elements of a dictionary are never
 indexed with integer indices. Instead, you use the keys to look up the
 corresponding values:
 
 ~~~~ {.python}
 >>> print(eng2sp['two'])
-'dos'
+dos
 ~~~~
 
 The key `'two'` always maps to the value "dos" so the order
@@ -86,6 +83,10 @@ If the key isn't in the dictionary, you get an exception:
 
 ~~~~ {.python}
 >>> print(eng2sp['four'])
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+    print(eng2sp['four'])
+          ~~~~~~^^^^^^^^
 KeyError: 'four'
 ~~~~
 
@@ -136,19 +137,23 @@ length of the list. For dictionaries, Python uses an algorithm called a
 `in` operator takes about the same amount of time no matter
 how many items there are in a dictionary. I won't explain why hash
 functions are so magical, but you can read more about it at
-[wikipedia.org/wiki/Hash\_table](https://wikipedia.org/wiki/Hash_table).
+[wikipedia.org/wiki/Hash\_table](https://wikipedia.org/wiki/Hash_table).^[If you
+do want to learn more about hash tables, there is a course at https://www.cc4e.com
+that explores how the programming language C implements a Python
+dictionary.]
 
 \index{hash table}
 \index{set membership}
 \index{membership!set}
 
-**Exercise 1: Download a copy of the file**
+**Exercise 1:** Download a copy of the file
+
 [www.py4e.com/code3/words.txt](http://www.py4e.com/code3/words.txt)
 
-**Write a program that reads the words in *words.txt* and
+Write a program that reads the words in *words.txt* and
 stores them as keys in a dictionary. It doesn't matter what the values
 are. Then you can use the `in` operator as a fast way to
-check whether a string is in the dictionary.**
+check whether a string is in the dictionary.
 
 Dictionary as a set of counters
 -------------------------------
@@ -186,7 +191,7 @@ for the letters that do appear.
 
 Here is what the code might look like:
 
-~~~~ {.python .trinket}
+~~~~ {.python}
 word = 'brontosaurus'
 d = dict()
 for c in word:
@@ -205,7 +210,7 @@ statistical term for a set of counters (or frequencies).
 \index{traversal}
 
 The `for` loop traverses the string. Each time through the
-loop, if the character `c` is not in the dictionary, we
+loop, if `c` is not in the dictionary, we
 create a new item with key `c` and the initial value 1 (since
 we have seen this letter once). If `c` is already in the
 dictionary we increment `d[c]`.
@@ -215,7 +220,7 @@ dictionary we increment `d[c]`.
 Here's the output of the program:
 
 ~~~~
-{'a': 1, 'b': 1, 'o': 2, 'n': 1, 's': 2, 'r': 2, 'u': 2, 't': 1}
+{'b': 1, 'r': 2, 'o': 2, 'n': 1, 't': 1, 's': 2, 'a': 1, 'u': 2}
 ~~~~
 
 The histogram indicates that the letters "a" and "b"
@@ -229,7 +234,7 @@ a default value. If the key appears in the dictionary, `get`
 returns the corresponding value; otherwise it returns the default value.
 For example:
 
-~~~~ {.python .trinket}
+~~~~ {.python}
 >>> counts = { 'chuck' : 1 , 'annie' : 42, 'jan': 100}
 >>> print(counts.get('jan', 0))
 100
@@ -298,25 +303,22 @@ The combination of the two nested loops ensures that we will count every
 word on every line of the input file.
 
 \VerbatimInput{../code3/count1.py}
-\begin{trinketfiles}
-../code3/romeo.txt
-\end{trinketfiles}
 
 In our `else` statement, we use the more compact alternative for incrementing a variable. `counts[word] += 1` is equivalent to `counts[word] = counts[word] + 1`. Either method can be used to change the value of a variable by any desired amount. Similar alternatives exist for `-=`, `*=`, and `/=`.
 
-When we run the program, we see a raw dump of all of the counts in
-unsorted hash order. (the *romeo.txt* file is available at
-[www.py4e.com/code3/romeo.txt](http://www.py4e.com/code3/romeo.txt))
+When we run the program, we see a raw dump of all of the counts,
+not in alphabetical order but in the order the words were added to the
+dictionary. (The *romeo.txt* file is available at
+[www.py4e.com/code3/romeo.txt](http://www.py4e.com/code3/romeo.txt).)
 
 ~~~~
 python count1.py
 Enter the file name: romeo.txt
-{'and': 3, 'envious': 1, 'already': 1, 'fair': 1,
-'is': 3, 'through': 1, 'pale': 1, 'yonder': 1,
-'what': 1, 'sun': 2, 'Who': 1, 'But': 1, 'moon': 1,
-'window': 1, 'sick': 1, 'east': 1, 'breaks': 1,
-'grief': 1, 'with': 1, 'light': 1, 'It': 1, 'Arise': 1,
-'kill': 1, 'the': 3, 'soft': 1, 'Juliet': 1}
+{'But': 1, 'soft': 1, 'what': 1, 'light': 1, 'through': 1, 'yonder': 1,
+'window': 1, 'breaks': 1, 'It': 1, 'is': 3, 'the': 3, 'east': 1, 'and': 3,
+'Juliet': 1, 'sun': 2, 'Arise': 1, 'fair': 1, 'kill': 1, 'envious': 1,
+'moon': 1, 'Who': 1, 'already': 1, 'sick': 1, 'pale': 1, 'with': 1,
+'grief': 1}
 ~~~~
 
 It is a bit inconvenient to look through the dictionary to find the most
@@ -343,12 +345,12 @@ for key in counts:
 Here's what the output looks like:
 
 ~~~~
-jan 100
 chuck 1
 annie 42
+jan 100
 ~~~~
 
-Again, the keys are in no particular order.
+Again, the keys are ordered.
 
 \index{idiom}
 
@@ -370,8 +372,8 @@ corresponding *value* for each key. Here's what the output
 looks like:
 
 ~~~~
-jan 100
 annie 42
+jan 100
 ~~~~
 
 We see only the entries with a value above 10.
@@ -390,6 +392,7 @@ counts = { 'chuck' : 1 , 'annie' : 42, 'jan': 100}
 lst = list(counts.keys())
 print(lst)
 lst.sort()
+print(lst)
 for key in lst:
     print(key, counts[key])
 ~~~~
@@ -397,14 +400,15 @@ for key in lst:
 Here's what the output looks like:
 
 ~~~~
-['jan', 'chuck', 'annie']
+['chuck', 'annie', 'jan']
+['annie', 'chuck', 'jan']
 annie 42
 chuck 1
 jan 100
 ~~~~
 
-First you see the list of keys in unsorted order that we get from the
-`keys` method. Then we see the key-value pairs in order from
+First you see the list of keys in non-alphabetical order that we get from the
+`keys` method. Then we see the key-value pairs in alphabetical order from
 the `for` loop.
 
 Advanced text parsing
@@ -423,7 +427,7 @@ Arise, fair sun, and kill the envious moon,
 Who is already sick and pale with grief,
 ~~~~
 
-Since the Python `split` function looks for spaces and treats
+Since the Python `split` method looks for spaces and treats
 words as tokens separated by spaces, we would treat the words "soft!"
 and "soft" as *different* words and create a separate dictionary entry
 for each word.
@@ -432,8 +436,8 @@ Also since the file has capitalization, we would treat "who" and "Who"
 as different words with different counts.
 
 We can solve both these problems by using the string methods
-`lower`, `punctuation`, and
-`translate`. The `translate` is the most subtle of
+`lower` and `translate` and the `punctuation` string from the
+`string` module. The `translate` is the most subtle of
 the methods. Here is the documentation for `translate`:
 
 `line.translate(str.maketrans(fromstr, tostr, deletestr))`
@@ -459,9 +463,6 @@ The parameters used by `translate` were different in Python 2.0.
 We make the following modifications to our program:
 
 \VerbatimInput{../code3/count2.py}
-\begin{trinketfiles}
-../code3/romeo-full.txt
-\end{trinketfiles}
 
 Part of learning the "Art of Python" or "Thinking Pythonically" is
 realizing that Python often has built-in capabilities for many common
@@ -473,11 +474,12 @@ The following is an abbreviated version of the output:
 
 ~~~~
 Enter the file name: romeo-full.txt
-{'swearst': 1, 'all': 6, 'afeard': 1, 'leave': 2, 'these': 2,
-'kinsmen': 2, 'what': 11, 'thinkst': 1, 'love': 24, 'cloak': 1,
-a': 24, 'orchard': 2, 'light': 5, 'lovers': 2, 'romeo': 40,
-'maiden': 1, 'whiteupturned': 1, 'juliet': 32, 'gentleman': 1,
-'it': 22, 'leans': 1, 'canst': 1, 'having': 1, ...}
+{'romeo': 40, 'and': 42, 'juliet': 32, 'act': 1, '2': 2, 'scene': 2,
+'ii': 1, 'capulets': 1, 'orchard': 2, 'enter': 1, 'he': 5, 'jests': 1,
+'at': 9, 'scars': 1, 'that': 30, 'never': 2, 'felt': 1, 'a': 24,
+'wound': 1, 'appears': 1, 'above': 6, 'window': 2, 'but': 18,
+'soft': 1, 'what': 11, 'light': 5, 'through': 2, 'yonder': 2,
+'breaks': 1, ...}
 ~~~~
 
 Looking through this output is still unwieldy and we can use Python to
@@ -541,13 +543,13 @@ dictionary
 :   A mapping from a set of keys to their corresponding values.
 \index{dictionary}
 
-hashtable
-:   The algorithm used to implement Python dictionaries.
-\index{hashtable}
-
 hash function
-:   A function used by a hashtable to compute the location for a key.
+:   A function used by a hash table to compute the location for a key.
 \index{hash function}
+
+hash table
+:   The algorithm used to implement Python dictionaries.
+\index{hash table}
 
 histogram
 :   A set of counters.
@@ -590,19 +592,19 @@ value
 Exercises
 ---------
 
-**Exercise 2: Write a program that categorizes each mail message by which
+**Exercise 2:** Write a program that categorizes each mail message by which
 day of the week the commit was done. To do this look for lines that
 start with "From", then look for the third word and keep a running count
 of each of the days of the week. At the end of the program print out the
-contents of your dictionary (order does not matter).**
+contents of your dictionary (order does not matter).
 
-**Sample Line:**
+Sample Line:
 
 ~~~~
 From stephen.marquard@uct.ac.za Sat Jan  5 09:14:16 2008
 ~~~~
 
-**Sample Execution:**
+Sample Execution:
 
 ~~~~
 python dow.py
@@ -610,9 +612,9 @@ Enter a file name: mbox-short.txt
 {'Fri': 20, 'Thu': 6, 'Sat': 1}
 ~~~~
 
-**Exercise 3: Write a program to read through a mail log, build a
+**Exercise 3:** Write a program to read through a mail log, build a
 histogram using a dictionary to count how many messages have come from
-each email address, and print the dictionary.**
+each email address, and print the dictionary.
 
 ~~~~
 Enter file name: mbox-short.txt
@@ -624,7 +626,10 @@ Enter file name: mbox-short.txt
 'ray@media.berkeley.edu': 1}
 ~~~~
 
-**Exercise 4: Add code to the above program to figure out who has the most messages in the file. After all the data has been read and the dictionary has been created, look through the dictionary using a maximum loop (see Chapter 5: Maximum and minimum loops) to find who has the most messages and print how many messages the person has.**
+**Exercise 4:** Add code to the above program to figure out who has sent the most messages in the file. After
+all the data has been read and the dictionary has been created, look through the
+dictionary using a maximum loop (see Chapter 5: Maximum and minimum loops) to find
+who has the most messages and print how many messages the person has.
 
 ~~~~
 Enter a file name: mbox-short.txt
@@ -634,10 +639,10 @@ Enter a file name: mbox.txt
 zqian@umich.edu 195
 ~~~~
 
-**Exercise 5: This program records the domain name (instead of the
+**Exercise 5:** This program records the domain name (instead of the
 address) where the message was sent from instead of who the mail came
 from (i.e., the whole email address). At the end of the program, print
-out the contents of your dictionary.**
+out the contents of your dictionary.
 
 ~~~~
 python schoolcount.py

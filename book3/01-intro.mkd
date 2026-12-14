@@ -43,7 +43,7 @@ most used word was used is very easy for the computer:
 
 ~~~~ {.python}
 python words.py
-Enter file:words.txt
+Enter file: words.txt
 to 16
 ~~~~
 
@@ -115,7 +115,7 @@ The high-level definitions of these parts are as follows:
     advantage of the secondary memory is that it can store information
     even when there is no power to the computer. Examples of secondary
     memory are disk drives or flash memory (typically found in USB
-    sticks and portable music players).
+    sticks and solid-state drives).
 
 -   The *Input and Output Devices* are simply our screen,
     keyboard, mouse, microphone, speaker, touchpad, etc. They are all of
@@ -198,10 +198,12 @@ Words and sentences
 -------------------
 
 \index{programming language}
+\index{reserved words}
 \index{language!programming}
+\index{keywords}
 
 Unlike human languages, the Python vocabulary is actually pretty small.
-We call this "vocabulary" the "reserved words". These are words that
+We call this "vocabulary" the "reserved words" or "keywords". These are words that
 have very special meaning to Python. When Python sees these words in a
 Python program, they have one and only one meaning to Python. Later as
 you write programs you will make up your own words that have meaning to
@@ -221,13 +223,13 @@ language between humans and cats has no reserved words^[<http://xkcd.com/231/>].
 The reserved words in the language where humans talk to Python include
 the following:
 
-    and       del       global      not       with
-    as        elif      if          or        yield
-    assert    else      import      pass      
-    break     except    in          raise
-    class     finally   is          return
-    continue  for       lambda      try
-    def       from      nonlocal    while    
+    False      await      else       import     pass
+    None       break      except     in         raise
+    True       class      finally    is         return
+    and        continue   for        lambda     try
+    as         def        from       nonlocal   while
+    assert     del        global     not        with
+    async      elif       if         or         yield
 
 That is it, and unlike a dog, Python is already completely trained. When
 you say "try", Python will try every time you say it without fail.
@@ -246,7 +248,7 @@ sentence. Our sentence starts with the function *print*
 followed by a string of text of our choosing enclosed in single quotes.
 The strings in the print statements are enclosed in quotes. Single
 quotes and double quotes do the same thing; most people use single
-quotes except in cases like this where a single quote (which is also an
+quotes except in cases where a single quote (which is also an
 apostrophe) appears in the string.
 
 Conversing with Python
@@ -269,8 +271,8 @@ somewhat as follows:
 \index{interactive mode}
 
 ~~~~ {.python}
-Python 3.5.1 (v3.5.1:37a07cee5969, Dec  6 2015, 01:54:25)
-[MSC v.1900 64 bit (AMD64)] on win32
+Python 3.15.2 (main, Oct 25 2026, 16:57:51)
+   [Clang 21.0.0 (clang-2100.3.34.2)] on darwin
 Type "help", "copyright", "credits" or "license" for more
 information.
 >>>
@@ -288,9 +290,9 @@ with the inhabitants of the planet:
 
 ~~~~ {.python}
 >>> I come in peace, please take me to your leader
-File "<stdin>", line 1
-  I come in peace, please take me to your leader
-       ^
+  File "<stdin>", line 1
+    I come in peace, please take me to your leader
+      ^^^^
 SyntaxError: invalid syntax
 >>>
 ~~~~
@@ -317,10 +319,10 @@ We have been waiting for you for a long time
 >>> print('Our legend says you will be very tasty with mustard')
 Our legend says you will be very tasty with mustard
 >>> print 'We will have a feast tonight unless you say
-File "<stdin>", line 1
-  print 'We will have a feast tonight unless you say
-                                                   ^
-SyntaxError: Missing parentheses in call to 'print'
+  File "<stdin>", line 1
+    print 'We will have a feast tonight unless you say
+          ^
+SyntaxError: unterminated string literal (detected at line 1)
 >>>
 ~~~~
 
@@ -348,13 +350,15 @@ with the inhabitants of Planet Python:
 ~~~~ {.python}
 >>> good-bye
 Traceback (most recent call last):
-File "<stdin>", line 1, in <module>
+  File "<stdin>", line 1, in <module>
+    good-bye
+    ^^^^
 NameError: name 'good' is not defined
 >>> if you don't mind, I need to leave
-File "<stdin>", line 1
-  if you don't mind, I need to leave
-           ^
-SyntaxError: invalid syntax
+  File "<stdin>", line 1
+    if you don't mind, I need to leave
+              ^
+SyntaxError: unterminated string literal (detected at line 1)
 >>> quit()
 ~~~~
 
@@ -486,7 +490,7 @@ program onto your system. In Windows, the executable machine code for
 Python itself is likely in a file with a name like:
 
 ~~~~
-C:\Python35\python.exe
+C:\Python315\python.exe
 ~~~~
 
 That is more than you really need to know to be a Python programmer, but
@@ -544,7 +548,7 @@ It might be easiest to understand what a program is by thinking about a
 problem that a program might be built to solve, and then looking at a
 program that would solve that problem.
 
-Lets say you are doing Social Computing research on Facebook posts and
+Let's say you are doing Social Computing research on Facebook posts and
 you are interested in the most frequently used word in a series of
 posts. You could print out the stream of Facebook posts and pore over
 the text looking for the most common word, but that would take a long
@@ -571,9 +575,6 @@ find the most common word in a text file. I wrote it, tested it, and now
 I am giving it to you to use so you can save some time.
 
 \VerbatimInput{../code3/words.py}
-\begin{trinketfiles}
-../code3/words.txt
-\end{trinketfiles}
 
 You don't even need to know Python to use this program. You will need to
 get through Chapter 10 of this book to fully understand the awesome
@@ -657,24 +658,27 @@ written programs and rejects them as "unfit" just to torment us.
 
 ~~~~ {.python}
 >>> primt 'Hello world!'
-File "<stdin>", line 1
-  primt 'Hello world!'
-                     ^
+  File "<stdin>", line 1
+    primt 'Hello world!'
+          ^^^^^^^^^^^^^^
 SyntaxError: invalid syntax
+
 >>> primt ('Hello world')
 Traceback (most recent call last):
-File "<stdin>", line 1, in <module>
-NameError: name 'primt' is not defined
+  File "<stdin>", line 1, in <module>
+    primt ('Hello world')
+    ^^^^^
+NameError: name 'primt' is not defined. Did you mean: 'print'?
 
 >>> I hate you Python!
-File "<stdin>", line 1
-  I hate you Python!
-       ^
+  File "<stdin>", line 1
+    I hate you Python!
+      ^^^^
 SyntaxError: invalid syntax
 >>> if you come out of there, I would teach you a lesson
-File "<stdin>", line 1
-  if you come out of there, I would teach you a lesson
-            ^
+  File "<stdin>", line 1
+    if you come out of there, I would teach you a lesson
+           ^^^^
 SyntaxError: invalid syntax
 >>>
 ~~~~
@@ -686,7 +690,7 @@ for help. It has looked at what you typed, and it simply cannot
 understand what you have entered.
 
 Python is much more like a dog, loving you unconditionally, having a few
-key words that it understands, looking you with a sweet look on its face
+key words that it understands, looking at you with a sweet look on its face
 (`>>>`), and waiting for you to say something it
 understands. When Python says "SyntaxError: invalid syntax", it is
 simply wagging its tail and saying, "You seemed to say something but I
@@ -753,7 +757,7 @@ running
     time to build scaffolding.
 
 ruminating
-:   Take some time to think! What kind of error is it: syntax, runtime,
+:   Take some time to think! What kind of error is it: syntax, logic,
     semantic? What information can you get from the error messages, or
     from the output of the program? What kind of error could cause the
     problem you're seeing? What did you change last, before the problem
@@ -944,38 +948,38 @@ source code
 Exercises
 ---------
 
-**Exercise 1: What is the function of the secondary memory in a computer?**
+**Exercise 1:** What is the function of the secondary memory in a computer?
 
 a\) Execute all of the computation and logic of the program\
 b) Retrieve web pages over the Internet\
 c) Store information for the long term, even beyond a power cycle\
 d) Take input from the user
 
-**Exercise 2: What is a program?**
+**Exercise 2:** What is a program?
 
-**Exercise 3: What is the difference between a compiler and an
-interpreter?**
+**Exercise 3:** What is the difference between a compiler and an
+interpreter?
 
-**Exercise 4: Which of the following contains "machine code"?**
+**Exercise 4:** Which of the following contains "machine code"?
 
 a\) The Python interpreter\
 b) The keyboard\
 c) Python source file\
 d) A word processing document
 
-**Exercise 5: What is wrong with the following code:**
+**Exercise 5:** What is wrong with the following code:
 
 ~~~~ {.python}
 >>> primt 'Hello world!'
-File "<stdin>", line 1
-  primt 'Hello world!'
-                     ^
+  File "<stdin>", line 1
+    primt 'Hello world!'
+          ^^^^^^^^^^^^^^
 SyntaxError: invalid syntax
 >>>
 ~~~~
 
-**Exercise 6: Where in the computer is a variable such as "x" stored after
-the following Python line finishes?**
+**Exercise 6:** Where in the computer is a variable such as "x" stored after
+the following Python line finishes?
 
 ~~~~ {.python}
 x = 123
@@ -987,23 +991,21 @@ c) Secondary Memory\
 d) Input Devices\
 e) Output Devices
 
-**Exercise 7: What will the following program print out:**
+**Exercise 7:** What will the following program print out:
 
 ~~~~ {.python}
 x = 43
-x = x + 1
+x = x - 1
 print(x)
 ~~~~
 
 a\) 43\
-b) 44\
-c) x + 1\
-d) Error because x = x + 1 is not possible mathematically
+b) 42\
+c) x - 1\
+d) Error because x = x - 1 is not possible mathematically
 
-**Exercise 8: Explain each of the following using an example of a human
+**Exercise 8:** Explain each of the following using an example of a human
 capability: (1) Central processing unit, (2) Main Memory, (3) Secondary
 Memory, (4) Input Device, and (5) Output Device. For example, "What is
-the human equivalent to a Central Processing Unit"?**
-
-**Exercise 9: How do you fix a "Syntax Error"?**
+the human equivalent to a Central Processing Unit"?
 

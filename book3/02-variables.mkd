@@ -31,7 +31,7 @@ python
 
 If you are not sure what type a value has, the interpreter can tell you.
 
-~~~~ {.python .trinket height="160"}
+~~~~ {.python height="160"}
 >>> type('Hello, World!')
 <class 'str'>
 >>> type(17)
@@ -52,7 +52,7 @@ point*.
 \index{float type}
 \index{class!float}
 
-~~~~ {.python .trinket height="120"}
+~~~~ {.python height="120"}
 >>> type(3.2)
 <class 'float'>
 ~~~~
@@ -62,7 +62,7 @@ they are in quotation marks like strings.
 
 \index{quotation mark}
 
-~~~~ {.python .trinket  height="160"}
+~~~~ {.python  height="160"}
 >>> type('17')
 <class 'str'>
 >>> type('3.2')
@@ -75,7 +75,7 @@ When you type a large integer, you might be tempted to use commas
 between groups of three digits, as in 1,000,000. This is
 not a legal integer in Python, but it is legal:
 
-~~~~ {.python .trinket height="120"}
+~~~~ {.python height="120"}
 >>> print(1,000,000)
 1 0 0
 ~~~~
@@ -160,12 +160,21 @@ writing library code for others to use.
 
 If you give a variable an illegal name, you get a syntax error:
 
-~~~~ {.python .trinket height="450"}
+~~~~ {.python height="450"}
 >>> 76trombones = 'big parade'
-SyntaxError: invalid syntax
+  File "<stdin>", line 1
+    76trombones = 'big parade'
+     ^
+SyntaxError: invalid decimal literal
 >>> more@ = 1000000
+  File "<stdin>", line 1
+    more@ = 1000000
+          ^
 SyntaxError: invalid syntax
 >>> class = 'Advanced Theoretical Zymurgy'
+  File "<stdin>", line 1
+    class = 'Advanced Theoretical Zymurgy'
+          ^
 SyntaxError: invalid syntax
 ~~~~
 
@@ -182,13 +191,13 @@ the structure of the program, and they cannot be used as variable names.
 Python reserves 35 keywords:
 
 ~~~~
-and       del       from      None      True
-as        elif      global    nonlocal  try
-assert    else      if        not       while
-break     except    import    or        with
-class     False     in        pass      yield
-continue  finally   is        raise     async
-def       for       lambda    return    await
+False      await      else       import     pass
+None       break      except     in         raise
+True       class      finally    is         return
+and        continue   for        lambda     try
+as         def        from       nonlocal   while
+assert     del        global     not        with
+async      elif       if         or         yield
 ~~~~
 
 You might want to keep this list handy. If the interpreter complains
@@ -255,17 +264,17 @@ minute/60
 (5+9)*(15-7)
 ~~~~
 
-There has been a change in the division operator between Python 2.x
-and Python 3.x.  In Python 3.x, the result of this division is a
+There has been a change in the division operator between Python 2
+and Python 3.  In Python 3, the result of this division is a
 floating point result:
 
-~~~~ {.python .trinket height="160"}
+~~~~ {.python height="160"}
 >>> minute = 59
 >>> minute/60
 0.9833333333333333
 ~~~~
 
-The division operator in Python 2.0 would divide two integers and 
+The division operator in Python 2 would divide two integers and 
 truncate the result to an integer:
 
 ~~~~ {.python}
@@ -274,19 +283,19 @@ truncate the result to an integer:
 0
 ~~~~
 
-To obtain the same answer in Python 3.0 use floored ( `//` integer) division.
+To obtain the same answer in Python 3 use floored ( `//` integer) division.
 
-~~~~ {.python .trinket  height="160"}
+~~~~ {.python  height="160"}
 >>> minute = 59
 >>> minute//60
 0
 ~~~~
 
-In Python 3.0 integer division functions much more as you would expect
+In Python 3 integer division functions much more as you would expect
 if you entered the expression on a calculator.
 
-\index{Python 3.0}
-\index{Python 2.0}
+\index{Python 3}
+\index{Python 2}
 \index{floating-point division}
 \index{division!floating-point}
 
@@ -319,8 +328,8 @@ But in a script, an expression all by itself doesn't do anything! This
 is a common source of confusion for beginners.
 
 
-**Exercise 1: Type the following statements in the Python interpreter to
-see what they do:**
+**Exercise 1:** Type the following statements in the Python interpreter to
+see what they do:
 
 ~~~~ {.python}
 5
@@ -379,7 +388,7 @@ remainder when the first operand is divided by the second. In Python,
 the modulus operator is a percent sign (`%`). The syntax is the same as
 for other operators:
 
-~~~~ {.python .trinket height="240"}
+~~~~ {.python height="240"}
 >>> quotient = 7 // 3
 >>> print(quotient)
 2
@@ -442,13 +451,13 @@ Asking the user for input
 
 Sometimes we would like to take the value for a variable from the user
 via their keyboard. Python provides a built-in function called
-`input` that gets input from the keyboard^[In Python 2.0, this function was named `raw_input`.]. 
+`input` that gets input from the keyboard^[In Python 2, this function was named `raw_input`.]. 
 When this function is
 called, the program stops and waits for the user to type something. When
 the user presses `Return` or `Enter`, the program
 resumes and `input` returns what the user typed as a string.
 
-\index{Python 2.0}
+\index{Python 2}
 
 ~~~~ {.python}
 >>> inp = input()
@@ -499,7 +508,12 @@ an error:
 What...is the airspeed velocity of an unladen swallow?
 What do you mean, an African or a European swallow?
 >>> int(speed)
-ValueError: invalid literal for int() with base 10:
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+    int(speed)
+    ~~~^^^^^^^
+ValueError: invalid literal for int() with
+base 10: 'What do you mean, an African or a European swallow?'
 ~~~~
 
 We will see how to handle this kind of error later.
@@ -605,7 +619,7 @@ While this all sounds great, and it is a very good idea to use mnemonic
 variable names, mnemonic variable names can get in the way of a
 beginning programmer's ability to parse and understand code. This is
 because beginning programmers have not yet memorized the reserved words
-(there are only 33 of them) and sometimes variables with names that are
+(there are only 35 of them) and sometimes variables with names that are
 too descriptive start to look like part of the language and not just
 well-chosen variable names.
 
@@ -679,21 +693,14 @@ without an operator:
 
 ~~~~ {.python}
 >>> bad name = 5
+  File "<stdin>", line 1
+    bad name = 5
+        ^^^^
 SyntaxError: invalid syntax
 ~~~~
 
-~~~~ {.python}
->>> month = 09
-  File "<stdin>", line 1
-    month = 09
-             ^
-SyntaxError: invalid token
-~~~~
-
 For syntax errors, the error messages don't help much. The most common
-messages are `SyntaxError: invalid syntax` and
-`SyntaxError: invalid token`, neither of which is very
-informative.
+messages are `SyntaxError: invalid syntax` which is not very informative.
 
 \index{error message}
 \index{use before def}
@@ -708,7 +715,11 @@ can happen if you spell a variable name wrong:
 ~~~~ {.python}
 >>> principal = 327.68
 >>> interest = principle * rate
-NameError: name 'principle' is not defined
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+    interest = principle * rate
+               ^^^^^^^^^
+NameError: name 'principle' is not defined. Did you mean: 'principal'?
 ~~~~
 
 Variables names are case sensitive, so `LaTeX` is not the
@@ -827,16 +838,16 @@ variable
 Exercises
 ---------
 
-**Exercise 2: Write a program that uses `input` to prompt a user for
-their name and then welcomes them.**
+**Exercise 2:** Write a program that uses `input` to prompt a user for
+their name and then welcomes them.
 
 ~~~~
 Enter your name: Chuck
 Hello Chuck
 ~~~~
 
-**Exercise 3: Write a program to prompt the user for hours and rate per
-hour to compute gross pay.**
+**Exercise 3:** Write a program to prompt the user for hours and rate per
+hour to compute gross pay.
 
 ~~~~
 Enter Hours: 35
@@ -849,7 +860,7 @@ the decimal place for now. If you want, you can play with the built-in
 Python `round` function to properly round the resulting pay
 to two decimal places.
 
-**Exercise 4: Assume that we execute the following assignment statements:**
+**Exercise 4:** Assume that we execute the following assignment statements:
 
 ~~~~
 width = 17
@@ -869,7 +880,7 @@ and the type (of the value of the expression).
 
 Use the Python interpreter to check your answers.
 
-**Exercise 5: Write a program which prompts the user for a Celsius
+**Exercise 5:** Write a program which prompts the user for a Celsius
 temperature, convert the temperature to Fahrenheit, and print out the
-converted temperature.**
+converted temperature.
 

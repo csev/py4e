@@ -1,3 +1,4 @@
+
 Using Databases and SQL
 =======================
 
@@ -33,8 +34,7 @@ uses the SQLite database internally as do many other products.
 <http://sqlite.org/>
 
 SQLite is well suited to some of the data manipulation problems that we
-see in Informatics such as the Twitter spidering application that we
-describe in this chapter.
+see in Informatics.
 
 Database concepts
 -----------------
@@ -52,12 +52,12 @@ row, and column are more formally referred to as
 *attribute*, respectively. We will use the less formal
 terms in this chapter.
 
-Database Browser for SQLite
----------------------------
+DB Browser for SQLite
+---------------------
 
 While this chapter will focus on using Python to work with data in
 SQLite database files, many operations can be done more conveniently
-using software called the *Database Browser for SQLite* which is freely available from:
+using software called the *DB Browser for SQLite* which is freely available from:
 
 <http://sqlitebrowser.org/>
 
@@ -98,7 +98,7 @@ Defining structure for your data up front may seem inconvenient at the
 beginning, but the payoff is fast access to your data even when the
 database contains a large amount of data.
 
-The code to create a database file and a table named `Tracks`
+The code to create a database file and a table named `Track`
 with two columns in the database is as follows:
 
 \index{sqlite3 module}
@@ -142,26 +142,26 @@ convention, we will show the SQL keywords in uppercase and the parts of
 the command that we are adding (such as the table and column names) will
 be shown in lowercase.
 
-The first SQL command removes the `Tracks` table from the
+The first SQL command removes the `Track` table from the
 database if it exists. This pattern is simply to allow us to run the
-same program to create the `Tracks` table over and over again
+same program to create the `Track` table over and over again
 without causing an error. Note that the `DROP TABLE` command
 deletes the table and all of its contents from the database (i.e., there
 is no "undo").
 
 ~~~~ {.python}
-cur.execute('DROP TABLE IF EXISTS Tracks ')
+cur.execute('DROP TABLE IF EXISTS Track ')
 ~~~~
 
-The second command creates a table named `Tracks` with a text
+The second command creates a table named `Track` with a text
 column named `title` and an integer column named
 `plays`.
 
 ~~~~ {.python}
-cur.execute('CREATE TABLE Tracks (title TEXT, plays INTEGER)')
+cur.execute('CREATE TABLE Track (title TEXT, plays INTEGER)')
 ~~~~
 
-Now that we have created a table named `Tracks`, we can put
+Now that we have created a table named `Track`, we can put
 some data into that table using the SQL `INSERT` operation.
 Again, we begin by making a connection to the database and obtaining the
 `cursor`. We can then execute SQL commands using the cursor.
@@ -195,7 +195,7 @@ loop through the rows in the `for` statement.
 The output of the program is as follows:
 
 ~~~~
-Tracks:
+Track:
 ('Thunderstruck', 20)
 ('My Way', 15)
 ~~~~
@@ -204,12 +204,7 @@ Tracks:
 
 Our `for` loop finds two rows, and each row is a Python tuple
 with the first value as the `title` and the second value as
-the number of `plays`. 
-
-*Note: You may see strings starting with `u'` in other books or on the Internet. 
-This was an indication in Python 2 that the strings are *Unicode* strings that are capable
-of storing non-Latin character sets. In Python 3, all strings are unicode
-strings by default.*
+the number of `plays`.
 
 At the very end of the program, we execute an SQL command to
 `DELETE` the rows we have just created so we can run the
@@ -225,6 +220,8 @@ database.
 Structured Query Language summary
 ---------------------------------
 
+\index{CRUD}
+\index{SQL!CRUD}
 So far, we have been using the Structured Query Language in our Python
 examples and have covered many of the basics of the SQL commands. In
 this section, we look at the SQL language in particular and give an
@@ -239,14 +236,14 @@ columns generally have a type such as text, numeric, or date data. When
 we create a table, we indicate the names and types of the columns:
 
 ~~~~ {.sql}
-CREATE TABLE Tracks (title TEXT, plays INTEGER)
+CREATE TABLE Track (title TEXT, plays INTEGER)
 ~~~~
 
 To insert a row into a table, we use the SQL `INSERT`
 command:
 
 ~~~~ {.sql}
-INSERT INTO Tracks (title, plays) VALUES ('My Way', 15)
+INSERT INTO Track (title, plays) VALUES ('My Way', 15)
 ~~~~
 
 The `INSERT` statement specifies the table name, then a list
@@ -262,7 +259,7 @@ optional `ORDER BY` clause to control the sorting of the
 returned rows.
 
 ~~~~ {.sql}
-SELECT * FROM Tracks WHERE title = 'My Way'
+SELECT * FROM Track WHERE title = 'My Way'
 ~~~~
 
 Using `*` indicates that you want the database to return all of the
@@ -278,15 +275,7 @@ You can request that the returned rows be sorted by one of the fields as
 follows:
 
 ~~~~ {.sql}
-SELECT title,plays FROM Tracks ORDER BY title
-~~~~
-
-To remove a row, you need a `WHERE` clause on an SQL
-`DELETE` statement. The `WHERE` clause determines
-which rows are to be deleted:
-
-~~~~ {.sql}
-DELETE FROM Tracks WHERE title = 'My Way'
+SELECT title,plays FROM Track ORDER BY title
 ~~~~
 
 It is possible to `UPDATE` a column or columns within one or
@@ -294,7 +283,7 @@ more rows in a table using the SQL `UPDATE` statement as
 follows:
 
 ~~~~ {.sql}
-UPDATE Tracks SET plays = 16 WHERE title = 'My Way'
+UPDATE Track SET plays = 16 WHERE title = 'My Way'
 ~~~~
 
 The `UPDATE` statement specifies a table and then a list of
@@ -305,253 +294,30 @@ rows that match the `WHERE` clause. If a `WHERE`
 clause is not specified, it performs the `UPDATE` on all of
 the rows in the table.
 
-These four basic SQL commands (INSERT, SELECT, UPDATE, and DELETE) allow
-the four basic operations needed to create and maintain data.
+To remove a row, you need a `WHERE` clause on an SQL
+`DELETE` statement. The `WHERE` clause determines
+which rows are to be deleted:
 
-Spidering Twitter using a database
-----------------------------------
-
-In this section, we will create a simple spidering program that will go
-through Twitter accounts and build a database of them. *Note: Be very
-careful when running this program. You do not want to pull too much data
-or run the program for too long and end up having your Twitter access
-shut off.*
-
-One of the problems of any kind of spidering program is that it needs to
-be able to be stopped and restarted many times and you do not want to
-lose the data that you have retrieved so far. You don't want to always
-restart your data retrieval at the very beginning so we want to store
-data as we retrieve it so our program can start back up and pick up
-where it left off.
-
-We will start by retrieving one person's Twitter friends and their
-statuses, looping through the list of friends, and adding each of the
-friends to a database to be retrieved in the future. After we process
-one person's Twitter friends, we check in our database and retrieve one
-of the friends of the friend. We do this over and over, picking an
-"unvisited" person, retrieving their friend list, and adding friends we
-have not seen to our list for a future visit.
-
-We also track how many times we have seen a particular friend in the
-database to get some sense of their "popularity".
-
-By storing our list of known accounts and whether we have retrieved the
-account or not, and how popular the account is in a database on the disk
-of the computer, we can stop and restart our program as many times as we
-like.
-
-This program is a bit complex. It is based on the code from the exercise
-earlier in the book that uses the Twitter API.
-
-Here is the source code for our Twitter spidering application:
-
-\VerbatimInput{../code3/twspider.py}
-
-Our database is stored in the file `spider.sqlite` and it
-has one table named `Twitter`. Each row in the
-`Twitter` table has a column for the account name, whether we
-have retrieved the friends of this account, and how many times this
-account has been "friended".
-
-In the main loop of the program, we prompt the user for a Twitter
-account name or "quit" to exit the program. If the user enters a Twitter
-account, we retrieve the list of friends and statuses for that user and
-add each friend to the database if not already in the database. If the
-friend is already in the list, we add 1 to the `friends`
-field in the row in the database.
-
-If the user presses enter, we look in the database for the next Twitter
-account that we have not yet retrieved, retrieve the friends and
-statuses for that account, add them to the database or update them, and
-increase their `friends` count.
-
-Once we retrieve the list of friends and statuses, we loop through all
-of the `user` items in the returned JSON and retrieve the
-`screen_name` for each user. Then we use the `SELECT`
-statement to see if we already have stored this particular `screen_name`
-in the database and retrieve the friend count (`friends`) if
-the record exists.
-
-~~~~ {.python}
-countnew = 0
-countold = 0
-for u in js['users'] :
-    friend = u['screen_name']
-    print(friend)
-    cur.execute('SELECT friends FROM Twitter WHERE name = ? LIMIT 1',
-        (friend, ) )
-    try:
-        count = cur.fetchone()[0]
-        cur.execute('UPDATE Twitter SET friends = ? WHERE name = ?',
-            (count+1, friend) )
-        countold = countold + 1
-    except:
-        cur.execute('''INSERT INTO Twitter (name, retrieved, friends)
-            VALUES ( ?, 0, 1 )''', ( friend, ) )
-        countnew = countnew + 1
-print('New accounts=',countnew,' revisited=',countold)
-conn.commit()
+~~~~ {.sql}
+DELETE FROM Track WHERE title = 'My Way'
 ~~~~
 
-Once the cursor executes the `SELECT` statement, we must
-retrieve the rows. We could do this with a `for` statement,
-but since we are only retrieving one row (`LIMIT 1`), we can
-use the `fetchone()` method to fetch the first (and only) row
-that is the result of the `SELECT` operation. Since
-`fetchone()` returns the row as a *tuple*
-(even though there is only one field), we take the first value from the
-tuple using to get the current friend count into the variable
-`count`.
+\index{CRUD}
+\index{SQL!CRUD}
+These four basic SQL commands (`INSERT`, `SELECT`, `UPDATE`, and `DELETE`) allow
+the four basic operations needed to create and maintain data.  We use
+"CRUD" (Create, Read, Update, and Delete) to capture all these
+concepts in a single term.^[Yes there is a disconnect between "CRUD"
+term and the first letters of the four SQL statements that implement
+"CRUD".  A possible explanation might be to claim that "CRUD" is the
+"concept" and SQL is the implementation.  Another possible explanation
+is that "CRUD" is more fun to say than "ISUD".]
 
-If this retrieval is successful, we use the SQL `UPDATE`
-statement with a `WHERE` clause to add 1 to the
-`friends` column for the row that matches the friend's
-account. Notice that there are two placeholders (i.e., question marks)
-in the SQL, and the second parameter to the `execute()` is a
-two-element tuple that holds the values to be substituted into the SQL
-in place of the question marks.
+Multiple tables and basic data modeling
+---------------------------------------
 
-If the code in the `try` block fails, it is probably because
-no record matched the `WHERE name = ?` clause on the SELECT
-statement. So in the `except` block, we use the SQL
-`INSERT` statement to add the friend's `screen_name` to the
-table with an indication that we have not yet retrieved the
-`screen_name` and set the friend count to zero.
-
-So the first time the program runs and we enter a Twitter account, the
-program runs as follows:
-
-~~~~
-Enter a Twitter account, or quit: drchuck
-Retrieving http://api.twitter.com/1.1/friends ...
-New accounts= 20  revisited= 0
-Enter a Twitter account, or quit: quit
-~~~~
-
-Since this is the first time we have run the program, the database is
-empty and we create the database in the file `spider.sqlite`
-and add a table named `Twitter` to the database. Then we
-retrieve some friends and add them all to the database since the
-database is empty.
-
-At this point, we might want to write a simple database dumper to take a
-look at what is in our `spider.sqlite` file:
-
-\VerbatimInput{../code3/twdump.py}
-
-This program simply opens the database and selects all of the columns of
-all of the rows in the table `Twitter`, then loops through
-the rows and prints out each row.
-
-If we run this program after the first execution of our Twitter spider
-above, its output will be as follows:
-
-~~~~
-('opencontent', 0, 1)
-('lhawthorn', 0, 1)
-('steve_coppin', 0, 1)
-('davidkocher', 0, 1)
-('hrheingold', 0, 1)
-...
-20 rows.
-~~~~
-
-We see one row for each `screen_name`, that we have not retrieved the
-data for that `screen_name`, and everyone in the database has one
-friend.
-
-Now our database reflects the retrieval of the friends of our first
-Twitter account (*drchuck*). We can run the program again
-and tell it to retrieve the friends of the next "unprocessed" account by
-simply pressing enter instead of a Twitter account as follows:
-
-~~~~
-Enter a Twitter account, or quit:
-Retrieving http://api.twitter.com/1.1/friends ...
-New accounts= 18  revisited= 2
-Enter a Twitter account, or quit:
-Retrieving http://api.twitter.com/1.1/friends ...
-New accounts= 17  revisited= 3
-Enter a Twitter account, or quit: quit
-~~~~
-
-Since we pressed enter (i.e., we did not specify a Twitter account), the
-following code is executed:
-
-~~~~ {.python}
-if ( len(acct) < 1 ) :
-    cur.execute('SELECT name FROM Twitter WHERE retrieved = 0 LIMIT 1')
-    try:
-        acct = cur.fetchone()[0]
-    except:
-        print('No unretrieved twitter accounts found')
-        continue
-~~~~
-
-We use the SQL `SELECT` statement to retrieve the name of the
-first (`LIMIT 1`) user who still has their "have we retrieved
-this user" value set to zero. We also use the `fetchone()[0]`
-pattern within a try/except block to either extract a `screen_name` from
-the retrieved data or put out an error message and loop back up.
-
-If we successfully retrieved an unprocessed `screen_name`, we retrieve
-their data as follows:
-
-~~~~ {.python}
-url=twurl.augment(TWITTER_URL,{'screen_name': acct,'count': '20'})
-print('Retrieving', url)
-connection = urllib.urlopen(url)
-data = connection.read()
-js = json.loads(data)
-
-cur.execute('UPDATE Twitter SET retrieved=1 WHERE name = ?',(acct, ))
-~~~~
-
-Once we retrieve the data successfully, we use the `UPDATE`
-statement to set the `retrieved` column to 1 to indicate that
-we have completed the retrieval of the friends of this account. This
-keeps us from retrieving the same data over and over and keeps us
-progressing forward through the network of Twitter friends.
-
-If we run the friend program and press enter twice to retrieve the next
-unvisited friend's friends, then run the dumping program, it will give
-us the following output:
-
-~~~~
-('opencontent', 1, 1)
-('lhawthorn', 1, 1)
-('steve_coppin', 0, 1)
-('davidkocher', 0, 1)
-('hrheingold', 0, 1)
-...
-('cnxorg', 0, 2)
-('knoop', 0, 1)
-('kthanos', 0, 2)
-('LectureTools', 0, 1)
-...
-55 rows.
-~~~~
-
-We can see that we have properly recorded that we have visited
-`lhawthorn` and `opencontent`. Also the accounts
-`cnxorg` and `kthanos` already have two followers.
-Since we now have retrieved the friends of three people
-(`drchuck`, `opencontent`, and
-`lhawthorn`) our table has 55 rows of friends to retrieve.
-
-Each time we run the program and press enter it will pick the next
-unvisited account (e.g., the next account will be `steve_coppin`),
-retrieve their friends, mark them as retrieved, and for each of the
-friends of `steve_coppin` either add them to the end of the database or
-update their friend count if they are already in the database.
-
-Since the program's data is all stored on disk in a database, the
-spidering activity can be suspended and resumed as many times as you
-like with no loss of data.
-
-Basic data modeling
--------------------
-
+\index{Data Modeling}
+\index{Relational Model}
 The real power of a relational database is when we create multiple
 tables and make links between those tables. The act of deciding how to
 break up your application data into multiple tables and establishing the
@@ -565,414 +331,838 @@ section. For more detail on data modeling you can start with:
 
 <http://en.wikipedia.org/wiki/Relational_model>
 
-Let's say for our Twitter spider application, instead of just counting a
-person's friends, we wanted to keep a list of all of the incoming
-relationships so we could find a list of everyone who is following a
-particular account.
-
-Since everyone will potentially have many accounts that follow them, we
-cannot simply add a single column to our `Twitter` table. So
-we create a new table that keeps track of pairs of friends. The
-following is a simple way of making such a table:
+\index{SQL!CREATE}
+Let's say for our tracks database we wanted to track the name of the
+`artist` for each track in addition to the `title` and number of
+plays for each track.  A simple approach might be to simply add another
+column to the database called `artist` and put the name of the artist
+in the column as follows:
 
 ~~~~ {.sql}
-CREATE TABLE Pals (from_friend TEXT, to_friend TEXT)
+DROP TABLE IF EXISTS Track;
+CREATE TABLE Track (title TEXT, plays INTEGER, artist TEXT);
 ~~~~
 
-Each time we encounter a person who `drchuck` is following,
-we would insert a row of the form:
+Then we could insert a few tracks into our table.
 
 ~~~~ {.sql}
-INSERT INTO Pals (from_friend,to_friend) VALUES ('drchuck', 'lhawthorn')
+INSERT INTO Track (title, plays, artist)
+    VALUES ('My Way', 15, 'Frank Sinatra');
+INSERT INTO Track (title, plays, artist)
+    VALUES ('New York', 25, 'Frank Sinatra');
 ~~~~
 
-As we are processing the 20 friends from the `drchuck`
-Twitter feed, we will insert 20 records with "drchuck" as the first
-parameter so we will end up duplicating the string many times in the
-database.
+If we were to look at our data with a `SELECT * FROM Track` statement,
+it looks like we have done a fine job.
 
-This duplication of string data violates one of the best practices for
-*database normalization* which basically states that we
-should never put the same string data in the database more than once. If
-we need the data more than once, we create a numeric
-*key* for the data and reference the actual data using
-this key.
+~~~~
+sqlite> SELECT * FROM Track;
+My Way|15|Frank Sinatra
+New York|25|Frank Sinatra
+sqlite>
+~~~~
 
-In practical terms, a string takes up a lot more space than an integer
-on the disk and in the memory of our computer, and takes more processor
-time to compare and sort. If we only have a few hundred entries, the
-storage and processor time hardly matters. But if we have a million
-people in our database and a possibility of 100 million friend links, it
-is important to be able to scan data as quickly as possible.
+We have made a *very bad error* in our data modeling.   We have violated the rules
+of *database normalization*.
 
-We will store our Twitter accounts in a table named `People`
-instead of the `Twitter` table used in the previous example.
-The `People` table has an additional column to store the
-numeric key associated with the row for this Twitter user. SQLite has a
-feature that automatically adds the key value for any row we insert into
-a table using a special type of data column (`INTEGER PRIMARY
-KEY`).
+<https://en.wikipedia.org/wiki/Database_normalization>
 
-We can create the `People` table with this additional
-`id` column as follows:
+\index{Database Normalization}
+\index{Data Normalization}
+While database normalization seems very complex on the surface and contains a lot
+of mathematical justifications, for now we can reduce it all into one simple rule that
+we will follow.
+
+\index{Data Replication}
+We should never put the same string data in a column more than once. If
+we need the data more than once, we create a numeric *key* for the data and
+reference the actual data using this key. Especially if the multiple
+entries refer to the same object.
+
+To demonstrate the slippery slope we are going down by assigning string columns
+to our database model, think about how we would change the data model if we
+wanted to keep track of the eye color of our artists?  Would we do this?
 
 ~~~~ {.sql}
-CREATE TABLE People
-    (id INTEGER PRIMARY KEY, name TEXT UNIQUE, retrieved INTEGER)
+DROP TABLE IF EXISTS Track;
+CREATE TABLE Track (title TEXT, plays INTEGER,
+    artist TEXT, eyes TEXT);
+INSERT INTO Track (title, plays, artist, eyes)
+    VALUES ('My Way', 15, 'Frank Sinatra', 'Blue');
+INSERT INTO Track (title, plays, artist, eyes)
+    VALUES ('New York', 25, 'Frank Sinatra', 'Blue');
 ~~~~
 
-Notice that we are no longer maintaining a friend count in each row of
-the `People` table. When we select `INTEGER PRIMARY
-KEY` as the type of our `id` column, we are indicating
-that we would like SQLite to manage this column and assign a unique
-numeric key to each row we insert automatically. We also add the keyword
-`UNIQUE` to indicate that we will not allow SQLite to insert
-two rows with the same value for `name`.
+Since Frank Sinatra recorded over 1200 songs, are we really going
+to put the string `'Blue'` in 1200 rows in our `Track` table?  And
+what would happen if we decided his eye color was `'Light Blue'`? Something
+just does not feel right.
 
-Now instead of creating the table `Pals` above, we create a
-table called `Follows` with two integer columns `from_id` and
-`to_id` and a constraint on the table that the *combination* of
-`from_id` and `to_id` must be unique in this table (i.e., we cannot
-insert duplicate rows) in our database.
+The correct solution is to create a table
+for each `Artist` and store all the data about the artist in
+that table.  And then somehow we need to make a connection between
+a row in the `Track` table to a row in the `Artist` table.  Perhaps
+we could call this "link" between two "tables" a "relationship" between
+two tables. And that is exactly what database experts decided to call all these
+links.
+
+Let's make an `Artist` table as follows:
 
 ~~~~ {.sql}
-CREATE TABLE Follows
-    (from_id INTEGER, to_id INTEGER, UNIQUE(from_id, to_id) )
+DROP TABLE IF EXISTS Artist;
+CREATE TABLE Artist (name TEXT, eyes TEXT);
+INSERT INTO Artist (name, eyes)
+   VALUES ('Frank Sinatra', 'blue');
 ~~~~
 
-When we add `UNIQUE` clauses to our tables, we are
-communicating a set of rules that we are asking the database to enforce
-when we attempt to insert records. We are creating these rules as a
-convenience in our programs, as we will see in a moment. The rules both
-keep us from making mistakes and make it simpler to write some of our
-code.
+\index{primary key}
+Now we have two tables but we need a way to *link* rows in the two tables.
+To do this, we need what we call 'keys'.  These keys will just be integer numbers
+that we can use to look up a row in a different table.  If we are going to make
+links to rows inside of a table, we need to add a *primary key* to the rows in the
+table.  By convention we usually name the primary key column `id`.  So our
+`Artist` table looks as follows:
 
-In essence, in creating this `Follows` table, we are
-modelling a "relationship" where one person "follows" someone else and
-representing it with a pair of numbers indicating that (a) the people
-are connected and (b) the direction of the relationship.
-
-![Relationships Between Tables](height=3.5in@figs2/twitter)
-
-Programming with multiple tables
---------------------------------
-
-We will now redo the Twitter spider program using two tables, the
-primary keys, and the key references as described above. Here is the
-code for the new version of the program:
-
-\VerbatimInput{../code3/twfriends.py}
-
-This program is starting to get a bit complicated, but it illustrates
-the patterns that we need to use when we are using integer keys to link
-tables. The basic patterns are:
-
-1.  Create tables with primary keys and constraints.
-
-2.  When we have a logical key for a person (i.e., account name) and we
-    need the `id` value for the person, depending on whether
-    or not the person is already in the `People` table we
-    either need to: (1) look up the person in the `People`
-    table and retrieve the `id` value for the person or (2)
-    add the person to the `People` table and get the
-    `id` value for the newly added row.
-
-3.  Insert the row that captures the "follows" relationship.
-
-We will cover each of these in turn.
-
-### Constraints in database tables
-
-As we design our table structures, we can tell the database system that
-we would like it to enforce a few rules on us. These rules help us from
-making mistakes and introducing incorrect data into out tables. When we
-create our tables:
-
-~~~~ {.python}
-cur.execute('''CREATE TABLE IF NOT EXISTS People
-    (id INTEGER PRIMARY KEY, name TEXT UNIQUE, retrieved INTEGER)''')
-cur.execute('''CREATE TABLE IF NOT EXISTS Follows
-    (from_id INTEGER, to_id INTEGER, UNIQUE(from_id, to_id))''')
+~~~~ {.sql}
+DROP TABLE IF EXISTS Artist;
+CREATE TABLE Artist (id INTEGER, name TEXT, eyes TEXT);
+INSERT INTO Artist (id, name, eyes)
+   VALUES (42, 'Frank Sinatra', 'blue');
 ~~~~
 
-We indicate that the `name` column in the `People`
-table must be `UNIQUE`. We also indicate that the combination
-of the two numbers in each row of the `Follows` table must be
-unique. These constraints keep us from making mistakes such as adding
-the same relationship more than once.
+Now we have a row in the table for `'Frank Sinatra'` (and his eye color) and
+a primary key of `42` to use to link our tracks to him.  So we alter our
+Track table as follows:
 
-We can take advantage of these constraints in the following code:
-
-~~~~ {.python}
-cur.execute('''INSERT OR IGNORE INTO People (name, retrieved)
-    VALUES ( ?, 0)''', ( friend, ) )
+~~~~ {.sql}
+DROP TABLE IF EXISTS Track;
+CREATE TABLE Track (title TEXT, plays INTEGER,
+    artist_id INTEGER);
+INSERT INTO Track (title, plays, artist_id)
+    VALUES ('My Way', 15, 42);
+INSERT INTO Track (title, plays, artist_id)
+    VALUES ('New York', 25, 42);
 ~~~~
 
-We add the `OR IGNORE` clause to our `INSERT`
-statement to indicate that if this particular `INSERT` would
-cause a violation of the "`name` must be unique" rule, the
-database system is allowed to ignore the `INSERT`. We are
-using the database constraint as a safety net to make sure we don't
-inadvertently do something incorrect.
+\index{Foreign key}
+The `artist_id` column is an integer, and by naming convention is 
+a *foreign key* pointing at a *primary* key in the `Artist` table.
+We call it a foreign key because it is pointing to a row in a different
+table.
 
-Similarly, the following code ensures that we don't add the exact same
-`Follows` relationship twice.
+\index{SQL!JOIN}
+\index{SQL!ON}
+Now we are following the rules of database normalization, but when we
+want to get data out of our database, we don't want to see the 42, we
+want to see the name and eye color of the artist.  To do this we use the
+`JOIN` keyword in our SELECT statement.
 
-~~~~ {.python}
-cur.execute('''INSERT OR IGNORE INTO Follows
-    (from_id, to_id) VALUES (?, ?)''', (id, friend_id) )
+~~~~ {.sql}
+SELECT title, plays, name, eyes
+FROM Track JOIN Artist
+ON Track.artist_id = Artist.id;
 ~~~~
 
-Again, we simply tell the database to ignore our attempted
-`INSERT` if it would violate the uniqueness constraint that
-we specified for the `Follows` rows.
+The `JOIN` clause includes an `ON` condition that defines how the rows are
+to be connected.  For each row in `Track` add the data from `Artist` from
+the row where `artist_id` in the `Track` table matches the `id` from the `Artist`
+table.
 
-### Retrieve and/or insert a record
-
-When we prompt the user for a Twitter account, if the account exists, we
-must look up its `id` value. If the account does not yet
-exist in the `People` table, we must insert the record and
-get the `id` value from the inserted row.
-
-This is a very common pattern and is done twice in the program above.
-This code shows how we look up the `id` for a friend's
-account when we have extracted a `screen_name` from a `user`
-node in the retrieved Twitter JSON.
-
-Since over time it will be increasingly likely that the account will
-already be in the database, we first check to see if the
-`People` record exists using a `SELECT` statement.
-
-If all goes well^[In general, when a sentence starts with "if all goes well" you
-will find that the code needs to use try/except.] inside 
-the `try` section, we retrieve
-the record using `fetchone()` and then retrieve the first
-(and only) element of the returned tuple and store it in `friend_id`.
-
-If the `SELECT` fails, the `fetchone()[0]` code
-will fail and control will transfer into the `except`
-section.
-
-~~~~ {.python}
-    friend = u['screen_name']
-    cur.execute('SELECT id FROM People WHERE name = ? LIMIT 1',
-        (friend, ) )
-    try:
-        friend_id = cur.fetchone()[0]
-        countold = countold + 1
-    except:
-        cur.execute('''INSERT OR IGNORE INTO People (name, retrieved)
-            VALUES ( ?, 0)''', ( friend, ) )
-        conn.commit()
-        if cur.rowcount != 1 :
-            print('Error inserting account:',friend)
-            continue
-        friend_id = cur.lastrowid
-        countnew = countnew + 1
-~~~~
-
-If we end up in the `except` code, it simply means that the
-row was not found, so we must insert the row. We use `INSERT OR
-IGNORE` just to avoid errors and then call `commit()`
-to force the database to really be updated. After the write is done, we
-can check the `cur.rowcount` to see how many rows were
-affected. Since we are attempting to insert a single row, if the number
-of affected rows is something other than 1, it is an error.
-
-If the `INSERT` is successful, we can look at
-`cur.lastrowid` to find out what value the database assigned
-to the `id` column in our newly created row.
-
-### Storing the friend relationship
-
-Once we know the key value for both the Twitter user and the friend in
-the JSON, it is a simple matter to insert the two numbers into the
-`Follows` table with the following code:
-
-~~~~ {.python}
-cur.execute('INSERT OR IGNORE INTO Follows (from_id, to_id) VALUES (?, ?)',
-    (id, friend_id) )
-~~~~
-
-Notice that we let the database take care of keeping us from
-"double-inserting" a relationship by creating the table with a
-uniqueness constraint and then adding `OR IGNORE` to our
-`INSERT` statement.
-
-Here is a sample execution of this program:
+The output would be:
 
 ~~~~
-Enter a Twitter account, or quit:
-No unretrieved Twitter accounts found
-Enter a Twitter account, or quit: drchuck
-Retrieving http://api.twitter.com/1.1/friends ...
-New accounts= 20  revisited= 0
-Enter a Twitter account, or quit:
-Retrieving http://api.twitter.com/1.1/friends ...
-New accounts= 17  revisited= 3
-Enter a Twitter account, or quit:
-Retrieving http://api.twitter.com/1.1/friends ...
-New accounts= 17  revisited= 3
-Enter a Twitter account, or quit: quit
+My Way|15|Frank Sinatra|blue
+New York|25|Frank Sinatra|blue
 ~~~~
 
-We started with the `drchuck` account and then let the
-program automatically pick the next two accounts to retrieve and add to
-our database.
+While it might seem a little clunky and your instincts might tell you that
+it would be faster just to keep the data in one table, it turns out
+the limit on database performance is how much data needs to be scanned
+when retrieving a query.  While the details are very complex, integers
+are a lot smaller than strings (especially Unicode) and far quicker
+to move and compare.
 
-The following is the first few rows in the `People` and
-`Follows` tables after this run is completed:
-
-~~~~
-People:
-(1, 'drchuck', 1)
-(2, 'opencontent', 1)
-(3, 'lhawthorn', 1)
-(4, 'steve_coppin', 0)
-(5, 'davidkocher', 0)
-55 rows.
-Follows:
-(1, 2)
-(1, 3)
-(1, 4)
-(1, 5)
-(1, 6)
-60 rows.
-~~~~
-
-You can see the `id`, `name`, and
-`visited` fields in the `People` table and you see
-the numbers of both ends of the relationship in the `Follows`
-table. In the `People` table, we can see that the first three
-people have been visited and their data has been retrieved. The data in
-the `Follows` table indicates that `drchuck` (user
-1) is a friend to all of the people shown in the first five rows. This
-makes sense because the first data we retrieved and stored was the
-Twitter friends of `drchuck`. If you were to print more rows
-from the `Follows` table, you would see the friends of users
-2 and 3 as well.
-
-Three kinds of keys
+Data model diagrams
 -------------------
 
-Now that we have started building a data model putting our data into
-multiple linked tables and linking the rows in those tables using
-*keys*, we need to look at some terminology around keys.
-There are generally three kinds of keys used in a database model.
+\index{Data model diagrams}
+\index{Entity-Relationship diagrams}
+While our `Track` and `Artist` database design is simple
+with just two tables and a single
+one-to-many relationship, these data models can get complicated quickly
+and are easier to understand if we can make a graphical representation
+of our data model.
 
--   A *logical key* is a key that the "real world" might
-    use to look up a row. In our example data model, the
-    `name` field is a logical key. It is the screen name for
-    the user and we indeed look up a user's row several times in the
-    program using the `name` field. You will often find that
-    it makes sense to add a `UNIQUE` constraint to a logical
-    key. Since the logical key is how we look up a row from the outside
-    world, it makes little sense to allow multiple rows with the same
-    value in the table.
+![A Verbose One-to-Many Data Model\label{figvrbo2m}](height=1.5in@../images/one-to-many-verbose)
 
--   A *primary key* is usually a number that is assigned
-    automatically by the database. It generally has no meaning outside
-    the program and is only used to link rows from different tables
-    together. When we want to look up a row in a table, usually
-    searching for the row using the primary key is the fastest way to
-    find the row. Since primary keys are integer numbers, they take up
-    very little storage and can be compared or sorted very quickly. In
-    our data model, the `id` field is an example of a primary
-    key.
+\index{Crow's Foot diagrams}
+While there are many graphical representations of data models, we will use
+one of the "classic" approaches, called "Crow's Foot Diagrams" as shown in Figure \ref{figvrbo2m}.
+Each table is shown as a box with the name of the table and its columns.  Then where there
+is a relationship between two tables a line is drawn connecting the tables with
+a notation added to the end of each line indicating the nature of the relationship.
 
--   A *foreign key* is usually a number that points to
-    the primary key of an associated row in a different table. An
-    example of a foreign key in our data model is the `from_id`.
+<https://en.wikipedia.org/wiki/Entity-relationship_model>
 
-We are using a naming convention of always calling the primary key field
-name `id` and appending the suffix `_id` to any field name
-that is a foreign key.
+In this case, "many" tracks can be associated with each artist.  So the track end
+is shown with the crow's foot spread out indicating it is the "many" end.  The
+artist end is shown with a vertical line that indicates "one".  There will be "many"
+artists in general, but the important aspect is that for each artist there will be
+many tracks.  And each of those artists may be associated with multiple tracks.
 
-Using JOIN to retrieve data
----------------------------
+\index{foreign key}
+You will note that the column that holds the *foreign key* like `artist_id` is on
+the "many" end and the *primary key* is at the "one" end.
 
-Now that we have followed the rules of database normalization and have
-data separated into two tables, linked together using primary and
-foreign keys, we need to be able to build a `SELECT` that
-reassembles the data across the tables.
+Since the pattern of foreign and primary key placement is so consistent and
+follows the "many" and "one" ends of the lines, we never include
+either the primary or foreign key columns in our diagram of the data model
+as shown in the second diagram in Figure \ref{figo2m}.
+The columns are thought of as "implementation detail" to capture the nature of
+the relationship details and not an essential part of the data being modeled.
 
-SQL uses the `JOIN` clause to reconnect these tables. In the
-`JOIN` clause you specify the fields that are used to
-reconnect the rows between the tables.
+![A Succinct One-to-Many Data Model\label{figo2m}](height=1.5in@../images/one-to-many)
 
-The following is an example of a `SELECT` with a
-`JOIN` clause:
+
+Automatically creating primary keys
+-----------------------------------
+
+\index{Primary key}
+\index{Auto increment}
+\index{SQL!UNIQUE}
+In the above example, we arbitrarily assigned Frank the primary key of 42.
+However when we are inserting millions of rows, it is nice to have the database
+automatically generate the values for the id column.  We do this by declaring
+the `id` column as a `PRIMARY KEY` and leave out the `id` value when inserting the
+row:
 
 ~~~~ {.sql}
-SELECT * FROM Follows JOIN People
-    ON Follows.from_id = People.id WHERE People.id = 1
+DROP TABLE IF EXISTS Artist;
+CREATE TABLE Artist (id INTEGER PRIMARY KEY,
+    name TEXT, eyes TEXT);
+INSERT INTO Artist (name, eyes)
+   VALUES ('Frank Sinatra', 'blue');
 ~~~~
 
-The `JOIN` clause indicates that the fields we are selecting
-cross both the `Follows` and `People` tables. The
-`ON` clause indicates how the two tables are to be joined:
-Take the rows from `Follows` and append the row from
-`People` where the field `from_id` in `Follows` is
-the same the `id` value in the `People` table.
-
-![Connecting Tables Using JOIN](height=3.5in@figs2/join)
-
-The result of the JOIN is to create extra-long "metarows" which have
-both the fields from `People` and the matching fields from
-`Follows`. Where there is more than one match between the
-`id` field from `People` and the `from_id` from
-`People`, then JOIN creates a metarow for *each* of the
-matching pairs of rows, duplicating data as needed.
-
-The following code demonstrates the data that we will have in the
-database after the multi-table Twitter spider program (above) has been
-run several times.
-
-\VerbatimInput{../code3/twjoin.py}
-
-In this program, we first dump out the `People` and
-`Follows` and then dump out a subset of the data in the
-tables joined together.
-
-Here is the output of the program:
+Now we have instructed the database to auto-assign us a unique value to
+the Frank Sinatra row.  But we then need a way to have the database tell
+us the `id` value for the recently inserted row.  One way is to use a `SELECT`
+statement to retrieve data from an SQLite built-in function
+called `last_insert_rowid()`.
 
 ~~~~
-python twjoin.py
-People:
-(1, 'drchuck', 1)
-(2, 'opencontent', 1)
-(3, 'lhawthorn', 1)
-(4, 'steve_coppin', 0)
-(5, 'davidkocher', 0)
-55 rows.
-Follows:
-(1, 2)
-(1, 3)
-(1, 4)
-(1, 5)
-(1, 6)
-60 rows.
-Connections for id=2:
-(2, 1, 1, 'drchuck', 1)
-(2, 28, 28, 'cnxorg', 0)
-(2, 30, 30, 'kthanos', 0)
-(2, 102, 102, 'SomethingGirl', 0)
-(2, 103, 103, 'ja_Pac', 0)
-20 rows.
+sqlite> DROP TABLE IF EXISTS Artist;
+sqlite> CREATE TABLE Artist (id INTEGER PRIMARY KEY,
+   ...>     name TEXT, eyes TEXT);
+sqlite> INSERT INTO Artist (name, eyes)
+   ...>    VALUES ('Frank Sinatra', 'blue');
+sqlite> select last_insert_rowid();
+1
+sqlite> SELECT * FROM Artist;
+1|Frank Sinatra|blue
+sqlite>
 ~~~~
 
-You see the columns from the `People` and
-`Follows` tables and the last set of rows is the result of
-the `SELECT` with the `JOIN` clause.
+Once we know the `id` of our `'Frank Sinatra'` row, we can use it
+when we `INSERT` the tracks into the `Track` table.  As a general
+strategy, we add these `id` columns to any table we create:
 
-In the last select, we are looking for accounts that are friends of
-"opencontent" (i.e., `People.id=2`).
+~~~~
+sqlite> DROP TABLE IF EXISTS Track;
+sqlite> CREATE TABLE Track (id INTEGER PRIMARY KEY,
+   ...>     title TEXT, plays INTEGER, artist_id INTEGER);
+~~~~
 
-In each of the "metarows" in the last select, the first two columns are
-from the `Follows` table followed by columns three through
-five from the `People` table. You can also see that the
-second column (`Follows.to_id`) matches the third column
-(`People.id`) in each of the joined-up "metarows".
+Note that the `artist_id` value is the id auto-assigned to the new row in the
+`Artist` table and that while we added an `INTEGER PRIMARY KEY` to
+the `Track` table, we did not include `id` in the list of fields
+on the `INSERT` statements into the `Track` table.  Again
+this tells the database to choose a unique value for us for the
+`id` column.
+
+~~~~
+sqlite> INSERT INTO Track (title, plays, artist_id)
+   ...>     VALUES ('My Way', 15, 1);
+sqlite> select last_insert_rowid();
+1
+sqlite> INSERT INTO Track (title, plays, artist_id)
+   ...>     VALUES ('New York', 25, 1);
+sqlite> select last_insert_rowid();
+2
+sqlite>
+~~~~
+
+\index{Primary key retrieval}
+You can call `SELECT last_insert_rowid();` after each of the inserts
+to retrieve the value that the database assigned to the `id` of each newly
+created row.  Later when we are coding in Python, we can ask for the `id`
+value in our code and store it in a variable for later use.
+
+Logical keys for fast lookup
+----------------------------
+
+\index{Logical key}
+\index{SQL!INDEX}
+Suppose we had a table full of artists and a table full of tracks, each with a
+foreign key link to a row in a table full of artists and we wanted to list
+all the tracks that were sung by `'Frank Sinatra'` as follows:
+
+~~~~
+SELECT title, plays, name, eyes
+FROM Track JOIN Artist
+ON Track.artist_id = Artist.id
+WHERE Artist.name = 'Frank Sinatra';
+~~~~
+
+Since we have two tables and a foreign key between the two tables, our
+data is well-modeled, but if we are going to have millions of records
+in the `Artist` table and going to do a lot of lookups by artist name,
+we would benefit if we gave the database a hint about our intended use
+of the `name` column.
+
+\index{CREATE INDEX}
+We do this by adding an "index" to a text column that we intend to use
+in `WHERE` clauses:
+
+~~~~
+CREATE INDEX artist_name ON Artist(name);
+~~~~
+
+When the database has been told that an index is needed on a column in
+a table, it stores extra information to make it possible to look up a
+row more quickly using the indexed field (`name` in this example).  Once
+you request that an index be created, there is nothing special that is needed
+in the SQL to access the table.   The database keeps the index up to date
+as data is inserted, deleted, and updated, and uses it automatically if it will
+increase the performance of a database query.
+
+These text columns that are used to find rows based on some information
+in the "real world" like the name of an artist are called *logical keys*.
+
+Adding constraints to the database
+---------------------------------------
+
+\index{Constraint}
+\index{SQL!UNIQUE}
+We can also use an index to enforce a constraint (i.e. rules) on our database
+operations.  The most common constraint is a *uniqueness constraint* which insists
+that all of the values in a column are unique.   We can add the optional
+`UNIQUE` keyword to the `CREATE INDEX` statement to tell the database
+that we would like it to enforce the constraint on our SQL.  We can drop and
+re-create the `artist_name` index with a `UNIQUE` constraint as follows.
+
+~~~~
+DROP INDEX artist_name;
+CREATE UNIQUE INDEX artist_name ON Artist(name);
+~~~~
+
+If we try to insert `'Frank Sinatra'` a second time, it will fail
+with an error.
+
+~~~~
+sqlite> SELECT * FROM Artist;
+1|Frank Sinatra|blue
+sqlite> INSERT INTO Artist (name, eyes)
+   ...>    VALUES ('Frank Sinatra', 'blue');
+Runtime error: UNIQUE constraint failed: Artist.name (19)
+sqlite>
+~~~~
+
+\index{SQL!IGNORE}
+We can tell the database to ignore any duplicate key errors
+by adding the `OR IGNORE` keywords to the `INSERT` statement as follows:
+
+~~~~
+sqlite> INSERT OR IGNORE INTO Artist (name, eyes)
+   ...>     VALUES ('Frank Sinatra', 'blue');
+sqlite> SELECT id FROM Artist WHERE name='Frank Sinatra';
+1
+sqlite>
+~~~~
+
+By combining an `INSERT OR IGNORE` and a `SELECT` we can insert a new
+record if the name is not already there and whether or not the record
+is already there, retrieve the *primary* key of the record.
+
+~~~~
+sqlite> INSERT OR IGNORE INTO Artist (name, eyes)
+   ...>      VALUES ('Elvis', 'blue');
+sqlite> SELECT id FROM Artist WHERE name='Elvis';
+2
+sqlite> SELECT * FROM Artist;
+1|Frank Sinatra|blue
+2|Elvis|blue
+sqlite>
+~~~~
+
+Since we have not added a uniqueness constraint to the eye color
+column, there is no problem having multiple 'blue' values in the
+`eyes` column.
+
+![Tracks, Albums, and Artists\label{figtaa}](height=1.5in@../images/tracks-albums-artists)
+
+Sample multi-table application
+------------------------------
+
+A sample application called `tracks.py` shows how these ideas can be combined
+to parse textual data and load it into several tables using a proper data
+model with relational connections between the tables.
+
+This application reads and parses a comma-separated file `tracks.csv` based on
+an export from Dr. Chuck's iTunes library.
+
+~~~~
+Another One Bites The Dust,Queen,Greatest Hits,55,100,217103
+Asche Zu Asche,Rammstein,Herzeleid,79,100,231810
+Beauty School Dropout,Various,Grease,48,100,239960
+Black Dog,Led Zeppelin,IV,109,100,296620
+...
+~~~~
+
+The columns in this file are: title, artist, album, number of plays,
+rating (0-100) and length in milliseconds.
+
+Our data model is shown in Figure \ref{figtaa} and described in SQL as follows:
+
+~~~~ {.sql}
+DROP TABLE IF EXISTS Artist;
+DROP TABLE IF EXISTS Album;
+DROP TABLE IF EXISTS Track;
+
+CREATE TABLE Artist (
+    id INTEGER PRIMARY KEY,
+    name TEXT UNIQUE
+);
+
+CREATE TABLE Album (
+    id INTEGER PRIMARY KEY,
+    artist_id  INTEGER,
+    title TEXT UNIQUE
+);
+
+CREATE TABLE Track (
+    id INTEGER PRIMARY KEY,
+    title TEXT UNIQUE,
+    album_id INTEGER,
+    len INTEGER, rating INTEGER, count INTEGER
+);
+~~~~
+
+We are adding the `UNIQUE` keyword to `TEXT` columns that we would like
+to have a uniqueness constraint that we will use in `INSERT OR IGNORE` statements.
+This is more succinct than separate `CREATE INDEX` statements but has the
+same effect.
+
+With these tables in place, we write the following code `tracks.py`
+to parse the data and insert it into the tables:
+
+~~~~ {.python}
+import sqlite3
+
+conn = sqlite3.connect('trackdb.sqlite')
+cur = conn.cursor()
+
+handle = open('tracks.csv')
+
+for line in handle:
+    line = line.strip()
+    pieces = line.split(',')
+    if len(pieces) < 6 : continue
+
+    name = pieces[0]
+    artist = pieces[1]
+    album = pieces[2]
+    count = pieces[3]
+    rating = pieces[4]
+    length = pieces[5]
+
+    print(name, artist, album, count, rating, length)
+
+    cur.execute('''INSERT OR IGNORE INTO Artist (name)
+        VALUES ( ? )''', ( artist, ) )
+    cur.execute('SELECT id FROM Artist WHERE name = ? ', (artist, ))
+    artist_id = cur.fetchone()[0]
+
+    cur.execute('''INSERT OR IGNORE INTO Album (title, artist_id)
+        VALUES ( ?, ? )''', ( album, artist_id ) )
+    cur.execute('SELECT id FROM Album WHERE title = ? ', (album, ))
+    album_id = cur.fetchone()[0]
+
+    cur.execute('''INSERT OR REPLACE INTO Track
+        (title, album_id, len, rating, count)
+        VALUES ( ?, ?, ?, ?, ? )''',
+        ( name, album_id, length, rating, count ) )
+
+    conn.commit()
+~~~~
+
+You can see that we are repeating the pattern of `INSERT OR IGNORE` followed
+by a `SELECT` to get the appropriate `artist_id` and `album_id` for use in later
+`INSERT` statements.  We start from `Artist` because we need `artist_id` to insert
+the `Album` and need the `album_id` to insert the `Track`.
+
+\index{Primary key}
+\index{Foreign key}
+If we look at the `Album` table, we can see that the entries were added and assigned
+a *primary* key as necessary as the data was parsed.  We can also see the *foreign
+key* pointing to a row in the `Artist` table for each `Album` row.
+
+~~~~
+sqlite> .mode column
+sqlite> SELECT * FROM Album LIMIT 5;
+id  artist_id  title 
+--  ---------  -----------------
+1   1          Greatest Hits    
+2   2          Herzeleid        
+3   3          Grease           
+4   4          IV               
+5   5          The Wall [Disc 2]
+~~~~
+
+\index{SQL!JOIN}
+\index{SQL!ON}
+We can reconstruct all of the `Track` data, following all the relations using
+`JOIN / ON` clauses.   You can see both ends of each of the (2) relational connections
+in each row in the output below:
+
+~~~~
+sqlite> .mode line
+sqlite> SELECT * FROM Track
+   ...> JOIN Album ON Track.album_id = Album.id
+   ...> JOIN Artist ON Album.artist_id = Artist.id
+   ...> LIMIT 2;
+       id = 1
+    title = Another One Bites The Dust
+ album_id = 1
+      len = 217103
+   rating = 100
+    count = 55
+       id = 1
+artist_id = 1
+    title = Greatest Hits
+       id = 1
+     name = Queen
+
+       id = 2
+    title = Asche Zu Asche
+ album_id = 2
+      len = 231810
+   rating = 100
+    count = 79
+       id = 2
+artist_id = 2
+    title = Herzeleid
+       id = 2
+     name = Rammstein
+~~~~
+
+This example shows three tables and two *one-to-many* relationships between the tables.
+It also shows how to use indexes and uniqueness constraints to programmatically
+construct the tables and their relationships.
+
+<https://en.wikipedia.org/wiki/One-to-many_(data_model)>
+
+Up next we will look at the many-to-many relationships in data models.
+
+Many to many relationships in databases
+---------------------------------------
+
+\index{Data model}
+\index{Many to many relationship}
+\index{Crow's foot diagram}
+Some data relationships cannot be modeled by a simple one-to-many relationship.
+For example, let's say we are going to build a data model for a course management
+system.  There will be courses, users, and rosters.   A user can be on the roster
+for many courses and a course will have many users on its roster.
+
+It is pretty simple to *draw* a many-to-many relationship as shown in Figure \ref{figm2m}.
+We simply draw two tables and connect them with a line that has the "many" indicator on both
+ends of the lines.  The problem is how to *implement* the relationship using primary keys and
+foreign keys.
+
+Before we explore how we implement many-to-many relationships, let's see if we could hack
+something up by extending a one-to-many relationship.
+
+![A Many to Many Relationship\label{figm2m}](height=1.5in@../images/many-to-many)
+
+If SQL supported the notion of arrays, we might try to define this:
+
+~~~~ {.sql}
+CREATE TABLE Course (
+    id     INTEGER PRIMARY KEY,
+    title  TEXT UNIQUE,
+    student_ids ARRAY OF INTEGER
+);
+~~~~
+
+Sadly, while this is a tempting idea, SQL does not support arrays.^[Some SQL dialects
+support arrays but arrays do not scale well. NoSQL databases use arrays and
+data replication but at a cost of database integrity. NoSQL is a story for another course
+https://www.pg4e.com/ ]
+
+Or we could just make a long string and concatenate all the `User`
+primary keys into a long string separated by commas.
+
+~~~~ {.sql}
+CREATE TABLE Course (
+    id     INTEGER PRIMARY KEY,
+    title  TEXT UNIQUE,
+    student_ids TEXT
+);
+
+INSERT INTO Course (title, student_ids)
+VALUES( 'si311', '1,3,4,5,6,9,14');
+~~~~
+
+This would be very inefficient because as the course roster grows in size
+and the number of courses increases it becomes quite expensive to figure out
+which courses have student 14 on their roster.
+
+![A Many to Many Connector Table\label{figm2mvrb}](height=1.5in@../images/many-to-many-verbose)
+
+\index{Through table}
+\index{Junction table}
+\index{Connector table}
+\index{Join table}
+Instead of either of these approaches, we model a many-to-many relationship
+using an additional table that we call a "junction table", "through table",
+"connector table", or "join table" as shown in Figure \ref{figm2mvrb}.  The purpose of this table is to
+capture the *connection* between *a* course and *a* student.
+
+In a sense the table sits between the
+`Course` and `User` table and has a one-to-many relationship to both tables.
+By using an intermediate table we break a many-to-many relationship into
+two one-to-many relationships.  Databases are very good at modeling and processing
+one-to-many relationships.
+
+An example `Member` table would be as follows:
+
+~~~~ {.sql}
+CREATE TABLE User (
+    id     INTEGER PRIMARY KEY,
+    name   TEXT UNIQUE
+);
+
+CREATE TABLE Course (
+    id     INTEGER PRIMARY KEY,
+    title  TEXT UNIQUE
+);
+
+CREATE TABLE Member (
+    user_id     INTEGER,
+    course_id   INTEGER,
+    PRIMARY KEY (user_id, course_id)
+);
+~~~~
+
+Following our naming convention, `Member.user_id` and `Member.course_id` are foreign
+keys pointing at the corresponding rows in the `User` and `Course` tables.  Each entry
+in the member table links a row in the `User` table to a row in the `Course` table by
+going *through* the `Member` table.
+
+\index{SQL!Constraint}
+We indicate that the *combination* of `course_id` and `user_id` is the `PRIMARY KEY`
+for the `Member` table, also creating a uniqueness constraint for a `course_id` / `user_id`
+combination.
+
+Now let's say we need to insert a number of students into the rosters of a number of courses.
+Let's assume the data comes to us in a JSON-formatted file with records like this:
+
+~~~~
+[
+  [ "Charley", "si110"],
+  [ "Mea", "si110"],
+  [ "Hattie", "si110"],
+  [ "Keziah", "si110"],
+  [ "Rosa", "si106"],
+  [ "Mea", "si106"],
+  [ "Mairin", "si106"],
+  [ "Zendel", "si106"],
+  [ "Honie", "si106"],
+  [ "Rosa", "si106"],
+...
+]
+~~~~
+
+\index{JSON!parse}
+We could write the following code, `roster.py`, to read the JSON file and insert the
+members of each course roster into the database:
+
+~~~~ {.python}
+import json
+import sqlite3
+
+conn = sqlite3.connect('rosterdb.sqlite')
+cur = conn.cursor()
+
+str_data = open('roster_data_sample.json').read()
+json_data = json.loads(str_data)
+
+for entry in json_data:
+
+    name = entry[0]
+    title = entry[1]
+
+    print((name, title))
+
+    cur.execute('''INSERT OR IGNORE INTO User (name)
+        VALUES ( ? )''', ( name, ) )
+    cur.execute('SELECT id FROM User WHERE name = ? ', (name, ))
+    user_id = cur.fetchone()[0]
+
+    cur.execute('''INSERT OR IGNORE INTO Course (title)
+        VALUES ( ? )''', ( title, ) )
+    cur.execute('SELECT id FROM Course WHERE title = ? ', (title, ))
+    course_id = cur.fetchone()[0]
+
+    cur.execute('''INSERT OR REPLACE INTO Member
+        (user_id, course_id) VALUES ( ?, ? )''',
+        ( user_id, course_id ) )
+
+    conn.commit()
+~~~~
+
+Like in a previous example, we first make sure that we have an entry
+in the `User` table and know the primary key of the entry as well as
+an entry in the `Course` table and know its primary key.  We use the
+`INSERT OR IGNORE` and `SELECT` pattern so our code works regardless
+of whether the record is in the table or not.
+
+Our insert into the `Member` table is simply inserting the two integers
+as a new or existing row depending on the constraint to make sure we do not
+end up with duplicate entries in the `Member` table for a particular `user_id` /
+`course_id` combination.
+
+\index{SQL!JOIN}
+To reconstruct our data across all three tables, we again use `JOIN` / `ON` to
+construct a `SELECT` query:
+
+~~~~
+sqlite> SELECT * FROM Course
+   ...> JOIN Member ON Course.id = Member.course_id
+   ...> JOIN User ON Member.user_id = User.id;
++----+-------+---------+-----------+----+---------+
+| id | title | user_id | course_id | id |  name   |
++----+-------+---------+-----------+----+---------+
+| 1  | si110 | 1       | 1         | 1  | Charley |
+| 1  | si110 | 2       | 1         | 2  | Mea     |
+| 1  | si110 | 3       | 1         | 3  | Hattie  |
+| 1  | si110 | 4       | 1         | 4  | Lyena   |
+| 1  | si110 | 5       | 1         | 5  | Keziah  |
+| 1  | si110 | 6       | 1         | 6  | Ellyce  |
+| 1  | si110 | 7       | 1         | 7  | Thalia  |
+| 1  | si110 | 8       | 1         | 8  | Meabh   |
+| 2  | si106 | 2       | 2         | 2  | Mea     |
+| 2  | si106 | 10      | 2         | 10 | Mairin  |
+| 2  | si106 | 11      | 2         | 11 | Zendel  |
+| 2  | si106 | 12      | 2         | 12 | Honie   |
+| 2  | si106 | 9       | 2         | 9  | Rosa    |
++----+-------+---------+-----------+----+---------+
+sqlite>
+~~~~
+
+You can see the three tables from left to right - `Course`, `Member`,
+and `User` and you can see the connections between the primary keys and
+foreign keys in each row of output.
+
+Modeling data at the many-to-many connection
+--------------------------------------------
+
+While we have presented the "join table" as having two foreign keys making a connection
+between rows in two tables, this is the simplest form of a join table.  It is quite
+common to want to add some data to the connection itself.
+
+Continuing with our example of users, courses, and rosters to model a
+simple learning management system, we will also need to understand the *role*
+that each user is assigned in each course.
+
+If we first try to solve this by adding an "instructor" flag to the `User` table,
+we will find that this does not work because a user can be an instructor in one
+course and a student in another course.  If we add an `instructor_id` to
+the `Course` table it will not work because a course can have multiple
+instructors.  And there is no one-to-many hack that can deal with the fact that
+the number of roles will expand into roles like Teaching Assistant or Parent.
+
+But if we simply add a `role` column to the `Member` table - we can represent
+a wide range of roles, role combinations, etc.
+
+Let's change our member table as follows:
+
+~~~~ {.sql}
+DROP TABLE Member;
+
+CREATE TABLE Member (
+    user_id     INTEGER,
+    course_id   INTEGER,
+    role        INTEGER,
+    PRIMARY KEY (user_id, course_id)
+);
+~~~~
+
+For simplicity, we will decide that zero in the role means "student" and one in the
+`role` means instructor.  Let's assume our JSON data is augmented with the role as
+follows:
+
+~~~~
+[
+  [ "Charley", "si110", 1],
+  [ "Mea", "si110", 0],
+  [ "Hattie", "si110", 0],
+  [ "Keziah", "si110", 0],
+  [ "Rosa", "si106", 0],
+  [ "Mea", "si106", 1],
+  [ "Mairin", "si106", 0],
+  [ "Zendel", "si106", 0],
+  [ "Honie", "si106", 0],
+  [ "Rosa", "si106", 0],
+...
+]
+~~~~
+
+We could alter the `roster.py` program above to incorporate role as follows:
+
+~~~~ {.python}
+for entry in json_data:
+
+    name = entry[0]
+    title = entry[1]
+    role = entry[2]
+
+    ...
+
+    cur.execute('''INSERT OR REPLACE INTO Member
+        (user_id, course_id, role) VALUES ( ?, ?, ? )''',
+        ( user_id, course_id, role ) )
+~~~~
+
+In a real system, we would probably build a `Role` table and make 
+the `role` column in `Member` a foreign key, `role_id`, into the Role table
+as follows:
+
+~~~~ {.sql}
+DROP TABLE Member;
+
+CREATE TABLE Member (
+    user_id     INTEGER,
+    course_id   INTEGER,
+    role_id     INTEGER,
+    PRIMARY KEY (user_id, course_id, role_id)
+);
+
+CREATE TABLE Role (
+    id          INTEGER PRIMARY KEY,
+    name        TEXT UNIQUE
+);
+
+INSERT INTO Role (id, name) VALUES (0, 'Student');
+INSERT INTO Role (id, name) VALUES (1, 'Instructor');
+~~~~
+
+Notice that because we declared the `id` column in the `Role` table
+as a `PRIMARY KEY`, we *could* omit it in the `INSERT` statement.
+But we can also choose the `id` value as long as the value is not
+already in the `id` column and does not violate the implied `UNIQUE`
+constraint on primary keys.
 
 Summary
 -------
@@ -983,7 +1173,7 @@ the code to use a database to store data than Python dictionaries or
 flat files so there is little reason to use a database unless your
 application truly needs the capabilities of a database. The situations
 where a database can be quite useful are: (1) when your application
-needs to make small many random updates within a large data set, (2)
+needs to make many small random updates within a large data set, (2)
 when your data is so large it cannot fit in a dictionary and you need to
 look up information repeatedly, or (3) when you have a long-running
 process that you want to be able to stop and restart and retain the data
@@ -1004,7 +1194,7 @@ Debugging
 
 One common pattern when you are developing a Python program to connect
 to an SQLite database will be to run a Python program and check the
-results using the Database Browser for SQLite. The browser allows you to
+results using the DB Browser for SQLite. The browser allows you to
 quickly check to see if your program is working properly.
 
 You must be careful because SQLite takes care to keep two programs from
@@ -1054,10 +1244,9 @@ foreign key
 \index{foreign key}
 
 index
-:   Additional data that the database software maintains as rows and
-    inserts into a table to make lookups very fast.
+:   Additional data that the database software maintains as rows are
+    inserted into a table to make lookups very fast.
 \index{index}
-\index{}
 
 logical key
 :   A key that the "outside world" uses to look up a particular row. For
@@ -1085,7 +1274,8 @@ relation
 
 tuple
 :   A single entry in a database table that is a set of attributes. More
-    typically called "row".
+    typically called a "row".
 
 \index{tuple}
+
 
