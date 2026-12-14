@@ -28,6 +28,7 @@ function buildMenu() {
     } else {
         $set->addLeft('Book', $R . 'book');
     }
+    $set->addLeft('PY4E-AI', 'https://python.dr-chuck.com/');
     
     if ( isset($_SESSION['id']) ) {
         $submenu = new \Tsugi\UI\Menu();
