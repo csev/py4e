@@ -3,7 +3,7 @@
 <h1>
 Getting started with Python on a Macintosh
 </h1>
-<p>Python 2 and Python 3 are already installed on Macintosh OS/X operating system so all you need to add
+<p>Python 3 is already installed on Macintosh OS/X operating system so all you need to add
 is a programmer text editor.
 </p>
 <b>Installing A Programmer Text Editor</b>
@@ -12,18 +12,19 @@ is a programmer text editor.
 or you can install it on your system.
 </p>
 <p>
-If the installation for VSCode looks a little too complex, we recommend the free and open source
-<a href="https://phcode.io/" target="_blank">Phoenix Code</a> text editor.  It is easy
-to install and is very capable for your needs in the course.
+If you want the simplest start, we recommend
+<a href="https://thonny.org/" target="_blank">Thonny</a>.
+It is free, open source, and made for people learning Python.
+<a href="https://phcode.io/" target="_blank">Phoenix Code</a>
+is another free and open source editor if you want something more advanced.
 </p>
 
 <h1>Writing a Python 3 program on Macintosh</h1>
 <p>
 We have a short
-<a href="https://www.youtube.com/watch?v=rI26CVAAzL0" target="_blank">
+<a href="https://video.tsugi.org/embed/PY4E/00_Install_00_Install_R_EX_MacOS" target="_blank">
 step-by-step video</a> showing how to use a programmer editor and write your first Python 3 program.
-This video uses the Phoenix Code editor - which we suggest you to install and use, or the VS-Code, if you don't already have
-a programming text editor.
+Thonny is a good editor to install if you don't already have one. VS Code and Phoenix Code are fine too.
 </p>
 <p>
 <h1>Starting Terminal on Macintosh OS/X</h1>

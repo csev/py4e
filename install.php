@@ -9,10 +9,6 @@
         </p>
         <ul>
             <li>
-                <a href="software-replit.php">Using Python on Replit</a> 
-                    (Cloud / browser based - no installation required)
-            </li>
-            <li>
                 <a href="software-pyaw.php">Using Python on PythonAnywhere</a> 
                     (Cloud / browser based - no installation required)
             </li>
