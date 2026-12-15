@@ -126,9 +126,7 @@ onto your computer using one of the following links:
 </p>
 <ul>
 <li><a href="https://apps.microsoft.com/detail/9msr2dk58fw9" target="_blank" rel="noopener noreferrer">Windows App Store</a></li>
-<!--
-<li><a href="" target="_blank" rel="noopener noreferrer">Mac App Store</a></li>
--->
+<li><a href="" target="_blank" rel="noopener noreferrer">Mac App Store (Coming Soon)</a></li>
 </ul>
 
 <h2>PythonShell and the autograder</h2>
