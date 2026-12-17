@@ -22,22 +22,11 @@ $oldsettings = Settings::linkGetAll();
 $row = GradeUtil::gradeLoad();
 $OLDCODE = false;
 $json = array();
-$editor = 1;
 if ( $row !== false && isset($row['json'])) {
     $json = json_decode($row['json'], true);
     if ( isset($json["code"]) ) $OLDCODE = $json["code"];
-    if ( isset($json["editor"]) ) $editor = $json["editor"];
 }
-
-if ( isset($_GET['editor']) && ( $_GET['editor'] == '1' || $_GET['editor'] == '0' ) ) {
-    $neweditor = $_GET['editor']+0;
-    if ( $editor != $neweditor ) {
-        GradeUtil::gradeUpdateJson(array("editor" => $neweditor));
-        $json['editor'] = $neweditor;
-        $editor = $neweditor;
-    }
-}
-$ace_editor = $editor == 1;
+$ace_editor = true;
 
 require_once "exercises3.php";
 
@@ -216,7 +205,8 @@ body { font-family: sans-serif; }
     cursor: pointer;
 }
 /* Square icon button — ~1 step above Bootstrap .btn height (info button) */
-#forminput .btn.btn-sparkle {
+#forminput .btn.btn-sparkle,
+#forminput .btn.btn-pythonshell {
     box-sizing: border-box;
     width: 38px;
     height: 38px;
@@ -228,8 +218,16 @@ body { font-family: sans-serif; }
     display: inline-flex;
     align-items: center;
     justify-content: center;
+}
+#forminput .btn.btn-sparkle {
     background: #2e1065;
     border: 1px solid #4c1d95;
+}
+#forminput .btn.btn-pythonshell {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    text-decoration: none;
 }
 #forminput .btn.btn-sparkle:hover,
 #forminput .btn.btn-sparkle:focus {
@@ -237,14 +235,29 @@ body { font-family: sans-serif; }
     border-color: #5b21b6;
     outline: none;
 }
-#forminput .btn.btn-sparkle img {
+#forminput .btn.btn-pythonshell:hover,
+#forminput .btn.btn-pythonshell:focus {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    text-decoration: none;
+}
+#forminput .btn.btn-sparkle img,
+#forminput .btn.btn-pythonshell img {
     width: 30px;
     height: 30px;
     object-fit: contain;
     display: block;
     margin: 0;
 }
-#forminput .btn.btn-sparkle:hover img {
+#forminput .btn.btn-pythonshell img {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+}
+#forminput .btn.btn-sparkle:hover img,
+#forminput .btn.btn-pythonshell:hover img {
     filter: brightness(1.08);
 }
 /* Fallback if Bootstrap .sr-only is unavailable */
@@ -1138,6 +1151,9 @@ if ( $dueDate->message ) {
         echo('<img src="static/sparkle.png" alt="" aria-hidden="true">'."\n");
         echo('</button> '."\n");
     }
+    echo('<a id="pythonshell-button" class="btn btn-pythonshell" href="https://shell.py4e.com/" target="_blank" rel="noopener noreferrer" title="Launch the Python shell integrated development environment" aria-label="Launch the Python shell integrated development environment">'."\n");
+    echo('<img src="static/pythonshell.svg" alt="" aria-hidden="true">'."\n");
+    echo('</a> '."\n");
 ?>
 <img id="spinner" src="static/spinner.gif" alt="" aria-hidden="true" style="vertical-align: middle;display: none">
 <div id="a11y-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -1187,21 +1203,8 @@ if ( $OLDCODE !== false ) {
 </form>
 </div>
 <div id="footer" style="text-align: center">
-Setting:
-<?php
-    if ( $ace_editor ) {
-        $editurl = reconstruct_query('index.php',array("editor" => 0));
-        $textval = "Hide editor";
-    } else {
-        $editurl = reconstruct_query('index.php',array("editor" => 1));
-        $textval = "Show editor";
-    }
-    echo('<a href="'.$editurl.'">'.$textval.'</a>');
-?>
 This software is based on <a href="http://skulpt.org/" target="_blank">Skulpt</a>
 and <a href="https://ace.c9.io/" target="_blank">Ace</a>.
-The source code for this auto-grader is available on
-<a href="https://github.com/csev/tsugi" target="_blank">on GitHub</a>.
 <textarea id="resetcode" cols="80" style="display:none" aria-hidden="true" tabindex="-1" readonly aria-label="Original sample code used by Reset Code">
 <?php   echo(htmlentities($CODE)); ?>
 </textarea>
