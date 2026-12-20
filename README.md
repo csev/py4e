@@ -113,6 +113,11 @@ the site.
 
 The navigation is buit in the `buildmenu.php`.
 
+`lessons.json` drives the `/lessons` page. Lecture media files live outside this
+repo in `~/Desktop/teach/py4e-media`. After a title or media change, source
+`media.env` and follow `youtube/README.md` to keep `media.yaml`, `lessons.json`,
+and the media tree in sync.
+
 Starting the Application
 ------------------------
 
