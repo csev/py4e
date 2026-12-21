@@ -31,16 +31,15 @@ After a media file, `media.yaml` title, or `lessons.json` edit:
 source /Users/csev/htdocs/py4e/media.env
 cd /Users/csev/htdocs/py4e
 
-compare-media-root.py                 # MEDIA_ROOT ↔ media.yaml
 compare-lessons.py                    # lessons.json ↔ media.yaml
-update-lessons-from-media-yaml.py --dry-run
-# update-lessons-from-media-yaml.py   # copy media.yaml titles into lessons.json
+update-lessons-from-media-yaml.py          # dry-run
+# update-lessons-from-media-yaml.py --apply   # copy media.yaml titles into lessons.json
 ```
 
 If a `media.yaml` title changed, the last command copies it onto matching
 `lessons.json` entries (those with a `media` path). Review wording stays in
-`lessons.json`. Refresh disk metadata in `media.yaml` with
-`update-media-meta-from-fs.py` when files on disk change.
+`lessons.json`. Refresh disk metadata in `media.yaml` with `tv meta --apply`
+from the collection `media.env` when files on disk change.
 
 ## Workflow (summary)
 
@@ -51,8 +50,8 @@ cd /Users/csev/htdocs/py4e
 # 1. Download existing YouTube playlist
 dump-youtube-playlist.sh
 
-# 2. Align lessons.json <-> MEDIA_ROOT
-compare-lessons-root.py
+# 2. Align lessons.json <-> media.yaml
+compare-lessons.py
 
 # 3. Remove orphan whisper artifacts
 compare-whisper-root.py --remove
@@ -68,7 +67,7 @@ whisper-desc
 bootstrap-media-yaml.py
 
 # 7. Sync titles into lessons.json (Review: stays lessons-only)
-update-lessons-from-media-yaml.py
+update-lessons-from-media-yaml.py --apply
 
 # 8. Push titles / descriptions / tags to YouTube (optional; OAuth required)
 test-youtube-oauth.py                # once, if needed

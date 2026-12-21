@@ -21,4 +21,4 @@ Lecture media tooling (whisper, `media.yaml` bootstrap, compare scripts, YouTube
 
 Course wiring: `media.env` sets `MEDIA_UTIL` and prepends `$MEDIA_UTIL/bin` to `PATH`. Source `media.env` from the course root before running those tools. Docs and workflow live in `media-util/README.md` and `youtube/README.md`. Course-specific bits that stay in this tree are `media.env`, `lessons.json`, and `youtube/`. `media.yaml` and `whisper/` live in `~/Desktop/teach/py4e-media` (`MEDIA_YAML` and `WHISPER_ROOT` in `media.env`).
 
-After a title or media-file change, source `media.env` and check drift with `compare-media-root.py` and `compare-lessons.py`. Copy `media.yaml` titles into `lessons.json` with `update-lessons-from-media-yaml.py` (`--dry-run` first).
+After a title or media-file change, source `media.env` and check drift with `compare-lessons.py`. Copy `media.yaml` titles into `lessons.json` with `update-lessons-from-media-yaml.py` (dry-run first, then `--apply`). Catalog vs disk checks use `tv check` from the collection `media.env`.
