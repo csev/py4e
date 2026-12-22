@@ -879,8 +879,7 @@ by line. For each line, split the line into a list of words using the
 already in the list of unique words. If the word is not in the list of
 unique words, add it to the list. When the program completes, sort and
 print the list of unique words in alphabetical order.</p>
-<pre><code>Enter file: romeo.txt
-[&#39;Arise&#39;, &#39;But&#39;, &#39;It&#39;, &#39;Juliet&#39;, &#39;Who&#39;, &#39;already&#39;,
+<pre><code>[&#39;Arise&#39;, &#39;But&#39;, &#39;It&#39;, &#39;Juliet&#39;, &#39;Who&#39;, &#39;already&#39;,
 &#39;and&#39;, &#39;breaks&#39;, &#39;east&#39;, &#39;envious&#39;, &#39;fair&#39;, &#39;grief&#39;,
 &#39;is&#39;, &#39;kill&#39;, &#39;light&#39;, &#39;moon&#39;, &#39;pale&#39;, &#39;sick&#39;, &#39;soft&#39;,
 &#39;sun&#39;, &#39;the&#39;, &#39;through&#39;, &#39;what&#39;, &#39;window&#39;,
@@ -895,17 +894,17 @@ lines starting with <code>From:</code> (notice the colon) describe the
 email itself and do not act as a separator. Imagine you wrote a
 minimalist email app, that lists the email addresses of the senders in
 the user’s Inbox and counts the number of emails.</p>
-<p>Write a program to read through the mail box data and when you find a
-line that starts with “From”, you will split the line into words using
-the <code>split</code> method. We are interested in who sent the
-message, which is the second word on the From line.</p>
+<p>Write a program to open the file <code>mbox-short.txt</code> and read
+through the mail box data and when you find a line that starts with
+“From”, you will split the line into words using the <code>split</code>
+method. We are interested in who sent the message, which is the second
+word on the From line.</p>
 <pre><code>From stephen.marquard@uct.ac.za Sat Jan 5 09:14:16 2008</code></pre>
 <p>You will parse the From line and print out the second word for each
 From line, then you will also count the number of From (not From:) lines
 and print out a count at the end. This is a good sample output with a
 few lines removed:</p>
 <pre><code>python fromcount.py
-Enter a file name: mbox-short.txt
 stephen.marquard@uct.ac.za
 louis@media.berkeley.edu
 zqian@umich.edu
@@ -917,6 +916,8 @@ cwen@iupui.edu
 cwen@iupui.edu
 cwen@iupui.edu
 There were 27 lines in the file with From as the first word</code></pre>
+<p>You can download the file from <a
+href="http://www.py4e.com/code3/mbox-short.txt">www.py4e.com/code3/mbox-short.txt</a></p>
 <p><strong>Exercise 6:</strong></p>
 <p>Rewrite the program that prompts the user for a list of numbers and
 prints out the maximum and minimum of the numbers at the end when the

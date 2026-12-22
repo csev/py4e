@@ -653,11 +653,10 @@ A sequence of characters stored in permanent storage like a hard drive.
 </dd>
 </dl>
 <h2 id="exercises">Exercises</h2>
-<p><strong>Exercise 1:</strong> Write a program to read through a file
-and print the contents of the file (line by line) all in upper case.
-Executing the program will look as follows:</p>
+<p><strong>Exercise 1:</strong> Write a program to open the file
+<code>mbox-short.txt</code> and print the contents of the file (line by
+line) all in upper case. Executing the program will look as follows:</p>
 <pre><code>python shout.py
-Enter a file name: mbox-short.txt
 FROM STEPHEN.MARQUARD@UCT.AC.ZA SAT JAN  5 09:14:16 2008
 RETURN-PATH: &lt;POSTMASTER@COLLAB.SAKAIPROJECT.ORG&gt;
 RECEIVED: FROM MURDER (MAIL.UMICH.EDU [141.211.14.90])
@@ -665,21 +664,18 @@ RECEIVED: FROM MURDER (MAIL.UMICH.EDU [141.211.14.90])
      SAT, 05 JAN 2008 09:14:16 -0500</code></pre>
 <p>You can download the file from <a
 href="http://www.py4e.com/code3/mbox-short.txt">www.py4e.com/code3/mbox-short.txt</a></p>
-<p><strong>Exercise 2:</strong> Write a program to prompt for a file
-name, and then read through the file and look for lines of the form:</p>
+<p><strong>Exercise 2:</strong> Write a program to open the file
+<code>mbox-short.txt</code> and read through the file and look for lines
+of the form:</p>
 <pre><code>X-DSPAM-Confidence: 0.8475</code></pre>
 <p>When you encounter a line that starts with “X-DSPAM-Confidence:” pull
 apart the line to extract the floating-point number on the line. Count
 these lines and then compute the total of the spam confidence values
 from these lines. When you reach the end of the file, print out the
 average spam confidence.</p>
-<pre><code>Enter the file name: mbox.txt
-Average spam confidence: 0.894128046745
-
-Enter the file name: mbox-short.txt
-Average spam confidence: 0.750718518519</code></pre>
-<p>Test your program on the <em>mbox.txt</em> and
-<em>mbox-short.txt</em> files.</p>
+<pre><code>Average spam confidence: 0.750718518519</code></pre>
+<p>You can download the file from <a
+href="http://www.py4e.com/code3/mbox-short.txt">www.py4e.com/code3/mbox-short.txt</a></p>
 <p><strong>Exercise 3:</strong></p>
 <p>Sometimes when programmers get bored or want to have a bit of fun,
 they add a harmless <em>Easter Egg</em> to their program. Modify the

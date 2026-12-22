@@ -1,5 +1,4 @@
-fname = input('Enter file name: ')
-fhand = open(fname)
+fhand = open('mbox-short.txt')
 c = dict()
 for line in fhand:
     if not line.startswith('From '): continue

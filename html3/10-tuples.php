@@ -634,9 +634,9 @@ assigned to the variables on the left.
 </dl>
 <h2 id="exercises">Exercises</h2>
 <p><strong>Exercise 1:</strong> Revise a previous program as follows:
-Read and parse the “From” lines and pull out the addresses from the
-lines. Count the number of messages from each person using a
-dictionary.</p>
+Open the file <code>mbox-short.txt</code>, read and parse the “From”
+lines and pull out the addresses from the lines. Count the number of
+messages from each person using a dictionary.</p>
 <p>After all the data has been read, print the person with the most
 commits by creating a list of (count, email) tuples from the dictionary.
 Then sort the list in reverse order and print out the person who has the
@@ -644,19 +644,15 @@ most commits.</p>
 <pre><code>Sample Line:
 From stephen.marquard@uct.ac.za Sat Jan  5 09:14:16 2008
 
-Enter a file name: mbox-short.txt
-cwen@iupui.edu 5
-
-Enter a file name: mbox.txt
-zqian@umich.edu 195</code></pre>
-<p><strong>Exercise 2:</strong> This program counts the distribution of
-the hour of the day for each of the messages. You can pull the hour from
-the “From” line by finding the time string and then splitting that
-string into parts using the colon character. Once you have accumulated
-the counts for each hour, print out the counts, one per line, sorted by
-hour as shown below.</p>
+cwen@iupui.edu 5</code></pre>
+<p><strong>Exercise 2:</strong> This program opens the file
+<code>mbox-short.txt</code> and counts the distribution of the hour of
+the day for each of the messages. You can pull the hour from the “From”
+line by finding the time string and then splitting that string into
+parts using the colon character. Once you have accumulated the counts
+for each hour, print out the counts, one per line, sorted by hour as
+shown below.</p>
 <pre><code>python timeofday.py
-Enter a file name: mbox-short.txt
 04 3
 06 1
 07 1

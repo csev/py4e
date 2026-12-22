@@ -1,5 +1,4 @@
-name = input('Enter file: ')
-handle = open(name, 'r')
+handle = open('romeo.txt', 'r')
 wordlist = list()
 for line in handle:
     words = line.split()

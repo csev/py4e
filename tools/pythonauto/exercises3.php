@@ -298,12 +298,11 @@ print(count,"Lines")'
 ),
 
 "7.1" => Array(
-"qtext" => "<b>7.1</b> Write a program that prompts for a file name, then opens that file
-and reads through the file, and print the contents of the file in upper case.  Use
-the file <b>words.txt</b> to produce the output below.
-The file name is in the Input area.".
+"qtext" => "<b>7.1</b> Write a program that opens the file <b>words.txt</b>
+and reads through the file, and print the contents of the file in upper case.
+Use the file <b>words.txt</b> to produce the output below.".
 '<p>
-You can download the sample data at
+If you want to run this on your own computer, download
 <a href="http://www.py4e.com/code3/words.txt" target="_blank">
 http://www.py4e.com/code3/words.txt</a>',
 "desired" => "WRITING PROGRAMS OR PROGRAMMING IS A VERY CREATIVE
@@ -330,19 +329,13 @@ COMPUTER TO DO TASKS ON OUR BEHALF THAT WERE REPTITIVE
 INTERESTINGLY, THE KINDS OF THINGS COMPUTERS CAN DO BEST
 ARE OFTEN THE KINDS OF THINGS THAT WE HUMANS FIND BORING
 AND MIND-NUMBING",
-"stdin" => "words.txt",
-"code" => '# Use words.txt as the file name
-fname = input("Enter file name: ")
-fh = open(fname)
+"code" => 'fh = open("words.txt")
 ',
-"xcode" => '# Use words.txt as the file name
-fname = input("Enter file name: ")
-fh = open(fname)
+"xcode" => 'fh = open("words.txt")
 text = fh.read().strip()
 print(text.upper())
 ',
 "checks" => Array(
-"input" => "You must prompt for the file name using the input() function.",
 "open" => "You need to use open() to open the file.",
 "print" => "You must use the print function to print the lines.",
 "strip" => "You should use strip() or rstrip() to avoid double newlines. You may need to scroll down to see a mis-match of the output.",
@@ -350,7 +343,7 @@ print(text.upper())
 ),
 
 "7.2" => Array(
-"qtext" => '<b>7.2</b> Write a program that prompts for a file name, then opens that file
+"qtext" => '<b>7.2</b> Write a program that opens the file <b>mbox-short.txt</b>
 and reads through the file, looking for lines of the form:
 <pre>
 X-DSPAM-Confidence:    0.8475
@@ -359,24 +352,18 @@ Count these lines and extract the floating point values from each
 of the lines and compute the average of those values and produce an output
 as shown below.  Do not use the sum() function or a variable named sum in your solution.
 <p>
-You can download the sample data at
+If you want to run this on your own computer, download
 <a href="http://www.py4e.com/code3/mbox-short.txt" target="_blank">
-http://www.py4e.com/code3/mbox-short.txt</a>
-The file name is in the Input area.',
+http://www.py4e.com/code3/mbox-short.txt</a>',
 "desired" => "Average spam confidence: 0.7507185185185187",
-"stdin" => "mbox-short.txt",
-"code" => '# Use the file name mbox-short.txt as the file name
-fname = input("Enter file name: ")
-fh = open(fname)
+"code" => 'fh = open("mbox-short.txt")
 for line in fh:
     if not line.startswith("X-DSPAM-Confidence:"):
         continue
     print(line)
 print("Done")
 ',
-"xcode" => '# Use the file name mbox-short.txt as the file name
-fname = input("Enter file name: ")
-fh = open(fname)
+"xcode" => 'fh = open("mbox-short.txt")
 tot = 0.0
 count = 0
 for line in fh:
@@ -387,7 +374,6 @@ for line in fh:
 print("Average spam confidence:", tot/count)
 ',
 "checks" => Array(
-"input" => "You must prompt for the file name using the input() function.",
 "open" => "You need to use open() to open the file.",
 "!sum" => "You should not use the sum() function and avoid using sum as a variable.",
 "float" => "You should use the float() function to convert from a string to a float.",
@@ -403,20 +389,16 @@ check to see if the word is already in the list and if not append it to the list
 When the program completes, sort and print the resulting words in python
 sort() order as shown in the desired output.
 <p>
-You can download the sample data at
+If you want to run this on your own computer, download
 <a href="http://www.py4e.com/code3/romeo.txt" target="_blank">
-http://www.py4e.com/code3/romeo.txt</a>
-The file name is in the Input area.',
+http://www.py4e.com/code3/romeo.txt</a>',
 "desired" => "['Arise', 'But', 'It', 'Juliet', 'Who', 'already', 'and', 'breaks', 'east', 'envious', 'fair', 'grief', 'is', 'kill', 'light', 'moon', 'pale', 'sick', 'soft', 'sun', 'the', 'through', 'what', 'window', 'with', 'yonder']",
-"stdin" => "romeo.txt",
-"code" => 'fname = input("Enter file name: ")
-fh = open(fname)
+"code" => 'fh = open("romeo.txt")
 lst = list()
 for line in fh:
 print(line.rstrip())
 ',
-"xcode" => 'fname = input("Enter file name: ")
-fh = open(fname)
+"xcode" => 'fh = open("romeo.txt")
 lst = list()
 for line in fh:
     words = line.split()
@@ -450,10 +432,9 @@ a count at the end.
 <p>
 <b>Hint:</b> make sure not to include the lines that start with 'From:'. Also look at the last line of the sample output to see how to print the count.".
 '<p>
-You can download the sample data at
+If you want to run this on your own computer, download
 <a href="http://www.py4e.com/code3/mbox-short.txt" target="_blank">
-http://www.py4e.com/code3/mbox-short.txt</a>
-The file name is in the Input area.',
+http://www.py4e.com/code3/mbox-short.txt</a>',
 "desired" => "stephen.marquard@uct.ac.za
 louis@media.berkeley.edu
 zqian@umich.edu
@@ -482,20 +463,16 @@ cwen@iupui.edu
 cwen@iupui.edu
 cwen@iupui.edu
 There were 27 lines in the file with From as the first word",
-"stdin" => "mbox-short.txt",
-"code" => 'fname = input("Enter file name: ")
-if len(fname) < 1:
-    fname = "mbox-short.txt"
-
-fh = open(fname)
+"code" => 'fh = open("mbox-short.txt")
 count = 0
-
+for line in fh:
+    line = line.rstrip()
+    if not line.startswith("From "):
+        continue
+    print(line)
 print("There were", count, "lines in the file with From as the first word")
 ',
-"xcode" => 'fname = input("Enter file name: ")
-if len(fname) < 1 : fname = "mbox-short.txt"
-
-fh = open(fname)
+"xcode" => 'fh = open("mbox-short.txt")
 count = 0
 for line in fh:
     wds = line.split()
@@ -519,18 +496,11 @@ for 'From ' lines and takes the second
 word of those lines as the person who sent the mail.  The program creates a Python
 dictionary that maps the sender's mail address to a count of the number of times
 they appear in the file.  After the dictionary is produced, the program reads through
-the dictionary using a maximum loop to find the most prolific committer.
-The file name is in the Input area.",
+the dictionary using a maximum loop to find the most prolific committer.",
 "desired" => "cwen@iupui.edu 5",
-"stdin" => "mbox-short.txt",
-"code" => 'name = input("Enter file:")
-if len(name) < 1:
-    name = "mbox-short.txt"
-handle = open(name)
+"code" => 'handle = open("mbox-short.txt")
 ',
-"xcode" => 'name = input("Enter file:")
-if len(name) < 1 : name = "mbox-short.txt"
-handle = open(name)
+"xcode" => 'handle = open("mbox-short.txt")
 counts = dict()
 for line in handle:
     wds = line.split()
@@ -565,7 +535,7 @@ using a colon.
 From stephen.marquard@uct.ac.za Sat Jan  5 <b>09</b>:14:16 2008
 </pre>
 Once you have accumulated the counts for each hour, print out the counts, sorted by hour
-as shown below. The file name is in the Input area.",
+as shown below.",
 "desired" => "04 3
 06 1
 07 1
@@ -578,15 +548,9 @@ as shown below. The file name is in the Input area.",
 17 2
 18 1
 19 1",
-"stdin" => "mbox-short.txt",
-"code" => 'name = input("Enter file:")
-if len(name) < 1:
-    name = "mbox-short.txt"
-handle = open(name)
+"code" => 'handle = open("mbox-short.txt")
 ',
-"xcode" => 'name = input("Enter file:")
-if len(name) < 1 : name = "mbox-short.txt"
-handle = open(name)
+"xcode" => 'handle = open("mbox-short.txt")
 counts = dict()
 for line in handle:
     wds = line.split()

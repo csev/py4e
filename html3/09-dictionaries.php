@@ -365,12 +365,7 @@ slowly.</p>
 <p></p>
 <p>The combination of the two nested loops ensures that we will count
 every word on every line of the input file.</p>
-<pre class="python"><code>fname = input(&#39;Enter the file name: &#39;)
-try:
-    fhand = open(fname)
-except:
-    print(&#39;File cannot be opened:&#39;, fname)
-    exit()
+<pre class="python"><code>fhand = open(&#39;romeo.txt&#39;)
 
 counts = dict()
 for line in fhand:
@@ -395,7 +390,6 @@ in alphabetical order but in the order the words were added to the
 dictionary. (The <em>romeo.txt</em> file is available at <a
 href="http://www.py4e.com/code3/romeo.txt">www.py4e.com/code3/romeo.txt</a>.)</p>
 <pre><code>python count1.py
-Enter the file name: romeo.txt
 {&#39;But&#39;: 1, &#39;soft&#39;: 1, &#39;what&#39;: 1, &#39;light&#39;: 1, &#39;through&#39;: 1, &#39;yonder&#39;: 1,
 &#39;window&#39;: 1, &#39;breaks&#39;: 1, &#39;It&#39;: 1, &#39;is&#39;: 3, &#39;the&#39;: 3, &#39;east&#39;: 1, &#39;and&#39;: 3,
 &#39;Juliet&#39;: 1, &#39;sun&#39;: 2, &#39;Arise&#39;: 1, &#39;fair&#39;: 1, &#39;kill&#39;: 1, &#39;envious&#39;: 1,
@@ -493,12 +487,7 @@ Python 2.0.</p>
 <p>We make the following modifications to our program:</p>
 <pre class="python"><code>import string
 
-fname = input(&#39;Enter the file name: &#39;)
-try:
-    fhand = open(fname)
-except:
-    print(&#39;File cannot be opened:&#39;, fname)
-    exit()
+fhand = open(&#39;romeo-full.txt&#39;)
 
 counts = dict()
 for line in fhand:
@@ -522,8 +511,7 @@ data analysis problems. Over time, you will see enough example code and
 read enough of the documentation to know where to look to see if someone
 has already written something that makes your job much easier.</p>
 <p>The following is an abbreviated version of the output:</p>
-<pre><code>Enter the file name: romeo-full.txt
-{&#39;romeo&#39;: 40, &#39;and&#39;: 42, &#39;juliet&#39;: 32, &#39;act&#39;: 1, &#39;2&#39;: 2, &#39;scene&#39;: 2,
+<pre><code>{&#39;romeo&#39;: 40, &#39;and&#39;: 42, &#39;juliet&#39;: 32, &#39;act&#39;: 1, &#39;2&#39;: 2, &#39;scene&#39;: 2,
 &#39;ii&#39;: 1, &#39;capulets&#39;: 1, &#39;orchard&#39;: 2, &#39;enter&#39;: 1, &#39;he&#39;: 5, &#39;jests&#39;: 1,
 &#39;at&#39;: 9, &#39;scars&#39;: 1, &#39;that&#39;: 30, &#39;never&#39;: 2, &#39;felt&#39;: 1, &#39;a&#39;: 24,
 &#39;wound&#39;: 1, &#39;appears&#39;: 1, &#39;above&#39;: 6, &#39;window&#39;: 2, &#39;but&#39;: 18,
@@ -629,23 +617,22 @@ pair. This is more specific than our previous use of the word “value”.
 </dd>
 </dl>
 <h2 id="exercises">Exercises</h2>
-<p><strong>Exercise 2:</strong> Write a program that categorizes each
-mail message by which day of the week the commit was done. To do this
-look for lines that start with “From”, then look for the third word and
-keep a running count of each of the days of the week. At the end of the
-program print out the contents of your dictionary (order does not
-matter).</p>
+<p><strong>Exercise 2:</strong> Write a program that opens the file
+<code>mbox-short.txt</code> and categorizes each mail message by which
+day of the week the commit was done. To do this look for lines that
+start with “From”, then look for the third word and keep a running count
+of each of the days of the week. At the end of the program print out the
+contents of your dictionary (order does not matter).</p>
 <p>Sample Line:</p>
 <pre><code>From stephen.marquard@uct.ac.za Sat Jan  5 09:14:16 2008</code></pre>
 <p>Sample Execution:</p>
 <pre><code>python dow.py
-Enter a file name: mbox-short.txt
 {&#39;Fri&#39;: 20, &#39;Thu&#39;: 6, &#39;Sat&#39;: 1}</code></pre>
-<p><strong>Exercise 3:</strong> Write a program to read through a mail
-log, build a histogram using a dictionary to count how many messages
-have come from each email address, and print the dictionary.</p>
-<pre><code>Enter file name: mbox-short.txt
-{&#39;gopal.ramasammycook@gmail.com&#39;: 1, &#39;louis@media.berkeley.edu&#39;: 3,
+<p><strong>Exercise 3:</strong> Write a program to open the file
+<code>mbox-short.txt</code> and read through a mail log, build a
+histogram using a dictionary to count how many messages have come from
+each email address, and print the dictionary.</p>
+<pre><code>{&#39;gopal.ramasammycook@gmail.com&#39;: 1, &#39;louis@media.berkeley.edu&#39;: 3,
 &#39;cwen@iupui.edu&#39;: 5, &#39;antranig@caret.cam.ac.uk&#39;: 1,
 &#39;rjlowe@iupui.edu&#39;: 2, &#39;gsilver@umich.edu&#39;: 3,
 &#39;david.horwitz@uct.ac.za&#39;: 4, &#39;wagnermr@iupui.edu&#39;: 1,
@@ -657,17 +644,13 @@ been read and the dictionary has been created, look through the
 dictionary using a maximum loop (see Chapter 5: Maximum and minimum
 loops) to find who has the most messages and print how many messages the
 person has.</p>
-<pre><code>Enter a file name: mbox-short.txt
-cwen@iupui.edu 5
-
-Enter a file name: mbox.txt
-zqian@umich.edu 195</code></pre>
+<pre><code>cwen@iupui.edu 5</code></pre>
 <p><strong>Exercise 5:</strong> This program records the domain name
 (instead of the address) where the message was sent from instead of who
-the mail came from (i.e., the whole email address). At the end of the
-program, print out the contents of your dictionary.</p>
+the mail came from (i.e., the whole email address). Open the file
+<code>mbox-short.txt</code>. At the end of the program, print out the
+contents of your dictionary.</p>
 <pre><code>python schoolcount.py
-Enter a file name: mbox-short.txt
 {&#39;media.berkeley.edu&#39;: 4, &#39;uct.ac.za&#39;: 6, &#39;umich.edu&#39;: 7,
 &#39;gmail.com&#39;: 1, &#39;caret.cam.ac.uk&#39;: 1, &#39;iupui.edu&#39;: 8}</code></pre>
 <section id="footnotes" class="footnotes footnotes-end-of-document"

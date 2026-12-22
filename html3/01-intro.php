@@ -218,7 +218,6 @@ true, reading and understanding text from a piece of paper is hard for a
 computer to do but counting the words and telling you how many times the
 most used word was used is very easy for the computer:</p>
 <pre class="python"><code>python words.py
-Enter file: words.txt
 to 16</code></pre>
 <p>Our “personal information analysis assistant” quickly told us that
 the word “to” was used sixteen times in the first three paragraphs of
@@ -637,8 +636,7 @@ scan the words.</p>
 <p>The even better news is that I already came up with a simple program
 to find the most common word in a text file. I wrote it, tested it, and
 now I am giving it to you to use so you can save some time.</p>
-<pre class="python"><code>name = input(&#39;Enter file: &#39;)
-handle = open(name, &#39;r&#39;)
+<pre class="python"><code>handle = open(&#39;words.txt&#39;, &#39;r&#39;)
 counts = dict()
 
 for line in handle:

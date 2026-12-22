@@ -1,9 +1,4 @@
-fname = input('Enter the file name: ')
-try:
-    fhand = open(fname)
-except:
-    print('File cannot be opened:', fname)
-    exit()
+fhand = open('mbox-short.txt')
 count = 0
 total = 0
 for line in fhand:

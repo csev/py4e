@@ -1,5 +1,4 @@
-name = input('Enter file: ')
-handle = open(name, 'r')
+handle = open('words.txt', 'r')
 counts = dict()
 
 for line in handle:
