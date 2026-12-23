@@ -3,18 +3,17 @@
 <div style="float: right; margin: 5px;">
 <a href="https://amzn.to/4ijhMJX" target="_blank" rel="noopener noreferrer"><img src="cover3.png" width="200px" alt="Python for Everybody book cover" style="padding: 10px; float: right"></a>
 </div>
-<h1>Python for Everybody</h1>
+<h1><a href="html3/" style="color: inherit; text-decoration: none;">Python for Everybody</a></h1>
 <p>
         The goal of this book is to provide an Informatics-oriented introduction to programming. The primary difference between a computer science approach and the Informatics 
-        approach taken in this book is a greater focus on using Python to solve data analysis problems common in the world of Informatics.
+        approach taken in this book is a greater focus on using Python to solve data analysis problems.
 </p>
+<ul>
+  <li><a href="html3/">Online book</a></li>
+  <li><a href="http://www.py4e.com/code3/" target="_blank" rel="noopener noreferrer">Code Samples</a></li>
+</ul>
 <p>
-        The sample code and data files for the book are here: <a href="http://www.py4e.com/code3/" target="_blank" rel="noopener noreferrer">Code Samples</a>.
-</p>
-<p><b><a href="others">Other courses / web sites using this book</a></b>
-</p>
-<p>
-Book translations:
+Other versions of the book
 </p>
 <ul>
   <li>
@@ -29,7 +28,7 @@ Book translations:
 </li>
        <li class="menu-text"><a href="http://amzn.to/29LrtC0" target="_blank" rel="noopener noreferrer">Kindle edition</a> of the book</li>
        <li class="menu-text">Free: <a href="http://do1.dr-chuck.com/pythonlearn/EN_us/pythonlearn.pdf" target="_blank" rel="noopener noreferrer">PDF</a>,
-       <a href="../html3">HTML</a>,
+       <a href="html3/">HTML</a>,
        <a href="http://do1.dr-chuck.com/pythonlearn/EN_us/pythonlearn.epub" target="_blank" rel="noopener noreferrer">EPUB</a></li>
        <li class="menu-text"><a href="https://eng.libretexts.org/Textbook_Maps/Computer_Science/Map%3A_Python_for_Everybody_(Severance)" target="_blank" rel="noopener noreferrer">HTML with examples in Jupyter Notebooks from LibreTexts.org</a></li>
 <!--
