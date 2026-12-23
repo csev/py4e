@@ -487,7 +487,7 @@ occurs in “banana”.</p>
 <h2 id="parsing-strings">Parsing strings</h2>
 <p>Often, we want to look into a string and find a substring. For
 example if we were presented a series of lines formatted as follows:</p>
-<p><code>From stephen.marquard@</code><em><code> uct.ac.za</code></em><code> Sat Jan  5 09:14:16 2008</code></p>
+<p><code>From stephen.marquard@</code><em><code>uct.ac.za</code></em><code> Sat Jan  5 09:14:16 2008</code></p>
 <p>and we wanted to pull out only the second half of the address (i.e.,
 <code>uct.ac.za</code>) from each line, we can do this by using the
 <code>find</code> method and string slicing.</p>

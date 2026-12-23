@@ -194,14 +194,14 @@ assistants” who can take care of many things on our behalf. The hardware
 in our current-day computers is essentially built to continuously ask us
 the question, “What would you like me to do next?”</p>
 <figure>
-<img src="../images/pda.svg" alt="Personal Digital Assistant" style="height: 1.0in;"/>
+<img src="../images/pda.svg" alt="A smartphone, our personal assistant" style="height: 1.0in;"/>
 <figcaption>
-Personal Digital Assistant
+A smartphone, our personal assistant
 </figcaption>
 </figure>
 <p>Programmers add an operating system and a set of applications to the
-hardware and we end up with a Personal Digital Assistant that is quite
-helpful and capable of helping us do many different things.</p>
+hardware and we end up with a smartphone, a personal assistant that is
+quite helpful and capable of helping us do many different things.</p>
 <p>Our computers are fast and have vast amounts of memory and could be
 very helpful to us if we only knew the language to speak to explain to
 the computer what we would like it to “do next”. If we knew this
@@ -232,16 +232,15 @@ inventiveness to this partnership.</p>
 <p>While this book is not intended for professional programmers,
 professional programming can be a very rewarding job both financially
 and personally. Building useful, elegant, and clever programs for others
-to use is a very creative activity. Your computer or Personal Digital
-Assistant (PDA) usually contains many different programs from many
-different groups of programmers, each competing for your attention and
-interest. They try their best to meet your needs and give you a great
-user experience in the process. In some situations, when you choose a
-piece of software, the programmers are directly compensated because of
-your choice.</p>
+to use is a very creative activity. Your computer or smartphone usually
+contains many different programs from many different groups of
+programmers, each competing for your attention and interest. They try
+their best to meet your needs and give you a great user experience in
+the process. In some situations, when you choose a piece of software,
+the programmers are directly compensated because of your choice.</p>
 <p>If we think of programs as the creative output of groups of
 programmers, perhaps the following figure is a more sensible version of
-our PDA:</p>
+our smartphone:</p>
 <figure>
 <img src="../images/pda2.svg" alt="Programmers Talking to You" style="height: 1.0in;"/>
 <figcaption>
