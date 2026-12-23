@@ -258,18 +258,18 @@ print("Maximum is", largest)
 print("Minimum is", smallest)'),
 
 "6.5" => Array(
-"qtext" => "<b>6.5</b> Write code using find() and string slicing (see section 6.10) to extract
+"qtext" => "<b>6.5</b> Write code using find(), string slicing, and strip() (see section 6.10) to extract
 the number at the end of the line below.   Convert the extracted value to a floating point
 number and print it out.",
 "desired" => "0.8475",
-"code" => 'text = "X-DSPAM-Confidence:    0.8475"',
+"code" => 'text = "X-DSPAM-Confidence: 0.8475"',
 "checks" => Array(
 "find" => "You should use the find function to get the position of the colon in the string.",
 ":" => "You should use string slicing [n:m] to extract data from the string.",
 "float" => "You should use the float() function to convert from a string to a float.",
 '!"0.8475"' =>  "You must actually pull the data from the string."
 ),
-"xcode" => 'text = "X-DSPAM-Confidence:    0.8475"
+"xcode" => 'text = "X-DSPAM-Confidence: 0.8475"
 atpos = text.find(":")
 piece = text[atpos+1:]
 stripped = piece.strip()
