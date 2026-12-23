@@ -66,9 +66,11 @@ The older file stays in the list while you keep working on the new one.
 <p>
 If your program calls <code>input()</code>, answer in the shell. The
 <code>$</code> prompt changes so you can type the answer and press Enter.
-The program keeps running after that.
+The program keeps running after that. Press <code>Ctrl-D</code> to send
+end of file, the same as on a terminal.
 </p>
 <p>
+To stop a running program, press <strong>Stop</strong> or <code>Ctrl-C</code>.
 If a program gets stuck, open the <strong>⋯</strong> menu and choose
 <strong>Restart runtime</strong>. A loop that never ends is stopped for you.
 </p>
