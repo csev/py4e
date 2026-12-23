@@ -5,8 +5,9 @@
 </div>
 <h1><a href="html3/" style="color: inherit; text-decoration: none;">Python for Everybody</a></h1>
 <p>
-        The goal of this book is to provide an Informatics-oriented introduction to programming. The primary difference between a computer science approach and the Informatics 
-        approach taken in this book is a greater focus on using Python to solve data analysis problems.
+This book is a data-oriented introduction to Python programming.
+It starts with a quick introduction to Python, then explores several
+data-oriented applications.
 </p>
 <ul>
   <li><a href="html3/">Online book</a></li>
