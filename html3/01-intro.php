@@ -635,7 +635,7 @@ scan the words.</p>
 <p>The even better news is that I already came up with a simple program
 to find the most common word in a text file. I wrote it, tested it, and
 now I am giving it to you to use so you can save some time.</p>
-<pre class="python"><code>handle = open(&#39;words.txt&#39;, &#39;r&#39;)
+<pre class="python"><code>handle = open(&#39;clown.txt&#39;, &#39;r&#39;)
 counts = dict()
 
 for line in handle:
