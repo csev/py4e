@@ -1,0 +1,32 @@
+name: Autograder
+
+on:
+  pull_request:
+    paths:
+      - 'tools/pythonauto/**'
+      - '.github/workflows/autograder.yml'
+  push:
+    paths:
+      - 'tools/pythonauto/**'
+      - '.github/workflows/autograder.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exercises:
+    name: Exercises
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout the autograder
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: tools/pythonauto
+
+      - name: Grade the sample solutions and the starter code
+        run: node tools/pythonauto/autograder.test.js
+
+      - name: Test the Parsons blocks
+        run: node tools/pythonauto/static/parsons-blocks.test.js
