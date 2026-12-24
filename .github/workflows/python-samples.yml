@@ -1,0 +1,54 @@
+name: Python samples
+
+on:
+  pull_request:
+    paths:
+      - 'code3/**'
+      - '!code3/*.zip'
+      - 'unit3/**'
+      - '.github/workflows/python-samples.yml'
+  push:
+    paths:
+      - 'code3/**'
+      - '!code3/*.zip'
+      - 'unit3/**'
+      - '.github/workflows/python-samples.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  samples:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13', '3.14', '3.15']
+
+    steps:
+      - name: Checkout the samples and their tests
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            code3
+            unit3
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Compile every sample, with warnings as errors
+        run: python3 -W error -m compileall -q -f -x '(bs4|soupsieve)/' code3
+
+      - name: Parse a link with each bundled BeautifulSoup
+        run: |
+          for folder in code3 code3/pagerank; do
+            (cd "$folder" && python3 -c "from bs4 import BeautifulSoup; BeautifulSoup('<a href=x>', 'html.parser')('a')")
+          done
+
+      - name: Run the samples that do not need the network
+        working-directory: unit3
+        run: python3 unit.py --offline
