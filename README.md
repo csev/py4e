@@ -171,8 +171,7 @@ Then add the following line to your `config.php`:
 
     $CFG->giftquizzes = $CFG->dirroot.'/../py4e-private/quiz';
 
-At this point, you will need the "quiz unlock password" (also from Chuck) and at that point,
-you should be able to launch and load all the quizzes (one at a time) from the repository.  You
+After that, launching a quiz loads the matching GIFT file from the repository. You
 need to load the quiz content for every course (context) separately.  But at least you don't have
 to type them all in.
 
