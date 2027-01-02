@@ -107,11 +107,11 @@ Some Important Files
 The `tsugi_settings.php` is included in `tsugi/config.php` - we tend to see non-private configuration
 variables here.
 
-The `tsugi.php` mounts the common controlers like `/announcements` and `/login` and `/pages` just under 
-`py4e` to make the LMS features of Tsugi present in the site at the top level s othey apear to just be part of
+The `tsugi.php` mounts the common controllers like `/announcements` and `/login` and `/pages` just under 
+`py4e` to make the LMS features of Tsugi present in the site at the top level s othey appear to just be part of
 the site.
 
-The navigation is buit in the `buildmenu.php`.
+The navigation is built in the `buildmenu.php`.
 
 `lessons.json` drives the `/lessons` page. Lecture media files live outside this
 repo in `~/Desktop/teach/py4e-media`. After a title or media change, source
